@@ -173,6 +173,16 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 .tales .eps b{width:30px;height:30px;border-radius:50%;background:var(--berry);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
 .tales .eps span{font-weight:600}.tales .eps em{margin-inline-start:auto;font-style:normal;font-size:13px;color:var(--teal-d)}
 .tales .eps .soon{opacity:.7}.tales .eps .soon b{background:var(--muted)}.tales .eps .soon em{color:var(--muted)}
+.hdw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:20px;margin-top:20px}
+.hdc{background:var(--card);border:0;border-radius:26px;padding:12px;text-align:center;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:6px;font:inherit;color:inherit}
+.hdi{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000}
+.hdi img{width:100%;height:100%;object-fit:cover;display:block}
+.hdi .pl{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--berry);font-size:26px;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hdi .tm{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:1px 10px;font-size:13px}
+.hdc small{color:var(--muted)}
+.hdm{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;display:grid;place-items:center}.hdm[hidden]{display:none}
+.hdm video{max-height:90vh;max-width:94vw;border-radius:14px;background:#000}
+.hdx{position:absolute;top:14px;inset-inline-end:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
 @media (max-width:760px){.tales{grid-template-columns:1fr;padding:22px;gap:20px}.tales .tv{justify-self:center;width:100%}}
 @media (max-width:760px){.night{grid-template-columns:1fr;padding:24px}.phone{justify-self:center;width:190px}}
 
@@ -548,21 +558,17 @@ h1.hh{font-size:clamp(38px,4.8vw,66px)}h1.hh em::after{display:none}
 </div></section>
 
 <section id="stories" style="padding-top:10px"><div class="in">
- <div class="tales">
-  <button class="tv" type="button" data-pg="stories" aria-label="اتفرجوا على حكاية نبتة والدودة الجعانة"><img src="videos/ep1.webp" alt="نبتة بتأكّل الدودة وأرنوب جنب عباد الشمس" loading="lazy"><span class="pl">▶</span><span class="tm">دقيقة</span></button>
-  <div>
-   <span class="eyebrow">جديد: حكايات نبتة</span>
-   <h2>نبتة بتحكي حكاية</h2>
-   <p class="sub">حكايات كرتون قصيرة بصوت نبتة المصري، بموسيقى ومؤثرات. الطفل بيتفرج على الحكاية، وبعدها نبتة تسأله سؤال صغير عنها ويجاوب بلمسة على الصورة. كل حكاية بتعلّم حاجة: المشاركة في «نبتة والدودة الجعانة»، والنضافة بعد اللعب في «نبتة وكتكوت والمطرة».</p>
-   <ul class="eps">
-    <li><b>١</b><span>نبتة والدودة الجعانة</span><em>اتفرجوا دلوقتي</em></li>
-    <li><b>٢</b><span>نبتة وكتكوت والمطرة</span><em>جديد</em></li>
-    <li class="soon"><b>٣</b><span>نبتة والنحلة التايهة</span><em>قريباً</em></li>
-   </ul>
-   <button class="btn p" type="button" data-pg="stories">▶ اتفرجوا وجاوبوا السؤال</button>
-  </div>
- </div>
+ <span class="eyebrow">حواديت قصيرة للأطفال</span><h2>حواديت نبتة</h2>
+ <p class="sub">حواديت كرتون قصيرة بصوت نبتة المصري. اتفرجوا مع الطفل وبعدها اسألوه عن اللي شافه. بنضيف حدوتة جديدة كل شوية.</p>
+ <div class="hdw" id="hdw"></div>
 </div></section>
+<div class="hdm" id="hdm" hidden><button type="button" class="hdx" aria-label="إغلاق">✕</button><video id="hdv" controls playsinline preload="none"></video></div>
+<script src="stories.js"></script>
+<script>(function(){const g=document.getElementById('hdw'),m=document.getElementById('hdm'),v=document.getElementById('hdv');if(!g||!window.STORIES)return;
+g.innerHTML=STORIES.map((s,i)=>`<button class="hdc" type="button" data-i="${i}" aria-label="${s.title}"><span class="hdi"><img src="${s.poster}" alt="${s.title}" loading="lazy"><span class="pl">▶</span><span class="tm">${s.dur}</span></span><b>${s.title}</b><small>${s.note||''}</small></button>`).join('');
+g.addEventListener('click',e=>{const c=e.target.closest('.hdc');if(!c)return;e.stopPropagation();v.src=STORIES[+c.dataset.i].video;m.hidden=false;v.play().catch(()=>{})});
+function close(){v.pause();v.removeAttribute('src');v.load();m.hidden=true}
+m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});})();</script>
 
 <section id="how"><div class="in">
  <span class="eyebrow">من الرف لحد البيت</span><h2>إزاي نطلب؟</h2>

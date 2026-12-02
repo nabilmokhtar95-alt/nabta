@@ -1852,7 +1852,6 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
   <div class="tbtns">
     <button class="btn big red" id="tPlay">▶ يلا نلعب</button>
     <button class="btn big" id="tGarden">🗺️ المغامرة</button>
-    <button class="btn tst" id="tStories">🎬 حكايات نبتة</button>
   </div>
   <div class="tkids" id="tKids"></div>
   <div class="tsub" id="tStars"></div>
@@ -5806,7 +5805,7 @@ const STORIES=[
  {id:'bee',n:'نبتة والنحلة التايهة',soon:'🐝'}
 ];
 const STORY_HOME='https://nabilmokhtar95-alt.github.io/nabta/';
-function storyCard(){const n=STORIES.filter(x=>!x.soon&&!(S.story||{})[x.id]).length;
+function storyCard(){return '';const n=STORIES.filter(x=>!x.soon&&!(S.story||{})[x.id]).length;
   return `<button class="stc" data-stories><i>🎬</i><span><b>حكايات نبتة</b><small>نتفرج على حكاية ونجاوب سؤال</small></span>${n?'<em>جديد</em>':''}</button>`}
 function openStories(){S.story=S.story||{};
   openSheet('🎬 حكايات نبتة','نتفرج على نبتة وأصحابها',`<div class="stl">${STORIES.map(x=>x.soon?
@@ -5837,7 +5836,6 @@ $('#storyV').addEventListener('click',e=>{const t=e.target;
   else{o.classList.remove('no');void o.offsetWidth;o.classList.add('no');SND.no()}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-stories]')){audio();SND.tap();openStories()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#storyV').classList.contains('on'))closeStory()});
-$('#tStories').onclick=()=>{audio();SND.tap();openStories()};
 
 
 /* =================== LOOP =================== */
@@ -5880,7 +5878,7 @@ function start(seed){
   openTitle();document.documentElement.classList.remove('boot');
   // deep links from the store: #g=<game id> opens that game, #toys opens our toys
   const deep=()=>{const h=location.hash,m=h.match(/g=(\w+)/),id=m&&m[1];const go=t=>{$('#title').hidden=true;document.body.classList.remove('ontitle');overlayOn=null;setTab(t)};
-    if(id&&GAMES.some(g=>g.id===id)){go('play');setTimeout(()=>openGame(id),120)}else if(/stories/.test(h)){go('play');setTimeout(openStories,200)}else if(/toys/.test(h))go('toys')};
+    if(id&&GAMES.some(g=>g.id===id)){go('play');setTimeout(()=>openGame(id),120)}else if(/toys/.test(h))go('toys')};
   setTimeout(deep,150);addEventListener('hashchange',deep);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{catchUp();last=performance.now()}});
   addEventListener('pagehide',save);

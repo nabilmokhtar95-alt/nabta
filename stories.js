@@ -1,0 +1,13 @@
+// حواديت نبتة: لإضافة حدوتة جديدة، ارفع الفيديو والصورة في videos/ وضيف سطر هنا.
+window.STORIES=[
+ {title:"توتو وزيزو ولعبة السباق",dur:"دقيقة",video:"videos/toto-6.mp4",poster:"videos/toto-6.webp"},
+ {title:"توتو وزيزو وجردل الأشكال",dur:"دقيقة",video:"videos/toto-7.mp4",poster:"videos/toto-7.webp"},
+ {title:"توتو وزيزو ومكعبات البناء",dur:"دقيقة",video:"videos/toto-8.mp4",poster:"videos/toto-8.webp"},
+ {title:"توتو وزيزو والعصيان المغناطيسية",dur:"دقيقة",video:"videos/toto-9.mp4",poster:"videos/toto-9.webp"},
+ {title:"توتو وزيزو وصور الحيوانات",dur:"دقيقة",video:"videos/toto-10.mp4",poster:"videos/toto-10.webp"},
+ {title:"توتو وزيزو والفاكهة والخضار",dur:"دقيقة",video:"videos/toto-11.mp4",poster:"videos/toto-11.webp"},
+ {title:"توتو وزيزو والعربيات والطيارات والمراكب",dur:"دقيقة",video:"videos/toto-12.mp4",poster:"videos/toto-12.webp"},
+ {title:"توتو وزيزو ولعبة صيد السمك",dur:"دقيقة",video:"videos/toto-13.mp4",poster:"videos/toto-13.webp"},
+ {title:"توتو وزيزو ولوحة الأشكال والجرس",dur:"دقيقة",video:"videos/toto-14.mp4",poster:"videos/toto-14.webp"},
+ {title:"نبتة وألعاب الأعمدة",dur:"٣٤ ثانية",video:"videos/column-set.mp4",poster:"videos/column-set.webp"}
+];
