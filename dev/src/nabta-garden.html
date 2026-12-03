@@ -4017,11 +4017,15 @@ function renderMap(){
 $('#worlds').addEventListener('click',e=>{const wc=e.target.closest('[data-wch]');if(wc){audio();const[a,b]=wc.dataset.wch.split(':');claimWch(+a,+b,wc);return}if(e.target.closest('[data-bugbook]')){audio();openBugBook();return}if(e.target.closest('[data-workshop]')){audio();openWorkshop();return}if(e.target.closest('[data-daily]')){audio();SND.pop();startLevel('daily');return}const en=e.target.closest('[data-endless]');if(en){audio();if(en.classList.contains('lock')){SND.no();return}SND.pop();startLevel('endless');return}const b=e.target.closest('[data-lv]');if(!b)return;audio();if(b.classList.contains('lock')){SND.no();toast(b,'🔒');return}SND.pop();startLevel(+b.dataset.lv)});
 
 /* =================== GAME ENGINE =================== */
-const GW=420,GH=600,WELL={x:210,y:300};
+const GW=420,DH=600;let GH=600;const WELL={x:210,y:300};
+const ysY=v=>v*(GH/DH);   // authored (600-tall) y -> real y, so a taller field keeps the same layout
 const SLOTS=[[105,170],[315,440],[315,170],[105,440],[210,100],[210,525],[52,305],[368,305]];
 const gc=$('#gc'),g=gc.getContext('2d');
 let G=null,bgCache={},nightC=null,vw={s:1,ox:0,oy:0,dpr:1,w:0,h:0},joy=null,keys={},gRaf=0,gLast=0,hudKey='';
 function sizeGame(){const r=gc.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);gc.width=Math.round(r.width*dpr);gc.height=Math.round(r.height*dpr);
+  // the logical field takes the real aspect of the canvas, so the field fills it exactly: no letterbox
+  GH=Math.max(DH,Math.round(GW*r.height/Math.max(1,r.width)));
+  WELL.y=ysY(300);
   const s=Math.min(r.width/GW,r.height/GH);vw={s,ox:(r.width-GW*s)/2,oy:(r.height-GH*s)/2,dpr,w:r.width,h:r.height}}
 addEventListener('resize',()=>{if(G)sizeGame()});
 function drawCactus(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);
@@ -4035,7 +4039,7 @@ function drawPine(x,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);rr(x,-3,-8
 function drawShell(x,cx,cy,s,col){x.save();x.translate(cx,cy);x.scale(s,s);x.beginPath();x.moveTo(0,4);for(let i=0;i<=6;i++){const a=Math.PI+i/6*Math.PI;x.quadraticCurveTo(Math.cos(a-.26)*12,Math.sin(a-.26)*12,Math.cos(a)*10,Math.sin(a)*10)}x.closePath();
   blob(x,ballG(x,0,-4,10,col),shade(col,-.4),1);x.strokeStyle=shade(col,-.3);x.lineWidth=.8;for(let i=1;i<6;i++){const a=Math.PI+i/6*Math.PI;x.beginPath();x.moveTo(0,4);x.lineTo(Math.cos(a)*9,Math.sin(a)*9);x.stroke()}x.restore()}
 function makeBg(wi){
-  if(bgCache[wi])return bgCache[wi];
+  const bgk=wi+'@'+GH;if(bgCache[bgk])return bgCache[bgk];
   const w=WORLDS[wi],th=w.theme,c=document.createElement('canvas');c.width=GW*2;c.height=GH*2;const x=c.getContext('2d');x.scale(2,2);
   const R=Math.random,gr=x.createLinearGradient(0,0,0,GH);gr.addColorStop(0,w.grass[0]);gr.addColorStop(1,w.grass[1]);x.fillStyle=gr;x.fillRect(0,0,GW,GH);
   for(let i=0;i<26;i++){const px=R()*GW,py=R()*GH,r=40+R()*80,rg=x.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,i%2?'rgba(255,255,255,.1)':'rgba(60,40,0,.06)');rg.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=rg;x.fillRect(px-r,py-r,r*2,r*2)}
@@ -4088,7 +4092,9 @@ function makeBg(wi){
     x.globalAlpha=al==null?1:al;x.drawImage(a,xx-hh/2,yy-hh,hh,hh);x.globalAlpha=1;return true};
   if(th==='garden'||th==='farm'||th==='night'||th==='rain'){
     const placed=[['bush',GW*.06,52,64,.95],['bush',GW*.94,58,58,.9],['bush',GW*.04,GH-38,62,.95],['bush',GW*.96,GH-44,60,.9],
-                  ['tuft',GW*.26,GH-24,30,.9],['tuft',GW*.55,GH-20,26,.85],['rock',GW*.46,54,24,.9],['rock',GW*.8,GH-30,22,.8]];
+                  ['tuft',GW*.26,GH-24,30,.9],['tuft',GW*.55,GH-20,26,.85],['rock',GW*.46,54,24,.9],['rock',GW*.8,GH-30,22,.8],
+                  ['tuft',GW*.12,GH*.62,30,.8],['tuft',GW*.72,GH*.72,28,.8],['rock',GW*.34,GH*.78,20,.75],['rock',GW*.88,GH*.5,20,.75],
+                  ['bush',GW*.18,GH*.34,52,.7],['bush',GW*.83,GH*.4,48,.65]];
     let any=false;for(const[nm,cx,cy,ph,pa]of placed){if(slot(nm,cx,cy,ph,pa))any=true}
     if(!any)for(let i=0;i<22;i++){const side=i%4,t=R();const bx=side<2?t*GW:(side===2?4:GW-4),by=side===0?6:side===1?GH-6:t*GH;
       for(let k=0;k<3;k++)circ(x,bx+(k-1)*9,by+(k%2)*-4,10+R()*4,ballG(x,bx+(k-1)*9,by,12,shade(w.grass[1],-.2)),shade(w.grass[1],-.45),1)}
@@ -4100,7 +4106,7 @@ function makeBg(wi){
   for(const yy of(th==='beach'?[GH-16]:[16,GH-16])){x.beginPath();x.moveTo(14,yy-5);x.lineTo(GW-14,yy-5);x.moveTo(14,yy+3);x.lineTo(GW-14,yy+3);x.stroke()}
   for(let i=18;i<GW-10;i+=36)for(const yy of(th==='beach'?[GH-16]:[16,GH-16])){rr(x,i-3.5,yy-12,7,20,2);blob(x,fc[1],fc[2],1.2);if(th==='snow'){ell(x,i,yy-12,5,2.6,'#fff')}}
   const vg=x.createRadialGradient(GW/2,GH/2,GH*.35,GW/2,GH/2,GH*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,th==='snow'?'rgba(40,70,110,.18)':'rgba(0,30,0,.26)');x.fillStyle=vg;x.fillRect(0,0,GW,GH);
-  return bgCache[wi]=c;
+  return bgCache[bgk]=c;
 }
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const plantTypes=wi=>PLANTS.filter(p=>p.lvl<=3+wi*4);
@@ -4117,12 +4123,14 @@ function petStep(pt,dt){
   const d=Math.hypot(tx-pt.x,ty-pt.y);if(d>4){pt.x+=(tx-pt.x)/d*Math.min(d,spd*dt);pt.y+=(ty-pt.y)/d*Math.min(d,spd*dt)}
 }
 function startLevel(i){
+  // measure the real canvas first: the field's height (and so every authored y) depends on it
+  $('#game').hidden=false;sizeGame();
   const L=i==='endless'?makeEndless():i==='daily'?makeDaily():LEVELS[i],types=plantTypes(L.w);
   G={i,L,t:L.time+(L.endless?0:upL('time')*5),hearts:3,lost:0,blooms:0,coins:0,over:false,paused:true,clock:0,shake:0,
-     player:{x:210,y:380,face:1,can:0,cap:3+(S.owned.bigcan?1:0)+(L.endless?0:upL('can')),speedT:0,walk:0,hurt:0},
-     plants:SLOTS.slice(0,L.plants).map(([x,y])=>newPlant(x,y,types)),el:0,
-     bugs:[],items:[],parts:[],shots:[],pets:['dog','cat','bunny'].filter(k=>hasD(k)).map((k,i)=>({k,x:180+i*30,y:400,cd:4,tx:null})),lady:null,rainT:0,bugT:L.every?L.every*.6:0,coinT:2,pwT:8,minT:5,
-     boss:L.boss?{...L.boss,x:210,y:60,hpMax:L.boss.hp,inv:0,dashT:4,dashing:0,dead:false,vx:0}:null,
+     player:{x:210,y:ysY(380),face:1,can:0,cap:3+(S.owned.bigcan?1:0)+(L.endless?0:upL('can')),speedT:0,walk:0,hurt:0},
+     plants:SLOTS.slice(0,L.plants).map(([x,y])=>newPlant(x,ysY(y),types)),el:0,
+     bugs:[],items:[],parts:[],shots:[],pets:['dog','cat','bunny'].filter(k=>hasD(k)).map((k,i)=>({k,x:180+i*30,y:ysY(400),cd:4,tx:null})),lady:null,rainT:0,bugT:L.every?L.every*.6:0,coinT:2,pwT:8,minT:5,
+     boss:L.boss?{...L.boss,x:210,y:ysY(60),hpMax:L.boss.hp,inv:0,dashT:4,dashing:0,dead:false,vx:0}:null,
      flies:WORLDS[L.w].night?Array.from({length:12},()=>({x:Math.random()*GW,y:Math.random()*GH,a:Math.random()*6})):[]};
   if(!L.endless&&L.k>=2&&!L.boss&&Math.random()<.6)rnd(G.plants).gold=true;
   if(L.tw==='gold')G.plants.forEach(p=>p.gold=true);
@@ -4447,7 +4455,7 @@ function gHud(){
   $('#gHearts').innerHTML=tw('2764',G.hearts)+tw('1f90d',3-Math.max(0,G.hearts));
   if(L.endless){$('#gTime').innerHTML=tw('267e',1)+' '+ar(Math.floor(G.clock));$('#gTime').classList.remove('warn');$('#gGoal').textContent=ar(G.blooms);$('#gGoalBar').style.width=(Math.min(1,G.blooms/Math.max(1,S.best.endless||10))*100)+'%'}
   else{$('#gTime').innerHTML=tw('23f1',1)+' '+ar(tl);$('#gTime').classList.toggle('warn',tl<=10);
-  $('#gGoal').innerHTML=G.kid&&G.mode!=='water'?(G.mode==='find'?tw('2b50',G.got)+tw('26aa',G.goal-G.got):ar(G.got)+'/'+ar(G.goal)+' '+tw(G.mode==='catch'?'1f353':'1f41b',1)):G.kid?tw('1f33c',Math.min(G.blooms,L.goal))+tw('26aa',L.goal-G.blooms):ar(G.blooms)+'/'+ar(L.goal);$('#gGoalBar').style.width=(Math.min(1,G.blooms/L.goal)*100)+'%'}
+  $('#gGoal').innerHTML=G.kid?(G.mode==='find'?tw('2b50',1)+' '+ar(G.got)+'/'+ar(G.goal):G.mode==='water'?tw('1f33c',1)+' '+ar(G.blooms)+'/'+ar(L.goal):tw(G.mode==='catch'?'1f353':'1f41b',1)+' '+ar(G.got)+'/'+ar(G.goal)):ar(G.blooms)+'/'+ar(L.goal);$('#gGoalBar').style.width=(Math.min(1,G.blooms/L.goal)*100)+'%'}
   $('#gCoins').innerHTML=tw('1fa99',1)+' '+ar(G.coins);
   if(G.boss)$('#gBossBar').style.width=(G.boss.hp/G.boss.hpMax*100)+'%';
 }
