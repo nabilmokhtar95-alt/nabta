@@ -1556,7 +1556,7 @@ body:not(.gpar) #v-garden .guide{display:none!important}
 .advjump.hot{animation:pulse .6s ease-in-out infinite;box-shadow:0 7px 0 #c98600,0 0 0 8px rgba(255,255,255,.7),0 0 30px 10px rgba(255,214,64,.9)}
 .advjump.hot::after{content:"👆";position:absolute;top:-46px;left:20px;font-size:40px;animation:ktap 1s ease-in-out infinite}
 .advprog{position:absolute;left:24px;right:130px;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:12px;border-radius:8px;background:rgba(255,255,255,.75);z-index:2;box-shadow:0 2px 0 rgba(0,0,0,.1)}
-.advprog i{position:absolute;top:50%;width:40px;height:44px;translate:-50% -70%;background:center/contain no-repeat;transition:left .2s linear}
+.advprog i{position:absolute;top:0;left:0;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#8ee06f,#3fb84a);transition:width .25s linear}
 .advprog b{position:absolute;right:-18px;top:50%;translate:0 -55%;font-size:26px}
 .yard.deco .ylay{pointer-events:none}.yard.deco .ydl{z-index:100}.yard.deco .kpl{pointer-events:none}.yard.deco .kp{pointer-events:none}
 
@@ -5330,7 +5330,7 @@ function advFriend(){const list=WFR.flat(),have=new Set((S.zoo||[]).map(z=>z.e))
 async function advStart(lv){lv=lv??(S.adv2||0);audio();SND.pop();
   let ov=$('#adv');if(!ov){ov=document.createElement('div');ov.id='adv';document.body.appendChild(ov)}
   ov.innerHTML=`<div id="advGame"></div><button class="advjump" id="advJump" aria-label="نط"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 4.5l6.5 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="advprog"><i id="advPN"></i><b><img class="gic" src="tw/1f512.svg" alt=""></b></div><div class="advhud"><button class="advx" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z" fill="currentColor"/><path d="M10 20v-5h4v5" fill="#e02424"/></svg></button><div class="advgoal" id="advGoal"></div><span class="advcoin" id="advCoin"></span></div><div class="advload"><img src="${NP('pose_run')}" alt=""></div><div class="advend" id="advEnd" hidden></div>`;
-  ov.classList.add('on');overlayOn='adv';ov.querySelector('#advJump').onclick=e=>{e.stopPropagation();audio();const sc=ADV&&ADV.game&&ADV.game.scene.getScene('adv');if(sc)sc.jump()};{const pn=ov.querySelector('#advPN');pn.style.backgroundImage=`url('${NP('pose_walk')}')`;naApply(pn,'pose_walk',1)}ov.querySelector('.advx').onclick=()=>{audio();SND.tap();advExit()};
+  ov.classList.add('on');overlayOn='adv';ov.querySelector('#advJump').onclick=e=>{e.stopPropagation();audio();const sc=ADV&&ADV.game&&ADV.game.scene.getScene('adv');if(sc)sc.jump()};{}ov.querySelector('.advx').onclick=()=>{audio();SND.tap();advExit()};
   try{await loadPhaser()}catch(e){ov.querySelector('.advload').innerHTML='<b>محتاجين نت أول مرة بس 🌐</b>';return}
   const fr=advFriend(),want={n_walk:NP('pose_walk'),n_run:NP('pose_run'),n_water:NP('pose_water'),n_cheer:NP('pose_cheer'),n_jump:NP('pose_jump'),f_sad:ZI(fr[0],'hungry'),f_happy:ZI(fr[0],'happy')},imgs={};
   // a garden friend comes along on the adventure
@@ -5412,7 +5412,7 @@ function advScene(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color 
     this.hand=(()=>{const hk=this.urlTex('tw/1f446.svg');return hk?this.add.image(0,0,hk).setOrigin(.5,0).setDisplaySize(48,48).setVisible(false).setDepth(50):this.add.text(0,0,'👆',{fontSize:'48px',fontFamily:EFF}).setOrigin(.5).setVisible(false).setDepth(50)})();
     this.bugs=[];
     // companion: follows Nabta, hops after her jumps, cheers on every good thing
-    if(this.textures.exists('c_idle')){this.pshd=this.add.ellipse(20,gy+2,70,14,0x1e3c1e,.22).setDepth(3);this.pet=this.add.image(20,gy,'c_idle').setOrigin(.5,1).setDepth(4);this.pet.setScale(100/this.pet.height);this.pj={v:0,vy:0};this.pet.on=0}
+    if(this.textures.exists('c_idle')){this.pshd=this.add.ellipse(245,gy+2,70,14,0x1e3c1e,.22).setDepth(3);this.pet=this.add.image(245,gy,'c_idle').setOrigin(.5,1).setDepth(4);this.pet.setScale(100/this.pet.height);this.pj={v:0,vy:0};this.pet.on=0}
     // treasure chest halfway along the path: walk to it and it pops open
     {const sp=(L-850-KB)/Math.max(1,nF-1),j=Math.floor((nF-1)/2),x=Math.round(560+(j+.25)*sp);
       const[cb,b]=mk(140,90);b.fillStyle='#8a4f22';b.beginPath();b.roundRect?b.roundRect(6,10,128,76,12):b.rect(6,10,128,76);b.fill();b.fillStyle='#b06a2e';for(let k=0;k<3;k++)b.fillRect(12,18+k*22,116,14);b.fillStyle='#f5c542';b.fillRect(6,10,128,9);b.fillRect(24,10,12,76);b.fillRect(104,10,12,76);b.fillStyle='#ffe27a';b.beginPath();b.arc(70,40,13,0,7);b.fill();b.fillStyle='#8a5a00';b.fillRect(66,38,8,12);tex('chb',cb);
@@ -5472,7 +5472,7 @@ function advScene(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color 
     this.blocked=false;if(!this.busy){const d=this.tx-this.nab.x;if(Math.abs(d)>6){let nx=this.nab.x+Math.sign(d)*Math.min(Math.abs(d),250*dt);if(this.jy>-70)for(const r of this.rocks){const lo=r.x-88,hi=r.x+88;if(this.nab.x<=lo&&nx>lo){nx=lo;this.blocked=true}else if(this.nab.x>=hi&&nx<hi){nx=hi;this.blocked=true}}const moved=nx!==this.nab.x;this.nab.x=nx;if(!moved){this.walkT=0}this.nab.setFlipX(d<0);this.walkT+=dt*12}else this.walkT=0}
     this.nab.y=this.gy+this.jy-(this.jumping?0:Math.abs(Math.sin(this.walkT))*9);if(!this.busy&&!this.jumping){const k=this.walkT>0?(Math.floor(this.walkT/2.2)%2?'n_run':'n_walk'):'n_walk';if(this.nab.texture.key!==k)this.setTex(k)}this.nab.angle=this.busy?0:Math.sin(this.walkT)*5;this.cl.tilePositionX=sx*.1+t*.01;{const h=this.gy-this.nab.y;this.shd.x=this.nab.x;this.shd.setScale(1-h/80,1-h/80).setAlpha(.28-h/200)}for(const b of this.bf){if(!b.active||b.got)continue;if(!b.iz){b.iz=1;b.by=b.y;b.bx=b.x;b.setInteractive();b.on('pointerdown',()=>{this.tx=Phaser.Math.Clamp(b.x,60,this.cx-110);this.want=b;this.idle=0})}b.ph+=dt;b.x=b.bx+Math.sin(b.ph*.6)*60;b.y=b.by+Math.sin(b.ph*2.3)*14;
       if(this.jumping&&Math.abs(b.x-this.nab.x)<60&&Math.abs((this.gy+this.jy-120)-b.y)<95){b.got=1;ADV.coins+=3;advHud();SND.sun();this.petHappy();this.pop(b.x,b.y,'✨',8);this.tweens.add({targets:b,y:b.y-140,scale:2,alpha:0,duration:600,onComplete:()=>b.destroy()});continue}b.scaleX=.6+Math.abs(Math.sin(b.ph*9))*.4}
-    if(this.pet){const tx=this.nab.x+(this.nab.flipX?125:-125),d=tx-this.pet.x;if(Math.abs(d)>4){this.pet.x+=d*Math.min(1,dt*3.5);this.pet.setFlipX(d<0)}const hop=Math.abs(d)>12&&this.pj.v>=0?Math.abs(Math.sin(t/95))*10:0;this.pj.vy+=2000*dt;this.pj.v=Math.min(0,this.pj.v+this.pj.vy*dt);if(this.pj.v>=0)this.pj.vy=0;this.pet.y=this.gy+this.pj.v-hop;this.pshd.setScale(1+this.pj.v/300,1);this.pshd.x=this.pet.x}
+    if(this.pet){const back=this.nab.x+(this.nab.flipX?125:-125),tx=back<115?this.nab.x+135:back,d=tx-this.pet.x;if(Math.abs(d)>4){this.pet.x+=d*Math.min(1,dt*3.5);this.pet.setFlipX(d<0)}const hop=Math.abs(d)>12&&this.pj.v>=0?Math.abs(Math.sin(t/95))*10:0;this.pj.vy+=2000*dt;this.pj.v=Math.min(0,this.pj.v+this.pj.vy*dt);if(this.pj.v>=0)this.pj.vy=0;this.pet.y=this.gy+this.pj.v-hop;this.pshd.setScale(1+this.pj.v/300,1);this.pshd.x=this.pet.x}
     if(this.ch&&!this.ch.open&&Math.abs(this.ch.x-this.nab.x)<60&&!this.jumping)this.openChest();
     this.idle+=dt;
     for(const f of this.fl){if(!this.busy&&f.st===0&&Math.abs(f.x-this.nab.x)<75)this.water(f)}
@@ -5491,7 +5491,7 @@ function advScene(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color 
       else if(tg){b.nib+=dt;b.angle=Math.sin(t/60)*10;if(b.nib>2.5&&!b.warned){b.warned=1;speak('الدودة عند الوردة! نطردها')}}}
     this.bugs=this.bugs.filter(b=>b.active);
     // hint
-    {const jb=document.getElementById('advJump');if(jb)jb.classList.toggle('hot',!!this.blocked);const pn=document.getElementById('advPN');const pv=Math.min(100,Math.round(this.nab.x/(this.cx-110)*200)/2);if(pn&&this.pv!==pv){this.pv=pv;pn.style.left=pv+'%'}}
+    {const jb=document.getElementById('advJump');if(jb)jb.classList.toggle('hot',!!this.blocked);const pn=document.getElementById('advPN');const pv=Math.min(100,Math.round(this.nab.x/(this.cx-110)*200)/2);if(pn&&this.pv!==pv){this.pv=pv;pn.style.width=pv+'%'}}
     if(this.bossOn)this.hand.setVisible(false);
     if(this.idle>3&&!this.busy&&!this.blocked&&!this.bossOn){const bug=this.bugs.find(b=>!b.flee),f=this.fl.find(f=>f.st===0),tg=bug?{x:bug.x,y:bug.y-30}:f?{x:f.x,y:this.gy-60}:null;
       if(tg){const vx=Phaser.Math.Clamp(tg.x,sx+40,sx+this.W-40);this.hand.setVisible(true).setPosition(vx+10,tg.y+40+Math.abs(Math.sin(t/200))*12);this.hand.setText(vx!==tg.x?(tg.x>vx?'👉':'👈'):'👆')}}
