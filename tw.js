@@ -8,5 +8,11 @@ function fix(n){if(n.nodeType===3){var t=n.data;R.lastIndex=0;if(!R.test(t))retu
  if(!any)return;f.append(t.slice(last));n.replaceWith(f)}
  else if(n.nodeType===1&&!SKIP.test(n.tagName)&&!(n.classList&&n.classList.contains('tw'))){var c=n.firstChild;while(c){var nx=c.nextSibling;fix(c);c=nx}}}
 var st=document.createElement('style');st.textContent='img.tw{height:1.1em;width:1.1em;vertical-align:-.18em;display:inline-block;pointer-events:none;-webkit-user-drag:none}';document.head.appendChild(st);
-var busy=0;new MutationObserver(function(ms){if(busy)return;busy=1;ms.forEach(function(m){m.addedNodes.forEach(fix);if(m.type==='characterData')fix(m.target)});busy=0}).observe(document.body,{childList:true,subtree:true,characterData:true});
-fix(document.body)})();
+var busy=0,q=[];
+function run(){if(busy)return;busy=1;try{while(q.length){var ms=q.splice(0);ms.forEach(function(m){m.addedNodes.forEach(fix);if(m.type==='characterData')fix(m.target)})}}finally{busy=0}}
+new MutationObserver(function(ms){q.push.apply(q,ms);run()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+function sweep(){try{fix(document.body)}catch(e){}}
+sweep();document.addEventListener('DOMContentLoaded',sweep);
+var n=0,t=setInterval(function(){sweep();if(++n>90)clearInterval(t)},1000);
+addEventListener('click',function(){setTimeout(sweep,60);setTimeout(sweep,400)},true);
+addEventListener('visibilitychange',function(){if(!document.hidden)sweep()});})();

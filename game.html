@@ -592,6 +592,8 @@ button:disabled{cursor:default}
 .tbtns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
 .tbtns .btn.big{min-width:230px}
 .tbtns .btn.big.red{font-size:32px}
+.tbtns .btn.big.sec{background:linear-gradient(180deg,#ffffff,#e4f7ef);color:#0b6f72;box-shadow:0 5px 0 #9fd3c0,0 0 0 3px #fff,0 12px 20px rgba(20,60,50,.16);font-size:26px;opacity:1;filter:none;display:inline-flex;align-items:center;justify-content:center}
+.tbtns .btn.big.sec:active{transform:translateY(2px);box-shadow:0 3px 0 #9fd3c0,0 0 0 3px #fff}
 .tsub{font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tforage{font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.18);border-radius:99px;padding:2px 12px}
 
@@ -680,7 +682,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:85}
 .alc .toyemo{font-size:14px;letter-spacing:-4px}
 .alt{display:block;margin-top:6px;font-weight:700;color:var(--ink-soft);font-size:12px;line-height:1.5}
 @media (max-width:380px){.alrow{grid-template-columns:repeat(5,1fr)}}
-.tcats{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.tcats{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:2px 2px 10px}
 .tcat{flex:none;background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;box-shadow:0 3px 0 var(--cream-d)}
 .tcat.on{background:var(--leaf);color:#fff;box-shadow:0 3px 0 var(--leaf-d)}
 .toygrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin-bottom:14px}
@@ -1390,7 +1392,7 @@ img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 @media (prefers-reduced-motion:no-preference){.gcard{animation:cardin .45s cubic-bezier(.3,1.4,.5,1) both}.gcard:nth-child(2n){animation-delay:.06s}.gcard:nth-child(3n){animation-delay:.12s}@keyframes cardin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}}
 /* ===== stage 1: title scene layers (each layer swappable by an image later) ===== */
 #title .tscene{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;pointer-events:none;z-index:0;overflow:hidden}
-.ts-sun{position:absolute;top:104px;right:14px;left:auto;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff7b0,#ffd84a 60%,#ffc928);box-shadow:0 0 50px 20px rgba(255,230,120,.65);animation:tsun 6s ease-in-out infinite}
+.ts-sun{position:absolute;top:232px;right:10px;left:auto;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff7b0,#ffd84a 60%,#ffc928);box-shadow:0 0 50px 20px rgba(255,230,120,.65);animation:tsun 6s ease-in-out infinite}
 @keyframes tsun{50%{scale:1.08;box-shadow:0 0 64px 28px rgba(255,230,120,.75)}}
 .ts-cl{position:absolute;display:block;height:30px;border-radius:40px;background:#fff;opacity:.92;box-shadow:inset 0 -6px 0 #dbeef7;animation:tscl linear infinite}
 .ts-cl::before,.ts-cl::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:inset 0 -6px 0 #dbeef7}
@@ -1458,8 +1460,8 @@ img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 /* ===== R45 kid garden + new adventure ===== */
 body:not(.gpar) #gwrap{display:none!important}
 body.gpar #kg{display:none!important}
-#kg{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:6px var(--gut-r) 4px var(--gut-l)}
-.kgscene{flex:1;min-height:260px;position:relative;border-radius:30px;overflow:hidden;box-shadow:0 8px 0 #3e8f2e,0 0 0 4px #fff,0 16px 26px rgba(0,0,0,.18)}
+#kg{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 0 4px}
+.kgscene{flex:1;min-height:260px;position:relative;border-radius:0;overflow:hidden;box-shadow:none}
 #kg .yard{position:absolute!important;inset:0;height:auto!important;border-radius:0;box-shadow:none}
 #kg .zalb{flex:none;padding:5px 8px}#kg .zalb .zt{font-size:13px}#kg .zf{width:34px;height:34px}
 .kgbar{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -1731,6 +1733,8 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 #v-toys .ph{background:#fff;border-radius:22px;padding:11px 16px 13px;width:fit-content;max-width:100%;margin-inline-end:auto;box-sizing:border-box;box-shadow:0 5px 0 rgba(10,128,131,.12),0 0 0 3px rgba(255,255,255,.8);position:relative;z-index:2}
 #v-toys .ph h2{font-size:29px;line-height:1.15}
 #v-toys .ph p{display:block;margin:3px 0 0;font-weight:800;font-size:13px;color:#4a6567}
+#v-toys .chips,.chips{scroll-padding-inline:16px}
+#v-toys .chips{padding-inline:16px}
 .ngseeds{display:flex!important;gap:6px!important}
 .ngseed{flex:1 1 0;min-width:0}
 /* ===== Stage 1 garden scene polish. Layers stay swappable: painted background, #ylay (animals/props), .kpl (plots). ===== */
@@ -1912,7 +1916,7 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
   <canvas id="tCv" width="340" height="400"></canvas>
   <div class="tbtns">
     <button class="btn big red" id="tPlay">▶ يلا نلعب</button>
-    <button class="btn big" id="tGarden">🗺️ المغامرة</button>
+    <button class="btn big sec" id="tGarden"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.14em;margin-inline-end:8px"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13l-6 2.5-6-2.5-6 2.5z" fill="#ffe3a0" stroke="#0b8587" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v13M15 6.5v13" stroke="#0b8587" stroke-width="1.5"/></svg>المغامرة</button>
   </div>
   <div class="tkids" id="tKids"></div>
   <div class="tsub" id="tStars"></div>
@@ -3854,7 +3858,7 @@ function renderToys(){
   const dayT=TOYS[Math.floor(Date.now()/864e5)%TOYS.length],cat=TOYCAT.find(c=>c[0]===toyCat),list=cat[2]?TOYS.filter(t=>cat[2].includes(t.id)):TOYS;
   const al=S.album||{},n=albumN();
   $('#toyGrid').innerHTML=`
-   <button class="tfeat" data-toy="${dayT.id}"><span class="tfb">⭐ لعبة النهارده</span>${toyArt(dayT)}<span class="tft"><b>${dayT.n}</b><small>${dayT.en}</small><span class="chips">${dayT.age?`<i class="age">${/^من/.test(dayT.age)?dayT.age:'سن '+dayT.age}</i>`:''}${dayT.sk.slice(0,3).map(k=>`<i>${k}</i>`).join('')}</span><span class="tfgo">نشوفها ◀</span></span></button>
+   <button class="tfeat" data-toy="${dayT.id}"><span class="tfb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:.95em;height:.95em;vertical-align:-.12em;margin-inline-end:5px"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc928" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg>لعبة النهارده</span>${toyArt(dayT)}<span class="tft"><b>${dayT.n}</b><small>${dayT.en}</small><span class="chips">${dayT.age?`<i class="age">${/^من/.test(dayT.age)?dayT.age:'سن '+dayT.age}</i>`:''}${dayT.sk.slice(0,3).map(k=>`<i>${k}</i>`).join('')}</span><span class="tfgo">نشوفها ◀</span></span></button>
    <div class="album"><div class="alh"><b>🧸 ألبوم المغامرة</b><small>${ar(n)} من ${ar(9)}</small></div>
     <div class="alrow">${TOYS.slice(0,9).map((t,i)=>`<button class="alc ${al[t.id]?'got':''}" data-toy="${t.id}" title="${t.n}">${al[t.id]?toyArt(t):`<span>${TOYIC[t.id]}</span>`}</button>`).join('')}</div>
     <small class="alt">${n>=9?'🎉 كمّلنا الألبوم! اتفتحت حاجات جديدة في الدولاب':'كروت ألعاب نبتة مستخبية في مراحل المغامرة. نلاقيها ونكمّل الألبوم ونفتح هدايا في الدولاب!'}</small></div>
@@ -5478,11 +5482,11 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   tex(u){if(!u)return null;const k='u'+u.length+'_'+u.slice(-24);if(!this.textures.exists(k)){const im=NG.img[u];if(!im)return null;this.textures.addImage(k,im)}return k}
   create(){const W=this.scale.width,H=this.scale.height;this.W=W;this.H=H;const U=Math.min(W,H*.62);this.U=U;
     const night=yardNight();this.night=night;
-    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'meadow',seed:21,hz:.4},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
+    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'meadow',seed:21,hz:.56},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
     this.add.image(0,0,'gbg').setOrigin(0).setDisplaySize(W,H);
-    const g=sh;this.petY=H*.5;this.bedY=H*.86;this.midY=H*.68;
+    const g=sh;this.petY=H*.53;this.bedY=H*.84;this.midY=H*.70;
     // path
     g.fillStyle(0xe9d3a4,1);g.fillRoundedRect(-20,this.midY-H*.045,W+40,H*.09,30);g.fillStyle(0xd8bd85,1);for(let x=10;x<W;x+=46)g.fillEllipse(x,this.midY+(x%92?6:-6),18,8);
     // pens
@@ -5494,6 +5498,9 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
       b.fillStyle(0x6fbf4a,1);b.fillEllipse(x,this.bedY+U*.028,U*.315,U*.115);b.fillStyle(0x9ad870,1);b.fillEllipse(x,this.bedY+U*.012,U*.3,U*.1);
       b.fillStyle(0x8a5a33,1);b.fillEllipse(x,this.bedY+6,U*.27,U*.1);b.fillStyle(0x4a2c18,1);b.fillEllipse(x,this.bedY,U*.25,U*.085);
       b.fillStyle(0x6b4326,1);b.fillEllipse(x,this.bedY-U*.008,U*.2,U*.058);
+      for(let s=0;s<16;s++){const a=s*2.399,t=Math.sqrt((s+.5)/16),px=x+Math.cos(a)*t*U*.115,py=this.bedY+Math.sin(a)*t*U*.035;
+        b.fillStyle(s%3?0x4a2c16:0x9c6a3e,1);b.fillEllipse(px,py,U*(.018+(s%4)*.006),U*(.011+(s%3)*.005));}
+      b.fillStyle(0x9ad870,1);for(let s=0;s<7;s++){const px=x-U*.13+s*U*.043;b.fillEllipse(px,this.bedY+U*.028,3.2*NG.D,7*NG.D);}
       const zone=this.add.zone(x,this.bedY-U*.12,U*.27,U*.32).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
       const im=this.add.image(x,this.bedY+2,'__DEFAULT').setOrigin(.5,1).setVisible(false);
       const tag=this.add.text(0,2,'',{fontSize:Math.round(U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const tc=this.add.container(x,this.bedY-U*.36,[this.add.circle(0,0,U*.06,0xffffff).setStrokeStyle(4*NG.D,0x7cc35a),tag]).setDepth(15);tag.cont=tc;tc.setVisible(false);this.tweens.add({targets:tc,scale:1.08,yoyo:true,repeat:-1,duration:600});
@@ -5603,7 +5610,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.bug)t={k:'b'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>🐛</span><b>👆</b>',say:'دودة على الزرع! نلمسها'}}
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.growth>=1)t={k:'h'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>🧺</span>'+pemo(p.type),say:'الزرع جاهز! نحصده'}}
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.growth<1&&p.water<=0)t={k:'w'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>💧</span>'+pemo(p.type),say:'الزرع عطشان! نسقيه'}}
-    if(!t){const hi=[...this.pets.map(p=>p.i),...z.map((a,i)=>i)].find(i=>z[i].full<.45&&!(S.barn[z[i].food]>0)&&!S.plots.slice(0,n).some(q=>q&&q.type===z[i].food)),hu=hi!=null&&{i:hi,a:z[hi]};if(hu&&S.plots.slice(0,n).some(q=>!q))t={k:'s'+hu.i,seed:hu.a.food,chip:`${zimg(hu.a.e,'hungry','kti')}<b>⬅</b>${pemo(hu.a.food)}<b>🌱</b>`,say:hu.a.n+' عايز '+P[hu.a.food].name+'! نزرعه'}}
+    if(!t){const hi=[...this.pets.map(p=>p.i),...z.map((a,i)=>i)].find(i=>z[i].full<.45&&!(S.barn[z[i].food]>0)&&!S.plots.slice(0,n).some(q=>q&&q.type===z[i].food)),hu=hi!=null&&{i:hi,a:z[hi]};if(hu&&S.plots.slice(0,n).some(q=>!q))t={k:'s'+hu.i,seed:hu.a.food,chip:`${zimg(hu.a.e,'hungry','kti')}<b>⬅</b>${pemo(hu.a.food)}`,say:hu.a.n+' عايز '+P[hu.a.food].name+'! نزرعه'}}
     if(!t){const d=this.pets.find(p=>(p.a.clean??1)<.4);if(d)t={k:'d'+d.i,x:d.x,y:this.petY,chip:`${zimg(d.a.e,'dirty','kti')}<b>⬅</b><span>🧼</span>`,say:d.a.n+' متوسخ! نحمّيه'}}
     if(!t){const o=off(a=>a.full<.45||(a.clean??1)<.4);if(o)t=offT(o,ngNeed(o.a))}
     if(!t){const g=S.plots.slice(0,n).some(q=>q&&q.growth<1);if(!g&&S.plots.slice(0,n).some(q=>!q))t={k:'e',seed:ngFoods()[0],chip:'<span>🌱</span><b>👇</b>',say:'نزرع بذرة!'};else t={k:'g',chip:'<span>🌱</span><b>👆✨</b>',say:''}}
@@ -5783,13 +5790,13 @@ const TKST=[[0,'بذرة','من الولادة','seed'],[1.5,'نبتة صغير�
 let toyAge=null;
 const tkFits=t=>toyAge==null||(tkAge(t)<=toyAge&&!(toyAge>=3&&tkCat(t.id)==='baby'));
 renderToys=function(){
-  const th=document.querySelector('#v-toys .thero');if(th&&!th.dataset.n){th.dataset.n=1;th.className='thero tk-hero';th.innerHTML=`<img class="tk-nab" src="${NP('pose_water')}" alt=""><div><b>كل لعبة بذرة،<br>وطفلك هو اللي بيكبر</b><p>ألعاب حقيقية من نبتة من الولادة لحد ٦ سنين. اللي عليها 🎮 ليها لعبة شبهها هنا في الجنينة، وألعاب الجنينة لسن ٣ سنين وأكبر.</p></div>`}
+  const th=document.querySelector('#v-toys .thero');if(th&&!th.dataset.n){th.dataset.n=1;th.className='thero tk-hero';th.innerHTML=`<img class="tk-nab" src="${NP('pose_water')}" alt=""><div><b>كل لعبة بذرة،<br>وطفلك هو اللي بيكبر</b><p>ألعاب حقيقية من نبتة من الولادة لحد ٦ سنين. اللي عليها علامة زي كده ليها لعبة شبهها هنا في الجنينة، وألعاب الجنينة لسن ٣ سنين وأكبر.</p></div>`}
   const al=S.album||{},n=albumN(),cat=TOYCAT.find(c=>c[0]===toyCat)||TOYCAT[0],list=(cat[2]?TOYS.filter(t=>cat[2].includes(t.id)):TOYS).filter(tkFits);
   const pool=TOYS.filter(tkFits),dayT=pool.length?pool[Math.floor(Date.now()/864e5)%pool.length]:TOYS[0];
   const sun=PART&&PART.sunflower;
   $('#toyGrid').innerHTML=`
    <div class="tk-ruler">${TKST.map(([a,nm,sub,im])=>`<button class="tk-st ${toyAge===a?'on':''}" data-tage="${a}"><span class="pi">${sun?`<img src="${sun[im]}" alt="">`:''}</span><b>${nm}</b><small>${sub}</small></button>`).join('')}</div>
-   <button class="tfeat" data-toy="${dayT.id}"><span class="tfb">⭐ لعبة النهارده</span>${toyArt(dayT)}<span class="tft"><b>${dayT.n}</b><small>${dayT.en}</small><span class="chips">${dayT.sk.slice(0,3).map(k=>`<i>${k}</i>`).join('')}</span><span class="tfgo">نشوفها ◀</span></span></button>
+   <button class="tfeat" data-toy="${dayT.id}"><span class="tfb"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:.95em;height:.95em;vertical-align:-.12em;margin-inline-end:5px"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z" fill="#ffc928" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/></svg>لعبة النهارده</span>${toyArt(dayT)}<span class="tft"><b>${dayT.n}</b><small>${dayT.en}</small><span class="chips">${dayT.sk.slice(0,3).map(k=>`<i>${k}</i>`).join('')}</span><span class="tfgo">نشوفها ◀</span></span></button>
    <div class="tcats">${TOYCAT.map(c=>`<button class="tcat ${c[0]===toyCat?'on':''}" data-tcat="${c[0]}">${c[1]}</button>`).join('')}</div>
    <div class="toygrid2">${list.length?list.map(t=>{const k=tkCat(t.id),c=TKCOL[k]||TKCOL.build;return `<button class="tk-pk" data-toy="${t.id}" style="--c:${c[0]};--cs:${c[1]}"><span class="top"><span>${(TOYCAT.find(x=>x[0]===k)||['',''])[1]}</span><span class="age">${t.age||'٣+'}</span></span><span class="tim">${toyArt(t)}${t.isNew?'<i class="tnew">جديد</i>':''}${TOYGAMES[t.id]?'<i class="tk-gm">🎮</i>':''}${al[t.id]?'<i class="tgot">🧸</i>':''}</span><b>${t.n}</b><span class="leaves">${t.sk.slice(0,2).map(x=>`<i>${x}</i>`).join('')}</span></button>`}).join(''):'<p class="tk-empty">مفيش ألعاب هنا للمرحلة دي. جرّبوا قسم تاني.</p>'}</div>
    <div class="album"><div class="alh"><b>🧸 ألبوم المغامرة</b><small>${ar(n)} من ${ar(9)}</small></div>
