@@ -203,8 +203,10 @@ button:disabled{cursor:default}
 .mcard.up .emo{opacity:1}
 .basket .plus{font-family:var(--display);font-size:34px;color:var(--ink-soft);margin-inline:6px}
 .answers{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.ans{min-width:72px;height:72px;border-radius:20px;background:linear-gradient(180deg,#fff,var(--cream));box-shadow:0 5px 0 var(--cream-d),0 0 0 2px var(--cream-d);font-family:var(--display);font-size:32px;display:grid;place-items:center;padding-inline:10px}
+.ans{min-width:78px;height:78px;border-radius:22px;background:linear-gradient(180deg,#fffdf4 0%,#f7e8c8 70%,#efdcb4 100%);box-shadow:0 6px 0 #c9a86e,0 0 0 3px #fffdf4,0 10px 14px rgba(60,40,10,.18);font-family:var(--display);font-size:34px;display:grid;place-items:center;padding-inline:12px;animation:ansbob 3.2s ease-in-out infinite}
 .ans img{width:56px;height:auto;max-width:none}
+@keyframes ansbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.ans{animation:none!important}}
 .ans.good{background:#d4f5c0;box-shadow:0 5px 0 #8fcf73,0 0 0 2px #8fcf73;animation:plotpop .35s}
 .ans.bad{background:#ffd6dc;box-shadow:0 5px 0 #f19aa6,0 0 0 2px #f19aa6;animation:shake .35s}
 @keyframes plotpop{40%{transform:scale(1.1)}}
@@ -989,7 +991,7 @@ button.spc{cursor:pointer}.spc.ok{background:#c9f0b8;box-shadow:0 0 0 3px #3fb54
 .hub.kgrid .gcard.daily{box-shadow:0 7px 0 #e0a800,0 0 0 4px #ff178c}
 .stage.scn{background:var(--scn) center/cover no-repeat,var(--paper);position:relative;overflow:hidden;display:block;padding:0;min-height:clamp(380px,56vh,620px)}
 .stage.scn>#scnCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
-.stage.scn>#stageIn{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:16px 14px 76px;text-align:center}
+.stage.scn>#stageIn{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:16px 14px 78px;text-align:center}
 body.ingame .amb,body.ingame .idle{display:none!important}
 .stage.scn .qrow{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .stage.scn .bigart .emo.big,.stage.scn .bigart>.emo{filter:drop-shadow(0 8px 4px rgba(0,0,0,.25))}
