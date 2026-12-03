@@ -568,7 +568,7 @@ button:disabled{cursor:default}
 .toggle.on::after{inset-inline-start:27px}
 
 /* ---------- title ---------- */
-#title{position:fixed;inset:0;z-index:70;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 58%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+#title{position:fixed;inset:0;z-index:70;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 58%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding-left:var(--gut-l);padding-right:var(--gut-r)}
 #title .rays{position:absolute;top:-40vmax;left:50%;width:120vmax;height:120vmax;margin-left:-60vmax;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 10deg,transparent 10deg 20deg);border-radius:50%;animation:spin 40s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 #title .hills{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none}
@@ -576,7 +576,7 @@ button:disabled{cursor:default}
 .logo{font-family:var(--display);font-size:clamp(40px,11vw,64px);color:#fff;line-height:1;text-shadow:0 3px 0 var(--leaf-d),0 6px 0 var(--leaf-d),0 10px 14px rgba(0,0,0,.18);-webkit-text-stroke:2px var(--leaf-d);paint-order:stroke fill}
 .tagline{font-weight:800;color:var(--ink);font-size:18px;background:rgba(255,255,255,.7);padding:2px 14px;border-radius:999px}
 #tCv{width:150px;height:176px}
-.tlogo{width:min(250px,64vw);aspect-ratio:480/380;filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
+.tlogo{width:min(208px,52vw);aspect-ratio:480/380;filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
 .hlogo{width:80px;height:50px;flex:none;padding:3px 9px;border-radius:18px;background-color:rgba(255,253,246,.94);background-origin:content-box;box-shadow:0 3px 0 var(--cream-d)}
 /* night: keep text on the sky readable */
 .night .ph h2,.night .hubh{color:#fff;text-shadow:0 2px 0 var(--leaf-d),0 0 14px rgba(0,0,0,.35)}
@@ -585,11 +585,11 @@ button:disabled{cursor:default}
 @media (max-height:680px){.tlogo{width:min(200px,56vw,26vh)}#tCv{width:auto;height:min(176px,20vh)}.logo{font-size:clamp(34px,7vh,56px)}#title{gap:6px}.tagline{font-size:15px}.tbtns{gap:8px}}
 @media (max-height:520px) and (orientation:landscape){#tCv{position:absolute!important;bottom:6vh;inset-inline-start:7vw;height:46vh}.tbtns{flex-direction:row}.tbtns .btn.big{min-width:170px}.tbtns .btn.big.red{font-size:26px}.tlogo{width:min(200px,30vh)}}
 .tl2{width:96px;height:80px;flex:none}
-.tbtns{display:flex;flex-direction:column;gap:12px;align-items:center;margin-top:4px}
+.tbtns{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:10px}
 .tbtns .btn.big{min-width:230px}
-.tbtns .btn.big.red{font-size:32px}
-.tbtns .btn.big.sec{background:linear-gradient(180deg,#ffffff,#e4f7ef);color:#0b6f72;box-shadow:0 5px 0 #9fd3c0,0 0 0 3px #fff,0 12px 20px rgba(20,60,50,.16);font-size:26px;opacity:1;filter:none;display:inline-flex;align-items:center;justify-content:center}
-.tbtns .btn.big.sec:active{transform:translateY(2px);box-shadow:0 3px 0 #9fd3c0,0 0 0 3px #fff}
+.tbtns .btn.big.red{font-size:34px;min-width:252px;padding-top:14px;padding-bottom:14px}
+.tbtns .tadv{background:rgba(255,255,255,.82);color:#0b6f72;box-shadow:0 3px 0 rgba(11,133,135,.28);font-size:18px;font-weight:800;min-width:0;padding:9px 22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.tbtns .tadv:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(11,133,135,.28)}
 .tsub{font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tforage{font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.18);border-radius:99px;padding:2px 12px}
 
@@ -1377,7 +1377,7 @@ body:has(#ac) #mas,body:has(#bsky) #mas{display:none!important}
 .tab i.ti{display:grid;place-items:center;filter:none;color:#2f6f73;height:28px}.tab i.ti svg{width:27px;height:27px}
 .tab.on i.ti{color:#06686a}
 .tab:not(.on) i.ti{opacity:.78}
-.tsnd{position:absolute;top:max(12px,env(safe-area-inset-top,0px));inset-inline-start:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#06686a;box-shadow:0 3px 10px rgba(0,0,0,.15);z-index:3}
+#title > .tsnd{position:absolute!important}.tsnd{position:absolute;top:max(12px,env(safe-area-inset-top,0px));inset-inline-start:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#06686a;box-shadow:0 3px 10px rgba(0,0,0,.15);z-index:3}
 .tsnd svg{width:24px;height:24px}.tsnd .off{display:none}.tsnd.mute .on{display:none}.tsnd.mute .off{display:block}
 .tbub{position:relative;max-width:min(300px,84vw);background:#fff;color:#16494b;font-weight:800;font-size:16px;line-height:1.5;text-align:center;border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 rgba(0,0,0,.12);animation:bubin .5s cubic-bezier(.3,1.5,.5,1) .6s both;z-index:2}
 .tbub::after{content:"";position:absolute;bottom:-9px;left:50%;translate:-50% 0;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -1925,16 +1925,12 @@ html.boot #title::after{content:"بنجهّز الجنينة…";position:fixed;
     <path d="M0 165 Q120 135 240 160 T400 150 V200 H0Z" fill="#5ea845"/>
   </svg>
   <div class="brand tlogo" role="img" aria-label="نبتة"></div>
-  <div class="logo">جنينة نبتة</div>
   <div class="tagline">نزرع، نسقي، ونحمي الزرع من الدود!</div>
-  <div class="tforage">لعبة لأطفال من ٣ لـ ٦ سنين · دوس ▶ وابدأ</div>
   <canvas id="tCv" width="340" height="400"></canvas>
   <div class="tbtns">
     <button class="btn big red" id="tPlay">▶ يلا نلعب</button>
-    <button class="btn big sec" id="tGarden"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.14em;margin-inline-end:8px"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13l-6 2.5-6-2.5-6 2.5z" fill="#ffe3a0" stroke="#0b8587" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v13M15 6.5v13" stroke="#0b8587" stroke-width="1.5"/></svg>المغامرة</button>
+    <button class="btn tadv" id="tGarden"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.05em;height:1.05em;vertical-align:-.14em;margin-inline-end:8px"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13l-6 2.5-6-2.5-6 2.5z" fill="#ffe3a0" stroke="#0b8587" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v13M15 6.5v13" stroke="#0b8587" stroke-width="1.5"/></svg>المغامرة</button>
   </div>
-  <div class="tkids" id="tKids"></div>
-  <div class="tsub" id="tStars"></div>
 </div>
 
 <div class="scrim" id="scrim" dir="rtl" lang="ar"><div class="sheet" id="sheet"></div></div>
@@ -6144,7 +6140,7 @@ new MutationObserver(ms=>{if(ms.some(m=>m.target.id==='stage'&&m.addedNodes.leng
 (()=>{const sky=$('#sky');if(!sky||!FX.on)return;const E=['🍃','✨','🦋','🌸','🍃','✨','🫧','🌼'];E.forEach((e,i)=>{const d=document.createElement('i');d.className='amb';d.textContent=e;d.style.cssText=`top:${10+((i*37)%70)}%;animation-duration:${18+(i*7)%16}s;animation-delay:${-i*4.3}s;font-size:${14+(i*5)%14}px`;sky.appendChild(d)})})();
 
 /* =================== TITLE =================== */
-function openTitle(){overlayOn='title';$('#title').hidden=false;naApply($('#tArt'),'pose_wave');document.body.classList.add('ontitle');try{renderKids()}catch(e){}$('#tStars').textContent=totalStars()?'⭐ '+ar(totalStars())+' من '+ar(LEVELS.length*3)+' نجمة':''}
+function openTitle(){overlayOn='title';$('#title').hidden=false;naApply($('#tArt'),'pose_wave');document.body.classList.add('ontitle');try{renderKids()}catch(e){}}
 function closeTitle(tab){audio();SND.pop();$('#title').hidden=true;document.body.classList.remove('ontitle');overlayOn=null;setTab(tab);
   const firstRun=!(S.stats.planted>0);  // first visit: let the child play straight away; name, daily gift and orders come later
   if(tab==='garden'&&!S.ordIntro&&!firstRun){S.ordIntro=1;setTimeout(()=>{say('الزباين بيطلبوا محاصيل! 🐰 نزرع اللي طالبينه ونحصده ونسلّمه، ونكسب عملات كتير 📦',9000);speak('الزباين بيطلبوا محاصيل! نزرع اللي طالبينه ونسلّمه')},1500)}
@@ -6152,7 +6148,17 @@ function closeTitle(tab){audio();SND.pop();$('#title').hidden=true;document.body
   const gift=()=>{if(dailyDue())setTimeout(openDaily,350)};
   if(firstRun)return;
   if(!S.named)setTimeout(()=>askName(gift),350);else{gift();if(S.name)speak('أهلاً يا '+S.name)}}
-$('#tPlay').onclick=()=>closeTitle('garden');
+/* who is playing: asked after the play tap, and only when there is more than one profile */
+function kidsSheet(){const l=kidSync();
+  if(l.length<2){closeTitle('garden');return}
+  SND.pop();
+  openSheet('مين بيلعب؟','كل طفل ليه جنينته ونجومه لوحده',`<div class="tkids ksheet">${l.map(k=>`<button class="kid ${k.id===PID?'on':''}" data-pk="${k.id}"><img src="${kidAv(k)}" alt=""><b>${clean(k.name)||'بطل نبتة'}</b>${k.age?`<small>${ar(k.age)} سنين</small>`:''}</button>`).join('')}<button class="kid add" data-kidnew><span>＋</span><b>طفل جديد</b></button></div>`,e=>{
+    const b=e.target.closest('[data-pk]');
+    if(b){const id=b.dataset.pk;SND.tap();
+      if(id!==PID){save();try{localStorage.setItem('nabta-cur',id)}catch(_){}location.hash='#play';location.reload();return}
+      closeSheet();closeTitle('garden');return}
+    if(e.target.closest('[data-kidnew]')){closeSheet();setTimeout(newKid,200)}})}
+$('#tPlay').onclick=()=>kidsSheet();
 (function(){const sn=$('#tSnd');
  const muted=()=>!!S&&S.voice===false&&!S.music;
  const sync=()=>{try{sn.classList.toggle('mute',muted())}catch(_){}};
@@ -6257,7 +6263,7 @@ function start(seed){
   openTitle();document.documentElement.classList.remove('boot');
   // deep links from the store: #g=<game id> opens that game, #toys opens our toys
   const deep=()=>{const h=location.hash,m=h.match(/g=(\w+)/),id=m&&m[1];const go=t=>{$('#title').hidden=true;document.body.classList.remove('ontitle');overlayOn=null;setTab(t)};
-    if(id&&GAMES.some(g=>g.id===id)){go('play');setTimeout(()=>openGame(id),120)}else if(/toys/.test(h))go('toys')};
+    if(id&&GAMES.some(g=>g.id===id)){go('play');setTimeout(()=>openGame(id),120)}else if(/play/.test(h))go('garden');else if(/toys/.test(h))go('toys')};
   setTimeout(deep,150);addEventListener('hashchange',deep);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{catchUp();last=performance.now()}});
   addEventListener('pagehide',save);
