@@ -1394,11 +1394,15 @@ img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 #title .tscene{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;pointer-events:none;z-index:0;overflow:hidden}
 .ts-sun{position:absolute;top:232px;right:10px;left:auto;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#fff7b0,#ffd84a 60%,#ffc928);box-shadow:0 0 50px 20px rgba(255,230,120,.65);animation:tsun 6s ease-in-out infinite}
 @keyframes tsun{50%{scale:1.08;box-shadow:0 0 64px 28px rgba(255,230,120,.75)}}
-.ts-cl{position:absolute;display:block;height:30px;border-radius:40px;background:#fff;opacity:.92;box-shadow:inset 0 -6px 0 #dbeef7;animation:tscl linear infinite}
-.ts-cl::before,.ts-cl::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:inset 0 -6px 0 #dbeef7}
-.ts-cl::before{width:44px;height:44px;top:-20px;left:12px}.ts-cl::after{width:34px;height:34px;top:-12px;left:50px}
-.ts-cl.c1{width:96px;top:22%;animation-duration:38s}.ts-cl.c2{width:76px;top:34%;animation-duration:52s;animation-delay:-20s;opacity:.75}.ts-cl.c3{width:110px;top:12%;animation-duration:64s;animation-delay:-40s;opacity:.85}
-@keyframes tscl{from{translate:-140px 0}to{translate:calc(100vw + 140px) 0}}
+/* drifting clouds are confined to a strip of open sky above the logo lockup, so they never
+   cross the brand art, the "جنينة نبتة" wordmark, the tagline or the sun */
+#title .ts-sky{position:absolute;left:0;right:0;top:4px;height:48px;overflow:hidden;pointer-events:none}
+@media (max-height:842px){#title .ts-sky{display:none}}
+.ts-cl{position:absolute;display:block;height:18px;border-radius:40px;background:#fff;opacity:.9;box-shadow:inset 0 -4px 0 #dbeef7;animation:tscl linear infinite}
+.ts-cl::before,.ts-cl::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:inset 0 -4px 0 #dbeef7}
+.ts-cl::before{width:28px;height:28px;top:-13px;left:8px}.ts-cl::after{width:22px;height:22px;top:-8px;left:33px}
+.ts-cl.c1{width:70px;top:24px;animation-duration:62s}.ts-cl.c2{width:52px;top:30px;animation-duration:78s;animation-delay:-30s;opacity:.7}.ts-cl.c3{width:80px;top:19px;animation-duration:94s;animation-delay:-58s;opacity:.82}
+@keyframes tscl{from{translate:-130px 0}to{translate:calc(100vw + 130px) 0}}
 .ts-trees{position:absolute;left:0;right:0;bottom:29.5%;height:150px;pointer-events:none}
 .ts-trees img{position:absolute;bottom:0;width:auto;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(20,60,20,.10))}
 .ts-trees img.l{left:1.5%;height:74%}
@@ -1912,7 +1916,7 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 </div>
 
 <div id="title" dir="rtl" lang="ar">
-  <div class="rays"></div><div class="tscene" aria-hidden="true"><div class="ts-sun"></div><i class="ts-cl c1"></i><i class="ts-cl c2"></i><i class="ts-cl c3"></i>
+  <div class="rays"></div><div class="tscene" aria-hidden="true"><div class="ts-sun"></div><div class="ts-sky"><i class="ts-cl c1"></i><i class="ts-cl c2"></i><i class="ts-cl c3"></i></div>
   <div class="ts-trees" aria-hidden="true"><img class="l" data-slot="tree_round" alt=""><img class="r" data-slot="tree_round" alt=""></div></div>
   <div class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <button class="tsnd nround" id="tSnd" type="button" aria-label="الصوت"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
@@ -5632,9 +5636,13 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     const night=yardNight();this.night=night;
     if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'orchard',seed:21,hz:.28,notrees:1},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
     {const g2=cvb.getContext('2d'),kx=cvb.width/W,hy=H*.28;
-     [[.06,1.05],[.24,.74],[.43,.96],[.62,.68],[.8,1.02],[.95,.72]].forEach(([fx,sc])=>{
-       const a=ART.get('tree_round');if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.97;g2.drawImage(a,fx*W*kx-h/2,(hy+6*kx)-h,h,h);g2.globalAlpha=1});
-     [[.13,.5],[.34,.42],[.53,.5],[.72,.4],[.9,.46]].forEach(([fx,sc])=>{
+     // two rows so the tree line reads as depth, not wallpaper: a pale far row higher up the slope
+     // (small, mixed shapes) and a full-size near row below it with gaps at .30 and .68
+     [[.02,'tree_round',.46],[.16,'tree_palm',.52],[.35,'tree_round',.42],[.58,'tree_palm',.5],[.74,'tree_round',.44],[.91,'tree_palm',.48]].forEach(([fx,k,sc])=>{
+       const a=ART.get(k);if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.74;g2.drawImage(a,fx*W*kx-h/2,(hy-9*kx)-h,h,h);g2.globalAlpha=1});
+     [[.07,'tree_round',1.02],[.19,'tree_palm',.86],[.44,'tree_round',.94],[.55,'tree_palm',.8],[.8,'tree_round',1],[.93,'tree_palm',.84]].forEach(([fx,k,sc])=>{
+       const a=ART.get(k);if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.97;g2.drawImage(a,fx*W*kx-h/2,(hy+7*kx)-h,h,h);g2.globalAlpha=1});
+     [[.13,.52],[.31,.42],[.5,.5],[.68,.4],[.87,.46]].forEach(([fx,sc])=>{
        const a=ART.get('bush');if(!a)return;const h=H*.075*sc*2*kx;g2.drawImage(a,fx*W*kx-h/2,(hy+10*kx)-h,h,h)});
      g2.globalAlpha=1}
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
