@@ -350,6 +350,12 @@ button:disabled{cursor:default}
 .shtg .shp{width:150px;height:150px;animation:plotpop .4s}
 .ans.shp{width:100px;height:100px;padding:8px}
 .ans .shp{width:78px;height:78px}
+.qsplat{width:46px;height:40px;flex:none}
+.qsplat::before{width:10px;height:10px;top:-4px;inset-inline-end:-5px}
+.qsplat::after{width:7px;height:7px;bottom:-2px;inset-inline-start:-6px}
+.qchip{width:46px;height:46px;flex:none;display:grid;place-items:center}
+.qchip .shp{width:40px;height:40px;display:block}
+.ans.shp{background:linear-gradient(180deg,#fff 60%,#f6f9fb);border-radius:24px;box-shadow:0 6px 0 var(--ac,#e6d6b8),0 0 0 3px var(--ab,#f3e9d6)}
 .pzb{position:relative;display:grid;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 4px #fff,0 4px 0 6px var(--cream-d);margin:4px auto}
 .pzghost{position:absolute;inset:0;opacity:.3;filter:grayscale(.3);pointer-events:none}
 .pzs{position:relative;outline:1.5px dashed rgba(10,128,131,.35);outline-offset:-1px}
@@ -1034,7 +1040,7 @@ button.spc{cursor:pointer}.spc.ok{background:#c9f0b8;box-shadow:0 0 0 3px #3fb54
 .stage.scn>#scnCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
 .stage.scn>#stageIn{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:16px 14px 78px;text-align:center}
 body.ingame .amb,body.ingame .idle{display:none!important}
-.stage.scn .qrow{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.stage.scn .qrow{background:#fff;border-radius:22px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .stage.scn .bigart .emo.big,.stage.scn .bigart>.emo{filter:drop-shadow(0 8px 4px rgba(0,0,0,.25))}
 .stage.scn .tut .tuth{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 
@@ -1128,7 +1134,7 @@ body.ingame .amb,body.ingame .idle{display:none!important}
 .tut.k .tuth b{color:var(--c,#0b8587)}
 /* ===== R32 animation layer ===== */
 .fxring{position:fixed;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:5px solid var(--c);z-index:90;pointer-events:none;animation:fxring .65s ease-out forwards}
-@keyframes fxring{to{transform:scale(7);opacity:0;border-width:1px}}
+@keyframes fxring{to{transform:scale(var(--rs,7));opacity:0;border-width:1px}}
 .fxfly{position:fixed;z-index:91;font-style:normal;font-size:30px;pointer-events:none;filter:drop-shadow(0 0 8px #ffe066)}
 .fxx{position:fixed;z-index:91;font-style:normal;font-size:34px;color:#ef3b3b;font-weight:900;pointer-events:none;translate:-50% -50%;animation:fxx .6s ease-out forwards;text-shadow:0 2px 0 #fff}
 @keyframes fxx{0%{scale:.3;opacity:0}30%{scale:1.4;opacity:1}100%{scale:1;opacity:0;translate:-50% -90%}}
@@ -3213,12 +3219,12 @@ const QGEN={
  color(){
   const no=pickL([2,3,3,4,4]),bu=pickL([4,3,2,1,0]),tg=deal('k',CLRS),set=[tg,...shuffle(CLRS.filter(c=>c!==tg)).slice(0,no-1)],balloons=Q.n<=bu;
   Q.say=(balloons?'فين البلونة':'فين الحاجة')+' اللي لونها '+tg.name.slice(2)+'؟';
-  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="splat" style="--c:${tg.hex}" aria-label="${tg.name}"></div><div class="answers">${shuffle(set).map(c=>`<button class="ans ${balloons?'bal':'obj'}" data-a="${c.id}" data-ok="${c===tg?1:0}" aria-label="${c.name}">${cimg(balloons?balSpr(c.id):objSpr(c.id),c.name)}</button>`).join('')}</div><div class="how">نلمس اللي لونه زي البقعة دي</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><span class="splat qsplat" style="--c:${tg.hex}" aria-label="${tg.name}"></span><div class="q">${Q.say}</div>${sayBtn}</div><div class="answers">${shuffle(set).map(c=>`<button class="ans ${balloons?'bal':'obj'}" data-a="${c.id}" data-ok="${c===tg?1:0}" aria-label="${c.name}">${cimg(balloons?balSpr(c.id):objSpr(c.id),c.name)}</button>`).join('')}</div><div class="how">نلمس اللي لونه زي البقعة دي</div>`;
  },
  shapes(){
   const L=glv('shapes'),no=pickL([2,3,3,4,4]),tg=deal('s',SHAPES),set=[tg,...shuffle(SHAPES.filter(x=>x!==tg)).slice(0,no-1)],same=L<=2||(L===3&&Q.n<=3),col=rnd(CLRS).hex;
   Q.say='فين '+tg.n+'؟';
-  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="shtg">${shapeSVG(tg.id)}</div><div class="answers">${shuffle(set).map(x=>`<button class="ans shp" data-a="${x.id}" data-ok="${x===tg?1:0}" aria-label="${x.n}" ${L>=5?`style="transform:rotate(${Math.round(Math.random()*50-25)}deg)"`:''}>${shapeSVG(x.id,same?col:rnd(CLRS).hex)}</button>`).join('')}</div><div class="how">نلمس الشكل اللي زي الرسمة المنقّطة</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><span class="qchip">${shapeSVG(tg.id,same?col:'#0faeb0')}</span><div class="q">${Q.say}</div>${sayBtn}</div><div class="answers">${shuffle(set).map(x=>`<button class="ans shp" data-a="${x.id}" data-ok="${x===tg?1:0}" aria-label="${x.n}" ${L>=5?`style="transform:rotate(${Math.round(Math.random()*50-25)}deg)"`:''}>${shapeSVG(x.id,same?col:rnd(CLRS).hex)}</button>`).join('')}</div><div class="how">نلمس الشكل اللي زي ده</div>`;
  },
  opp(){
   const L=glv('opp'),no=pickL([2,2,3,3,4]),p=deal('op',OPP),flip=Math.random()<.5,[aw,ae,bw,be]=flip?[p[2],p[3],p[0],p[1]]:p;
@@ -6383,10 +6389,10 @@ FX.enter=()=>{const st=$('#stage');if(!st)return;
   st.querySelectorAll(ITEMSEL).forEach((el,i)=>{el.style.setProperty('--i',i);
     FX.a(el,[{scale:'0',rotate:(i%2?12:-12)+'deg',translate:'0 50px',opacity:0},{scale:'1.12',rotate:'0deg',translate:'0 -6px',opacity:1,offset:.65},{scale:'1',translate:'0 0'}],{duration:560,delay:260+i*65,easing:'ease-out',fill:'backwards'})});
   FX.mas('idle')};
-FX.ring=(el,col)=>{const c=center(el),r=document.createElement('i');r.className='fxring';r.style.cssText=`left:${c.x}px;top:${c.y}px;--c:${col||'#ffd23f'}`;document.body.appendChild(r);setTimeout(()=>r.remove(),700)};
+FX.ring=(el,col,rs)=>{const c=center(el),r=document.createElement('i');r.className='fxring';r.style.cssText=`left:${c.x}px;top:${c.y}px;--c:${col||'#ffd23f'}${rs?';--rs:'+rs:''}`;document.body.appendChild(r);setTimeout(()=>r.remove(),700)};
 FX.fly=(from,to,txt)=>{if(!from||!to||!FX.on)return;const a=center(from),b=center(to),s=document.createElement('i');s.className='fxfly';s.textContent=txt||'⭐';s.style.cssText=`left:${a.x}px;top:${a.y}px`;document.body.appendChild(s);
   const dx=b.x-a.x,dy=b.y-a.y,an=FX.a(s,[{translate:'-50% -50%',scale:'.4',rotate:'0deg'},{translate:`calc(-50% + ${dx*.35}px) calc(-50% + ${dy*.2-90}px)`,scale:'1.6',rotate:'180deg',offset:.45},{translate:`calc(-50% + ${dx}px) calc(-50% + ${dy}px)`,scale:'.6',rotate:'360deg'}],{duration:750,easing:'cubic-bezier(.4,0,.3,1)'});
-  if(an)an.onfinish=()=>{s.remove();FX.a(to,[{scale:'1'},{scale:'2'},{scale:'1'}],{duration:350,easing:SPRING});FX.ring(to,'#fff3a0')};else s.remove()};
+  if(an)an.onfinish=()=>{s.remove();FX.a(to,[{scale:'1'},{scale:'2'},{scale:'1'}],{duration:350,easing:SPRING});FX.ring(to,'#fff3a0',2.5)};else s.remove()};
 FX.good=btn=>{FX.a(btn,[{scale:'1'},{scale:'1.35 .75'},{scale:'.85 1.2'},{scale:'1.12 .95'},{scale:'1'}],{duration:600,easing:'ease-out'});FX.ring(btn);
   btn.parentElement&&[...btn.parentElement.children].forEach(o=>{if(o!==btn)FX.a(o,[{opacity:1,scale:'1'},{opacity:.25,scale:'.8'}],{duration:350,fill:'forwards'})});
   FX.fly(btn,document.querySelector('#qprog i.cur'));
