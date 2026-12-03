@@ -192,7 +192,7 @@ button:disabled{cursor:default}
 .mode.on{box-shadow:0 4px 0 var(--leaf-d),0 0 0 3px var(--leaf)}
 .stage{background:var(--paper);border-radius:26px;padding:16px;min-height:300px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;box-shadow:0 4px 0 var(--cream-d)}
 .stage .q{font-family:var(--display);font-size:26px;color:var(--ink);text-wrap:balance;line-height:1.2}
-.basket{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;max-width:360px;background:#fff6e2;border-radius:20px;padding:12px}
+.basket{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;max-width:360px;background:linear-gradient(180deg,#f8e6bd 0%,#eed7a4 55%,#e3c58b 100%);border-radius:18px 18px 26px 26px;padding:12px 14px 16px;box-shadow:0 7px 0 #c39f63,0 0 0 3px #fffaf0 inset,0 12px 18px rgba(60,40,10,.2)}
 .basket img{width:46px;height:auto;max-width:none}
 .emo{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;line-height:1;display:inline-block}
 .basket .emo{font-size:40px}
@@ -213,13 +213,13 @@ button:disabled{cursor:default}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:360px}
 .mcard{aspect-ratio:1;border-radius:16px;background:linear-gradient(135deg,#5cc25a,var(--leaf-d));box-shadow:0 4px 0 #23602c;display:grid;place-items:center;max-width:100%;position:relative;overflow:hidden;transition:transform .2s}
-.mcard::before{content:"🌱";font-size:26px;opacity:.5}
+.mcard::before{content:"";width:36%;height:36%;border-radius:2% 100% 2% 100%;background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.18));transform:rotate(-14deg);box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .mcard img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;opacity:0;transition:opacity .15s;max-width:none}
 .mcard.up{background:var(--cream);transform:rotateY(0)}
 .mcard.up::before{content:none}
 .mcard.up img{opacity:1}
 .mcard.got{background:#e3f6d6;box-shadow:0 4px 0 #a8d48f}
-.streak{font-weight:800;color:var(--ink-soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:1.4em}
+.streak{font-weight:800;color:#4a5a3a;font-size:15px;font-variant-numeric:tabular-nums;min-height:1.4em;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 16px;box-shadow:0 4px 0 rgba(0,0,0,.1)}
 
 /* games hub */
 .hub{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
