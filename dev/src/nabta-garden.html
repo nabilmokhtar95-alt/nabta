@@ -4147,7 +4147,7 @@ function startLevel(i){
   G={i,L,t:L.time+(L.endless?0:upL('time')*5),hearts:3,lost:0,blooms:0,coins:0,over:false,paused:true,clock:0,shake:0,
      player:{x:210,y:ysY(380),face:1,can:0,cap:3+(S.owned.bigcan?1:0)+(L.endless?0:upL('can')),speedT:0,walk:0,hurt:0},
      plants:SLOTS.slice(0,L.plants).map(([x,y])=>newPlant(x,ysY(y),types)),el:0,
-     bugs:[],items:[],parts:[],shots:[],pets:['dog','cat','bunny'].filter(k=>hasD(k)).map((k,i)=>({k,x:180+i*30,y:ysY(400),cd:4,tx:null})),lady:null,rainT:0,bugT:L.every?L.every*.6:0,coinT:2,pwT:8,minT:5,
+     bugs:[],items:[],parts:[],shots:[],pets:['dog','cat','bunny'].filter(k=>hasD(k)).map((k,i)=>({k,x:180+i*30,y:ysY(400),cd:4,tx:null})),lady:null,leaves:[],leafT:.4,rainT:0,bugT:L.every?L.every*.6:0,coinT:2,pwT:8,minT:5,
      boss:L.boss?{...L.boss,x:210,y:ysY(60),hpMax:L.boss.hp,inv:0,dashT:4,dashing:0,dead:false,vx:0}:null,
      flies:WORLDS[L.w].night?Array.from({length:12},()=>({x:Math.random()*GW,y:Math.random()*GH,a:Math.random()*6})):[]};
   if(!L.endless&&L.k>=2&&!L.boss&&Math.random()<.6)rnd(G.plants).gold=true;
@@ -4230,6 +4230,9 @@ function gUpdate(dt){
   if(P0.speedT>0)P0.speedT-=dt;if(P0.hurt>0)P0.hurt-=dt;
   if(dist(P0,WELL)<66&&P0.can<P0.cap){P0.can=P0.cap;SND.water();gp(WELL.x,WELL.y-10,'#7cc8f5',14,80)}
   if(G.rainT>0)G.rainT-=dt;
+  if((G.leafT-=dt)<=0){G.leafT=1.1+Math.random()*1.7;G.leaves.push({x:-16-Math.random()*30,y:GH*.1+Math.random()*GH*.72,vx:15+Math.random()*24,vy:4+Math.random()*8,a:Math.random()*6.28,s:.7+Math.random()*.6})}
+  for(const lf of G.leaves){lf.x+=lf.vx*dt;lf.y+=(Math.sin(G.clock*1.5+lf.a)*10+lf.vy)*dt;lf.a+=dt*1.5}
+  if(G.leaves.length>40||G.leaves.some(lf=>lf.x>GW+30))G.leaves=G.leaves.filter(lf=>lf.x<GW+30&&lf.y<GH+24);
   for(const p of G.plants){
     if(p.pop>0)p.pop-=dt;
     if(p.dead){if((p.re-=dt)<=0)Object.assign(p,newPlant(p.x,p.y,plantTypes(L.w)),{water:.6});continue}
@@ -4422,10 +4425,14 @@ function gDraw(){
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=shade(WORLDS[G.L.w].grass[1],-.25);g.fillRect(0,0,v.w,v.h);
   let sx=0,sy=0;if(G.shake>0){sx=(Math.random()-.5)*10;sy=(Math.random()-.5)*10}
   g.setTransform(dpr*v.s,0,0,dpr*v.s,dpr*(v.ox+sx),dpr*(v.oy+sy));
-  g.drawImage(makeBg(G.L.w),0,0,GW,GH);
+  const pdx=clamp((P0.x-GW*.5)*-.022,-5,5),pdy=clamp((P0.y-GH*.5)*-.012,-3,3);
+  g.drawImage(makeBg(G.L.w),pdx-5,pdy-5,GW+10,GH+10);
+  for(const lf of G.leaves){g.save();g.globalAlpha=.9;g.translate(lf.x,lf.y);g.rotate(lf.a+Math.sin(G.clock*2.2+lf.a)*.6);g.scale(lf.s,lf.s);
+    g.beginPath();g.moveTo(-6,0);g.quadraticCurveTo(0,-5,6,0);g.quadraticCurveTo(0,5,-6,0);blob(g,'#8fd15a','#4f8a2a',1.1);g.restore()}
+  g.globalAlpha=1;
   G.items.forEach(drawItem);
-  const ents=[{y:WELL.y,ax:WELL.x,ay:WELL.y,d:()=>drawWell(t,P0.can===0)}];
-  G.plants.forEach(p=>ents.push({y:p.y,ax:p.x,ay:p.y,d:()=>drawGPlant(p)}));
+  const ents=[{y:WELL.y,ax:WELL.x,ay:WELL.y,sw:.006,d:()=>drawWell(t,P0.can===0)}];
+  G.plants.forEach(p=>ents.push({y:p.y,ax:p.x,ay:p.y,sw:p.bloom?0:.016,d:()=>drawGPlant(p)}));
   G.bugs.forEach(b=>ents.push({y:b.y,ax:b.x,ay:b.y,d:()=>{g.save();if(b.flee){g.globalAlpha=Math.max(0,b.l);g.translate(b.x,b.y);g.rotate(b.spin);g.translate(-b.x,-b.y)}BUGDRAW[b.k](g,b.x,b.y,1,b.t,b.dir,false,b.h||0);g.restore()}}));
   ents.push({y:P0.y,ax:P0.x,ay:P0.y,d:()=>{
     if(P0.speedT>0){g.globalAlpha=.25;drawNabta(g,P0.x-P0.face*14,P0.y,.95,{t,walk:P0.walk,face:P0.face});g.globalAlpha=1}
@@ -4438,7 +4445,12 @@ function gDraw(){
     if(B.dashing>0){g.fillStyle='rgba(255,80,80,.22)';g.beginPath();g.ellipse(B.x,B.y-10,40,24,0,0,7);g.fill()}
     BUGDRAW[B.k](g,B.x,B.y,B.size,t*1.3,B.vx>0?1:-1,true);g.restore();if(B.charge>0){g.save();g.globalAlpha=.6+Math.sin(t*30)*.3;circ(g,B.x,B.y-B.size*20,10,'#ef3b3b','#fff',2);g.fillStyle='#fff';g.font='800 14px '+getFont();g.textAlign='center';g.textBaseline='middle';g.fillText('!',B.x,B.y-B.size*20+1);g.restore()}}});
   G.pets.forEach(pt=>ents.push({y:pt.y,ax:pt.x,ay:pt.y,d:()=>{ell(g,pt.x,pt.y+2,12,4,'rgba(0,0,0,.2)');g.font='30px '+EF;g.textAlign='center';g.textBaseline='bottom';g.fillText({dog:'🐶',cat:'🐱',bunny:'🐰'}[pt.k],pt.x,pt.y-Math.abs(Math.sin(t*10+pt.x))*4)}}));
-  ents.sort((a,b)=>a.y-b.y).forEach(e=>{if(FZ>1.001){g.save();g.translate(e.ax,e.ay);g.scale(FZ,FZ);g.translate(-e.ax,-e.ay);e.d();g.restore()}else e.d()});
+  ents.sort((a,b)=>a.y-b.y).forEach(e=>{const sw=e.sw||0;
+    if(FZ>1.001||sw){g.save();
+      if(FZ>1.001){g.translate(e.ax,e.ay);g.scale(FZ,FZ);g.translate(-e.ax,-e.ay)}
+      if(sw){g.translate(e.ax,e.ay);g.rotate(Math.sin(t*1.5+e.ax*.06)*sw);g.translate(-e.ax,-e.ay)}
+      e.d();g.restore()}
+    else e.d()});
   for(const sh of G.shots){circ(g,sh.x,sh.y,9,ballG(g,sh.x-2,sh.y-3,9,'#9be05a'),'#4a7a1a',1.5);g.globalAlpha=.4;circ(g,sh.x-sh.vx*.04,sh.y-sh.vy*.04,6,'#9be05a');g.globalAlpha=1}
   if(G.lady)drawLady(g,G.lady.x,G.lady.y+Math.sin(t*10)*2,1.3,t);
   if(G.rainT>0||WORLDS[G.L.w].rainy){g.strokeStyle=G.rainT>0?'rgba(140,190,240,.65)':'rgba(170,210,250,.35)';g.lineWidth=2;for(let i=0;i<70;i++){const x=(i*53+t*90)%GW,y=(i*97+t*520)%GH;g.beginPath();g.moveTo(x,y);g.lineTo(x-4,y+12);g.stroke()}}
