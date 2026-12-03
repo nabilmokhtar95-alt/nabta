@@ -321,7 +321,7 @@ button:disabled{cursor:default}
 .ans.shp{width:100px;height:100px;padding:8px}
 .ans .shp{width:78px;height:78px}
 .pzb{position:relative;display:grid;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 4px #fff,0 4px 0 6px var(--cream-d);margin:4px auto}
-.pzghost{position:absolute;inset:0;opacity:.18;filter:grayscale(.3);pointer-events:none}
+.pzghost{position:absolute;inset:0;opacity:.3;filter:grayscale(.3);pointer-events:none}
 .pzs{position:relative;outline:1.5px dashed rgba(10,128,131,.35);outline-offset:-1px}
 .pzs.bad{background:rgba(255,23,140,.18)}
 .pzs .pzp{position:absolute;inset:0;box-shadow:none;border-radius:0}
@@ -3805,6 +3805,11 @@ function puzzleScene(kind){
     drawNabta(c,150,272,2.2,{t:.8});
     for(let i=0;i<8;i++)sparkle(c,20+Math.random()*260,20+Math.random()*200,6+Math.random()*6,rnd(['#fff','#ffe066','#ff9ec0']));
   }
+  // top band: sun + birds so no top-row piece can look empty
+  circ(c,262,40,26,ballG(c,262,40,26,'#ffe066'));c.strokeStyle='rgba(255,190,60,.55)';c.lineWidth=3;
+  for(let i=0;i<8;i++){const a2=i/8*Math.PI*2;c.beginPath();c.moveTo(262+Math.cos(a2)*32,40+Math.sin(a2)*32);c.lineTo(262+Math.cos(a2)*40,40+Math.sin(a2)*40);c.stroke()}
+  c.strokeStyle='#5b6b7a';c.lineWidth=3.4;c.lineCap='round';
+  for(const[bx,by,bs]of[[34,58,1],[70,38,.8],[108,62,.65]]){c.beginPath();c.moveTo(bx-11*bs,by);c.quadraticCurveTo(bx-5*bs,by-8*bs,bx,by);c.quadraticCurveTo(bx+5*bs,by-8*bs,bx+11*bs,by);c.stroke()}
   c.lineWidth=6;c.strokeStyle='#fff';c.strokeRect(3,3,W-6,W-6);
   return cv.toDataURL('image/jpeg',.9);
 }
