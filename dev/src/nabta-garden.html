@@ -1270,6 +1270,7 @@ body:has(#ac) #mas,body:has(#bsky) #mas{display:none!important}
 #v-garden .gsh{display:none!important}
 #gBox [data-map],.mapb{background:linear-gradient(180deg,#ff5a5a,#e02424)!important;color:#fff!important;box-shadow:0 4px 0 #a30f0f!important;border:0}
 #gBox .kgo{background:linear-gradient(180deg,#3fd3d5,var(--leaf))!important;box-shadow:0 6px 0 #0b8587!important}
+.round img.tw{width:1.05em;height:1.05em;display:block;max-width:none;margin:0 auto}
 .gexit{background:linear-gradient(180deg,#ff5a5a,#e02424)!important;box-shadow:0 4px 0 #a30f0f!important;color:#fff;font-size:22px}
 .gexit[hidden]{display:none!important}
 #gGoal{font-size:18px;letter-spacing:1px;white-space:nowrap}
@@ -4100,6 +4101,23 @@ function makeBg(wi){
       for(let k=0;k<3;k++)circ(x,bx+(k-1)*9,by+(k%2)*-4,10+R()*4,ballG(x,bx+(k-1)*9,by,12,shade(w.grass[1],-.2)),shade(w.grass[1],-.45),1)}
     for(let i=0;i<18;i++){const fx=GW*.08+R()*GW*.84,fy=GH*.16+R()*GH*.68;slot('flowers',fx,fy,20,.7)}
   }
+  // mid-ground: a soft path and a band of taller grass, so the field is not one flat green plane
+  {
+    const my=GH*.68;
+    x.fillStyle='rgba(201,160,106,.5)';
+    x.beginPath();x.moveTo(0,my-18);
+    for(let px=0;px<=GW;px+=24)x.lineTo(px,my-18+Math.sin(px*.045)*5);
+    for(let px=GW;px>=0;px-=24)x.lineTo(px,my+18+Math.sin(px*.045+2)*5);
+    x.closePath();x.fill();
+    x.fillStyle='rgba(255,255,255,.14)';x.beginPath();x.moveTo(0,my-18);
+    for(let px=0;px<=GW;px+=24)x.lineTo(px,my-16+Math.sin(px*.045)*5);
+    for(let px=GW;px>=0;px-=24)x.lineTo(px,my-12+Math.sin(px*.045+2)*5);
+    x.closePath();x.fill();
+    for(let i=0;i<40;i++){const px=R()*GW,py=my-12+R()*24;x.fillStyle=i%3?'rgba(150,110,70,.35)':'rgba(255,255,255,.35)';x.beginPath();x.arc(px,py,1+R()*2.2,0,7);x.fill()}
+    x.lineCap='round';
+    for(let i=0;i<260;i++){const px=R()*GW,py=GH*.62+R()*GH*.36,hh=6+R()*10;x.strokeStyle=i%3?shade(w.grass[1],-.12):'rgba(255,255,255,.28)';x.lineWidth=1.6;
+      x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px-2,py-hh*.6,px-4,py-hh);x.moveTo(px,py);x.quadraticCurveTo(px+2,py-hh*.6,px+3,py-hh);x.stroke()}
+  }
   // fence
   const fc={rain:['#6b4a2a','#8a5a3b','#4a2a14'],candy:['#ff9ec4','#ffffff','#e060a0'],moon:['#9aa0c0','#c8cce0','#5a5f80'],crystal:['#5a4a8a','#7a6ab0','#2a1f4a'],night:['#6d5a48','#7d6a55','#4a3a2a'],snow:['#c9a77a','#e0c294','#8a6a40'],desert:['#b07a40','#c98b52','#7a4a20'],beach:['#c9a06a','#e0b880','#8a6a3a']}[th]||['#e9d2a4','#f3dfb4','#b8955a'];
   x.strokeStyle=fc[0];x.lineWidth=4;
@@ -4400,27 +4418,27 @@ function drawItem(it){
   g.globalAlpha=1;
 }
 function gDraw(){
-  const v=vw,dpr=v.dpr,P0=G.player,t=G.clock;
+  const v=vw,dpr=v.dpr,P0=G.player,t=G.clock,FZ=Math.min(1.45,Math.max(1,GH/DH));
   g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=shade(WORLDS[G.L.w].grass[1],-.25);g.fillRect(0,0,v.w,v.h);
   let sx=0,sy=0;if(G.shake>0){sx=(Math.random()-.5)*10;sy=(Math.random()-.5)*10}
   g.setTransform(dpr*v.s,0,0,dpr*v.s,dpr*(v.ox+sx),dpr*(v.oy+sy));
   g.drawImage(makeBg(G.L.w),0,0,GW,GH);
   G.items.forEach(drawItem);
-  const ents=[{y:WELL.y,d:()=>drawWell(t,P0.can===0)}];
-  G.plants.forEach(p=>ents.push({y:p.y,d:()=>drawGPlant(p)}));
-  G.bugs.forEach(b=>ents.push({y:b.y,d:()=>{g.save();if(b.flee){g.globalAlpha=Math.max(0,b.l);g.translate(b.x,b.y);g.rotate(b.spin);g.translate(-b.x,-b.y)}BUGDRAW[b.k](g,b.x,b.y,1,b.t,b.dir,false,b.h||0);g.restore()}}));
-  ents.push({y:P0.y,d:()=>{
+  const ents=[{y:WELL.y,ax:WELL.x,ay:WELL.y,d:()=>drawWell(t,P0.can===0)}];
+  G.plants.forEach(p=>ents.push({y:p.y,ax:p.x,ay:p.y,d:()=>drawGPlant(p)}));
+  G.bugs.forEach(b=>ents.push({y:b.y,ax:b.x,ay:b.y,d:()=>{g.save();if(b.flee){g.globalAlpha=Math.max(0,b.l);g.translate(b.x,b.y);g.rotate(b.spin);g.translate(-b.x,-b.y)}BUGDRAW[b.k](g,b.x,b.y,1,b.t,b.dir,false,b.h||0);g.restore()}}));
+  ents.push({y:P0.y,ax:P0.x,ay:P0.y,d:()=>{
     if(P0.speedT>0){g.globalAlpha=.25;drawNabta(g,P0.x-P0.face*14,P0.y,.95,{t,walk:P0.walk,face:P0.face});g.globalAlpha=1}
     drawNabta(g,P0.x,P0.y,.95,{t,walk:P0.walk,face:P0.face,hurt:P0.hurt>0,talk:false});
     if(P0.stun>0)for(let k=0;k<3;k++){const a=t*6+k*2.1;sparkle(g,P0.x+Math.cos(a)*16,P0.y-82+Math.sin(a)*5,4.5,'#ffe066')}
     for(let k=0;k<P0.cap;k++){const dx=P0.x+(k-(P0.cap-1)/2)*11,dy=P0.y-88;g.beginPath();g.moveTo(dx,dy-6);g.quadraticCurveTo(dx+5,dy+1,dx,dy+5);g.quadraticCurveTo(dx-5,dy+1,dx,dy-6);blob(g,k<P0.can?'#3aa7e8':'rgba(255,255,255,.55)',k<P0.can?'#1b5a88':'rgba(0,0,0,.25)',1.2)}
   }});
   const B=G.boss;
-  if(B&&!B.dead)ents.push({y:B.y,d:()=>{g.save();if(B.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.45;
+  if(B&&!B.dead)ents.push({y:B.y,ax:B.x,ay:B.y,d:()=>{g.save();if(B.inv>0&&Math.sin(t*40)>0)g.globalAlpha=.45;
     if(B.dashing>0){g.fillStyle='rgba(255,80,80,.22)';g.beginPath();g.ellipse(B.x,B.y-10,40,24,0,0,7);g.fill()}
     BUGDRAW[B.k](g,B.x,B.y,B.size,t*1.3,B.vx>0?1:-1,true);g.restore();if(B.charge>0){g.save();g.globalAlpha=.6+Math.sin(t*30)*.3;circ(g,B.x,B.y-B.size*20,10,'#ef3b3b','#fff',2);g.fillStyle='#fff';g.font='800 14px '+getFont();g.textAlign='center';g.textBaseline='middle';g.fillText('!',B.x,B.y-B.size*20+1);g.restore()}}});
-  G.pets.forEach(pt=>ents.push({y:pt.y,d:()=>{ell(g,pt.x,pt.y+2,12,4,'rgba(0,0,0,.2)');g.font='30px '+EF;g.textAlign='center';g.textBaseline='bottom';g.fillText({dog:'🐶',cat:'🐱',bunny:'🐰'}[pt.k],pt.x,pt.y-Math.abs(Math.sin(t*10+pt.x))*4)}}));
-  ents.sort((a,b)=>a.y-b.y).forEach(e=>e.d());
+  G.pets.forEach(pt=>ents.push({y:pt.y,ax:pt.x,ay:pt.y,d:()=>{ell(g,pt.x,pt.y+2,12,4,'rgba(0,0,0,.2)');g.font='30px '+EF;g.textAlign='center';g.textBaseline='bottom';g.fillText({dog:'🐶',cat:'🐱',bunny:'🐰'}[pt.k],pt.x,pt.y-Math.abs(Math.sin(t*10+pt.x))*4)}}));
+  ents.sort((a,b)=>a.y-b.y).forEach(e=>{if(FZ>1.001){g.save();g.translate(e.ax,e.ay);g.scale(FZ,FZ);g.translate(-e.ax,-e.ay);e.d();g.restore()}else e.d()});
   for(const sh of G.shots){circ(g,sh.x,sh.y,9,ballG(g,sh.x-2,sh.y-3,9,'#9be05a'),'#4a7a1a',1.5);g.globalAlpha=.4;circ(g,sh.x-sh.vx*.04,sh.y-sh.vy*.04,6,'#9be05a');g.globalAlpha=1}
   if(G.lady)drawLady(g,G.lady.x,G.lady.y+Math.sin(t*10)*2,1.3,t);
   if(G.rainT>0||WORLDS[G.L.w].rainy){g.strokeStyle=G.rainT>0?'rgba(140,190,240,.65)':'rgba(170,210,250,.35)';g.lineWidth=2;for(let i=0;i<70;i++){const x=(i*53+t*90)%GW,y=(i*97+t*520)%GH;g.beginPath();g.moveTo(x,y);g.lineTo(x-4,y+12);g.stroke()}}
