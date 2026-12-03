@@ -981,7 +981,10 @@ button.spc{cursor:pointer}.spc.ok{background:#c9f0b8;box-shadow:0 0 0 3px #3fb54
 .hub.kgrid .gcard .new{top:8px;inset-inline-start:auto;inset-inline-end:8px;font-size:20px}
 .hub.kgrid .gcard .dly{top:8px;left:auto;inset-inline-start:8px;transform:none}
 .hub.kgrid .gcard.daily{box-shadow:0 7px 0 #e0a800,0 0 0 4px #ff178c}
-.stage.scn{background:linear-gradient(rgba(255,253,246,0) 170px,var(--paper) 240px),var(--scn) top center/100% 240px no-repeat,var(--paper);background-size:auto,max(100%,420px) 240px,auto}
+.stage.scn{background:var(--scn) center/cover no-repeat,var(--paper);position:relative;overflow:hidden;display:block;padding:0;min-height:clamp(380px,56vh,620px)}
+.stage.scn>#scnCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+.stage.scn>#stageIn{position:relative;z-index:2;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px;padding:16px 14px 76px;text-align:center}
+body.ingame .amb{display:none!important}
 .stage.scn .qrow{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 12px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
 .stage.scn .bigart .emo.big,.stage.scn .bigart>.emo{filter:drop-shadow(0 8px 4px rgba(0,0,0,.25))}
 .stage.scn .tut .tuth{background:rgba(255,255,255,.93);border-radius:22px;padding:6px 16px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
@@ -1187,7 +1190,7 @@ body:has(#ac) #mas,body:has(#bsky) #mas{display:none!important}
 .whead .wi{background:rgba(255,255,255,.92)!important;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 .whead .wst{background:rgba(255,255,255,.92);border-radius:999px;padding:3px 10px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
 /* richer quiz stage */
-.stage.scn{background:linear-gradient(rgba(255,253,246,0) 200px,rgba(255,253,246,.9) 300px,var(--paper) 340px),var(--scn) top center/cover no-repeat,var(--paper)!important;animation:none!important}
+.stage.scn{background:var(--scn) center/cover no-repeat,var(--paper)!important;animation:none!important}
 .bigart{position:relative;isolation:isolate;padding-bottom:16px}
 .bigart::after{content:"";position:absolute;left:50%;bottom:2px;width:min(170px,60%);height:34px;translate:-50% 0;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#fff,#e9f2f3 70%,#cfdfe2);box-shadow:0 7px 0 var(--c,#0faeb0),0 16px 20px rgba(0,0,0,.28);z-index:-1}
 .ans{background:linear-gradient(180deg,#fff 0%,#fff 55%,#eef5f6 100%);box-shadow:inset 0 3px 0 rgba(255,255,255,.95),0 6px 0 var(--ac,#d6e3e5),0 0 0 3px var(--ab,#e6eef0),0 12px 18px rgba(0,30,40,.14)}
@@ -2914,7 +2917,7 @@ function nextLink(){
   const set=shuffle(ANIMALS.slice()).slice(0,cnt);
   Object.assign(LK,{mode,set,done:[],sel:null,drag:null});
   Q.say=mode==='shadow'?'نوصّل كل حيوان بضله':'نوصّل كل حيوان بأكله';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div>
    <div class="link" id="link"><svg id="lsvg"></svg>
     <div class="lcol">${set.map(a=>`<button class="lnode" data-l="${a.id}" aria-label="${a.n}"><span class="em">${a.e}</span></button>`).join('')}</div>
     <div class="lcol">${shuffle(set.slice()).map(a=>`<button class="lnode tgt ${mode}" data-r="${a.id}" aria-label="${mode==='shadow'?'ضل':a.fn}"><span class="em">${mode==='shadow'?a.e:a.f}</span></button>`).join('')}</div></div>
@@ -2985,7 +2988,7 @@ const GAMES=[
  {id:'catch',icon:'🧺',name:'اصطاد الفاكهة',skill:'السرعة والتنسيق',type:'arcade',bg:'#e9f7c4',age:4,cat:'fast'},
  {id:'home',icon:'🏡',name:'بيت مين؟',skill:'الحيوانات وبيوتها',type:'quiz',bg:'#dff4e4',age:3,cat:'world'},
  {id:'food',icon:'🥕',name:'بياكل إيه؟',skill:'الحيوانات وأكلها',type:'quiz',bg:'#fff0d6',age:3,cat:'world'},
- {id:'jobs',icon:'🧑‍🚒',name:'لما أكبر',skill:'المهن وأدواتها',type:'quiz',bg:'#ffe3d1',age:4,cat:'world'},
+ {id:'jobs',icon:'🚒',name:'لما أكبر',skill:'المهن وأدواتها',type:'quiz',bg:'#ffe3d1',age:4,cat:'world'},
  {id:'weather',icon:'🌦️',name:'نلبس إيه؟',skill:'الجو واللبس المناسب',type:'quiz',bg:'#dcedff',age:3,cat:'world'},
  {id:'feel',icon:'😊',name:'مشاعري',skill:'نفهم مشاعرنا',type:'quiz',bg:'#ffe0f0',age:3,cat:'world'},
  {id:'senses',icon:'👃',name:'الحواس الخمسة',skill:'نعرف حواسنا',type:'quiz',bg:'#efe6ff',age:4,cat:'world'},
@@ -2993,14 +2996,14 @@ const GAMES=[
  {id:'daynight',icon:'🌗',name:'نهار ولا ليل؟',skill:'الوقت والروتين',type:'quiz',bg:'#e0e4ff',age:3,cat:'world'},
  {id:'transport',icon:'✈️',name:'بتمشي فين؟',skill:'المواصلات',type:'quiz',bg:'#d6f0ff',age:3,cat:'world'},
  {id:'nextnum',icon:'🔟',name:'الرقم الناقص',skill:'ترتيب الأرقام',type:'quiz',bg:'#ffe9a8',age:4,cat:'learn'},
- {id:'letterfind',icon:'🅰️',name:'فين الحرف؟',skill:'شكل الحروف',type:'quiz',bg:'#dcedff',age:5,cat:'learn'},
+ {id:'letterfind',icon:'🔤',name:'فين الحرف؟',skill:'شكل الحروف',type:'quiz',bg:'#dcedff',age:5,cat:'learn'},
  {id:'shapesreal',icon:'🍕',name:'أشكال حوالينا',skill:'الأشكال في الحياة',type:'quiz',bg:'#ffe3d1',age:4,cat:'learn'},
  {id:'colormix',icon:'🧪',name:'نخلط الألوان',skill:'الألوان والتجربة',type:'quiz',bg:'#ffd6e0',age:4,cat:'learn'},
  {id:'clock',icon:'🕐',name:'الساعة كام؟',skill:'قراءة الساعة',type:'quiz',bg:'#e6f6ff',age:5,cat:'learn'},
  {id:'dots',icon:'✏️',name:'وصّل النقط',skill:'الأرقام والتحكم',type:'dots',bg:'#ffe0f0',age:3,cat:'learn'},
  {id:'group',icon:'🗂️',name:'مين مش منهم؟',skill:'التصنيف والمنطق',type:'quiz',bg:'#e6dcff',age:4,cat:'think'},
  {id:'spot',icon:'👀',name:'الفرق إيه؟',skill:'دقة الملاحظة',type:'spot',bg:'#fff0c4',age:4,cat:'think'},
- {id:'xo',icon:'⭕',name:'إكس أو',skill:'التخطيط والتفكير',type:'xo',bg:'#d9f6f6',age:4,cat:'think'},
+ {id:'xo',icon:'🔵',name:'إكس أو',skill:'التخطيط والتفكير',type:'xo',bg:'#d9f6f6',age:4,cat:'think'},
  {id:'ispy',icon:'🔎',name:'فين دي؟',skill:'سرعة البحث بالعين',type:'quiz',bg:'#e3f3d6',age:3,cat:'fast'},
  {id:'balloons',icon:'🎈',name:'فرقع البلالين',skill:'الألوان والسرعة',type:'balloons',bg:'#ffe0c4',age:3,cat:'fast'}
 ];
@@ -3015,7 +3018,7 @@ const GCOL=['#ff178c','#0faeb0','#ff7a1a','#8d5ad8','#4caf2a','#2f8ff0'];
 const gcol=g=>(HCATS.find(c=>c[0]===g.cat)||HCATS[0])[3];
 const HCATS=[['learn','🎓','نتعلم','#ff178c'],['world','🌍','العالم','#0faeb0'],['think','🧠','نفكّر','#5bb02e'],['fast','⚡','سريعة','#f5a300']];
 function renderHub(){
-  stopArcade();curGame=null;Q=null;SM=null;TR=null;FD=null;MZ=null;DT=SP=XO=BL=null;
+  stopArcade();stopScene();document.body.classList.remove('ingame');curGame=null;Q=null;SM=null;TR=null;FD=null;MZ=null;DT=SP=XO=BL=null;
   const cats=HCATS,cur=cats.some(c=>c[0]===S.hcat)?S.hcat:'learn',cc=cats.find(c=>c[0]===cur),dg=dailyGame(),dgOn=S.dgDay!==today();
   $('#playWrap').innerHTML=`${storyCard()}${planCard()}
   <div class="hcats">${cats.map(([k,i,n,c])=>`<button class="hcat ${k===cur?'on':''}" data-hcat="${k}" style="--c:${c};--scn:${SCN[k]}" aria-label="${n}"><span class="hpic"><i>${i}</i></span><b>${n}</b><small>${ar(GAMES.filter(g=>g.cat===k).length)} لعبة</small>${GAMES.some(g=>g.cat===k&&g.id===dg)&&dgOn?'<em>🎯</em>':''}</button>`).join('')}</div>
@@ -3024,8 +3027,8 @@ function renderHub(){
 }
 function openGame(id,skip){
   stopArcade();const g=GAMES.find(x=>x.id===id);curGame=g;Q=null;try{$('#v-play').scrollTop=0}catch(e){}
-  $('#playWrap').innerHTML=`<div class="gtop" style="--c:${gcol(g)}"><button class="round" data-back aria-label="رجوع للألعاب">→</button><div class="gt"><h3>${g.icon} ${g.name}</h3><small>${g.skill}</small></div><div class="qprog" id="qprog"></div><button class="round tutb" data-tut aria-label="إزاي نلعب">؟</button></div><div class="stage scn" id="stage" style="--scn:${SCN[g.cat]||SCN.learn};--c:${gcol(g)}"></div>`;
-  LK=null;PZ=null;SM=null;BD=null;FS=null;TR=null;FD=null;MZ=null;PT=null;DT=SP=XO=BL=null;if(!skip&&HOWTO[id]&&!(S.tut||{})[id]){showTut(g);return}launchGame(g);
+  $('#playWrap').innerHTML=`<div class="gtop" style="--c:${gcol(g)}"><button class="round" data-back aria-label="رجوع للألعاب">→</button><div class="gt"><h3>${g.icon} ${g.name}</h3><small>${g.skill}</small></div><div class="qprog" id="qprog"></div><button class="round tutb" data-tut aria-label="إزاي نلعب">؟</button></div><div class="stage scn" id="stage" style="--scn:${SCN[g.cat]||SCN.learn};--c:${gcol(g)}"><canvas id="scnCv"></canvas><div id="stageIn"></div></div>`;
+  LK=null;PZ=null;SM=null;BD=null;FS=null;TR=null;FD=null;MZ=null;PT=null;DT=SP=XO=BL=null;document.body.classList.add('ingame');startScene();if(!skip&&HOWTO[id]&&!(S.tut||{})[id]){showTut(g);return}launchGame(g);
 }
 $('#v-play').addEventListener('click',e=>{
   const t=e.target;
@@ -3066,7 +3069,7 @@ function finishGame(id,stars,coins,extra){
   if(stars===3&&gl<5){S.glvl[id]=gl+1;lvMsg=`<li>⬆️ مستوى ${ar(gl+1)}</li>`}else if(stars<=1&&gl>1){S.glvl[id]=gl-1;lvMsg=''}
   const unl=newUnlocks(before);
   if($('#qprog'))$('#qprog').innerHTML='';
-  $('#stage').innerHTML=`<div class="ribbon ${stars?'green':''}">${stars===3?'تحفة!':stars===2?'برافو!':stars===1?'كويس!':'نحاول تاني'}</div>
+  $('#stageIn').innerHTML=`<div class="ribbon ${stars?'green':''}">${stars===3?'تحفة!':stars===2?'برافو!':stars===1?'كويس!':'نحاول تاني'}</div>
    <div class="bigstars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}" style="animation-delay:${n*.2}s">⭐</span>`).join('')}</div>
    ${(()=>{const fr=(S.zoo||[]).filter(z=>ZI(z.e));if(!fr.length)return"";const f=rnd(fr);return `<div class="efr"><img src="${ZI(f.e,stars?'happy':'hungry')}" alt=""><b>${stars?f.n+' فرحان بيك!':f.n+' بيقولك: نحاول تاني!'}</b></div>`})()}
    <div class="ecoin">🪙 +${ar(coins)}</div>
@@ -3116,24 +3119,24 @@ const QGEN={
   else{const lo=pickL([1,2,3,4,5]),hi=pickL([5,7,9,10,10]);total=lo+Math.floor(Math.random()*(hi-lo+1));basket=emo(p.e).repeat(total)}
   const no=L>=4?4:3,opts=new Set([total]);while(opts.size<no){const o=total+Math.floor(Math.random()*(L>=4?3:5))-(L>=4?1:2);if(o>0&&o!==total)opts.add(o);else opts.add(total+opts.size)}
   Q.say=add?'كام '+p.n+' مع بعض؟':'كام '+p.n+' في السلة؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="basket">${basket}</div><div class="answers">${shuffle([...opts]).map(o=>`<button class="ans" data-a="${o}" data-ok="${o===total?1:0}">${ar(o)}</button>`).join('')}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="basket">${basket}</div><div class="answers">${shuffle([...opts]).map(o=>`<button class="ans" data-a="${o}" data-ok="${o===total?1:0}">${ar(o)}</button>`).join('')}</div>`;
  },
  color(){
   const no=pickL([2,3,3,4,4]),bu=pickL([4,3,2,1,0]),tg=deal('k',CLRS),set=[tg,...shuffle(CLRS.filter(c=>c!==tg)).slice(0,no-1)],balloons=Q.n<=bu;
   Q.say=(balloons?'فين البلونة':'فين الحاجة')+' اللي لونها '+tg.name.slice(2)+'؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="splat" style="--c:${tg.hex}" aria-label="${tg.name}"></div><div class="answers">${shuffle(set).map(c=>`<button class="ans ${balloons?'bal':'obj'}" data-a="${c.id}" data-ok="${c===tg?1:0}" aria-label="${c.name}">${cimg(balloons?balSpr(c.id):objSpr(c.id),c.name)}</button>`).join('')}</div><div class="how">نلمس اللي لونه زي البقعة دي</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="splat" style="--c:${tg.hex}" aria-label="${tg.name}"></div><div class="answers">${shuffle(set).map(c=>`<button class="ans ${balloons?'bal':'obj'}" data-a="${c.id}" data-ok="${c===tg?1:0}" aria-label="${c.name}">${cimg(balloons?balSpr(c.id):objSpr(c.id),c.name)}</button>`).join('')}</div><div class="how">نلمس اللي لونه زي البقعة دي</div>`;
  },
  shapes(){
   const L=glv('shapes'),no=pickL([2,3,3,4,4]),tg=deal('s',SHAPES),set=[tg,...shuffle(SHAPES.filter(x=>x!==tg)).slice(0,no-1)],same=L<=2||(L===3&&Q.n<=3),col=rnd(CLRS).hex;
   Q.say='فين '+tg.n+'؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="shtg">${shapeSVG(tg.id)}</div><div class="answers">${shuffle(set).map(x=>`<button class="ans shp" data-a="${x.id}" data-ok="${x===tg?1:0}" aria-label="${x.n}" ${L>=5?`style="transform:rotate(${Math.round(Math.random()*50-25)}deg)"`:''}>${shapeSVG(x.id,same?col:rnd(CLRS).hex)}</button>`).join('')}</div><div class="how">نلمس الشكل اللي زي الرسمة المنقّطة</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="shtg">${shapeSVG(tg.id)}</div><div class="answers">${shuffle(set).map(x=>`<button class="ans shp" data-a="${x.id}" data-ok="${x===tg?1:0}" aria-label="${x.n}" ${L>=5?`style="transform:rotate(${Math.round(Math.random()*50-25)}deg)"`:''}>${shapeSVG(x.id,same?col:rnd(CLRS).hex)}</button>`).join('')}</div><div class="how">نلمس الشكل اللي زي الرسمة المنقّطة</div>`;
  },
  opp(){
   const L=glv('opp'),no=pickL([2,2,3,3,4]),p=deal('op',OPP),flip=Math.random()<.5,[aw,ae,bw,be]=flip?[p[2],p[3],p[0],p[1]]:p;
   const others=shuffle(OPP.filter(x=>x!==p)).slice(0,no-1).map(x=>Math.random()<.5?[x[0],x[1]]:[x[2],x[3]]);
   const opts=shuffle([[bw,be,1],...others.map(o=>[o[0],o[1],0])]);
   Q.say='عكس '+aw+' إيه؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">عكس «${aw}» إيه؟</div>${sayBtn}</div><div class="oppa">${emo(ae,'big')}<b>${aw}</b><span class="oppx">⇄</span><span class="oppq">؟</span></div><div class="answers">${opts.map(o=>`<button class="ans opb" data-a="${o[0]}" data-ok="${o[2]}" aria-label="${o[0]}">${emo(o[1],'mid')}<small>${o[0]}</small></button>`).join('')}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">عكس «${aw}» إيه؟</div>${sayBtn}</div><div class="oppa">${emo(ae,'big')}<b>${aw}</b><span class="oppx">⇄</span><span class="oppq">؟</span></div><div class="answers">${opts.map(o=>`<button class="ans opb" data-a="${o[0]}" data-ok="${o[2]}" aria-label="${o[0]}">${emo(o[1],'mid')}<small>${o[0]}</small></button>`).join('')}</div>`;
  },
  more(){
   const L=glv('more'),max=pickL([5,6,8,9,10]),gap=pickL([3,2,2,1,1]),it=rnd(THINGS);
@@ -3141,7 +3144,7 @@ const QGEN={
   const more=Math.random()<.6||L<=1,sw=Math.random()<.5,left=sw?b:a,right=sw?a:b,want=more?Math.max(a,b):Math.min(a,b);
   Q.say=more?'فين الأكتر؟':'فين الأقل؟';
   const grp=n=>`<span class="mgrp">${Array.from({length:n},()=>`<i>${it.e}</i>`).join('')}</span>`;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${more?'فين الأكتر؟ ⬆️':'فين الأقل؟ ⬇️'}</div>${sayBtn}</div><div class="mrow">${[left,right].map(n=>`<button class="ans mbox2" data-a="${n}" data-ok="${n===want?1:0}" aria-label="${ar(n)}">${grp(n)}</button>`).join('')}</div><div class="how">${L<=2?'نعد كل مجموعة ونختار '+(more?'اللي فيها أكتر':'اللي فيها أقل'):'نبص كويس… ونعد لو محتاجين'}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${more?'فين الأكتر؟ ⬆️':'فين الأقل؟ ⬇️'}</div>${sayBtn}</div><div class="mrow">${[left,right].map(n=>`<button class="ans mbox2" data-a="${n}" data-ok="${n===want?1:0}" aria-label="${ar(n)}">${grp(n)}</button>`).join('')}</div><div class="how">${L<=2?'نعد كل مجموعة ونختار '+(more?'اللي فيها أكتر':'اللي فيها أقل'):'نبص كويس… ونعد لو محتاجين'}</div>`;
  },
  ispy(){ispyNext()},
  home(){const no=pickL([2,3,3,4,4]),p=deal('hm',HOMES),o=shuffle(HOMES.filter(x=>x[3]!==p[3])).slice(0,no-1);
@@ -3166,34 +3169,34 @@ const QGEN={
  nextnum(){const L=glv('nextnum'),step=L>=5?2:1,len=L<=2?4:5,max=[6,9,12,15,20][L-1],a=1+Math.floor(Math.random()*Math.max(1,max-len*step)),seq=Array.from({length:len},(_,i)=>a+i*step),hole=L<=1?len-1:Math.floor(Math.random()*len),ans=seq[hole];
   const opts=[...new Set([ans,ans+step,ans-step,ans+1,ans+2,ans-1].filter(x=>x>0))].slice(0,pickL([3,3,3,4,4]));
   Q.say='إيه الرقم الناقص؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">إيه الرقم الناقص؟</div>${sayBtn}</div><div class="numrow">${seq.map((n,i)=>`<span class="${i===hole?'hole':''}">${i===hole?'؟':ar(n)}</span>`).join('')}</div><div class="answers">${shuffle(opts).map(n=>`<button class="ans letter" data-a="${n}" data-ok="${n===ans?1:0}">${ar(n)}</button>`).join('')}</div><div class="how">${step===2?'بنعد ٢ ٢':'الأرقام ورا بعض بالترتيب'}</div>`},
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">إيه الرقم الناقص؟</div>${sayBtn}</div><div class="numrow">${seq.map((n,i)=>`<span class="${i===hole?'hole':''}">${i===hole?'؟':ar(n)}</span>`).join('')}</div><div class="answers">${shuffle(opts).map(n=>`<button class="ans letter" data-a="${n}" data-ok="${n===ans?1:0}">${ar(n)}</button>`).join('')}</div><div class="how">${step===2?'بنعد ٢ ٢':'الأرقام ورا بعض بالترتيب'}</div>`},
  letterfind(){Q.lf=Q.lf||new Set();const no=pickL([2,3,3,4,4]),w=deal('lf',WORDS,x=>!Q.lf.has(x.w[0])),L0=w.w[0];Q.lf.add(L0);
   const opts=[L0,...shuffle([...new Set(WORDS.map(x=>x.w[0]))].filter(l=>l!==L0)).slice(0,no-1)];
   Q.say='فين حرف '+L0+'؟ زي '+w.w;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">فين حرف «${L0}»؟</div>${sayBtn}</div><div class="bigart">${emo(w.e,'big')}<div class="cap2"><b>${L0}</b>${w.w.slice(1)}</div></div><div class="answers">${shuffle(opts).map(l=>`<button class="ans letter" data-a="${l}" data-ok="${l===L0?1:0}">${l}</button>`).join('')}</div>`},
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">فين حرف «${L0}»؟</div>${sayBtn}</div><div class="bigart">${emo(w.e,'big')}<div class="cap2"><b>${L0}</b>${w.w.slice(1)}</div></div><div class="answers">${shuffle(opts).map(l=>`<button class="ans letter" data-a="${l}" data-ok="${l===L0?1:0}">${l}</button>`).join('')}</div>`},
  shapesreal(){const no=pickL([2,3,3,4,4]),p=deal('sr',SREAL),o=shuffle(SHAPES.filter(s=>s.id!==p[2])).slice(0,no-1),sh=SHAPES.find(s=>s.id===p[2]),col=rnd(CLRS).hex;
   QB('الـ'+p[1]+' شكلها إيه؟',emo(p[0],'big'),[sh,...o].map(x=>({k:x.n,h:shapeSVG(x.id,col),ok:x===sh,c:'shp'})))},
  colormix(){const no=pickL([2,3,3,4,4]),p=deal('cm',CMIX),res=clr(p[2]),o=shuffle(CLRS.filter(c=>c.id!==p[2]&&c.id!==p[0]&&c.id!==p[1])).slice(0,no-1);
   Q.say=clr(p[0]).name+' مع '+clr(p[1]).name+' يطلعوا أنهي لون؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">لو خلطنا اللونين… يطلع إيه؟</div>${sayBtn}</div><div class="mixrow"><span class="splat" style="--c:${clr(p[0]).hex}"></span><b>+</b><span class="splat" style="--c:${clr(p[1]).hex}"></span><b>=</b><span class="splat q">؟</span></div><div class="answers">${shuffle([res,...o]).map(c=>`<button class="ans bal" data-a="${c.id}" data-ok="${c===res?1:0}" aria-label="${c.name}"><span class="splat sm" style="--c:${c.hex}"></span></button>`).join('')}</div>`},
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">لو خلطنا اللونين… يطلع إيه؟</div>${sayBtn}</div><div class="mixrow"><span class="splat" style="--c:${clr(p[0]).hex}"></span><b>+</b><span class="splat" style="--c:${clr(p[1]).hex}"></span><b>=</b><span class="splat q">؟</span></div><div class="answers">${shuffle([res,...o]).map(c=>`<button class="ans bal" data-a="${c.id}" data-ok="${c===res?1:0}" aria-label="${c.name}"><span class="splat sm" style="--c:${c.hex}"></span></button>`).join('')}</div>`},
  group(){const L=glv('group'),no=pickL([3,4,4,5,5]),gs=shuffle(Object.keys(GROUPS)),g=GROUPS[gs[0]],odd=rnd(GROUPS[gs[1]]),items=[...shuffle(g.slice()).slice(0,no-1).map(e=>[e,0]),[odd,1]];
   QB('مين مش من نفس المجموعة؟','',items.map(([e,k])=>({k:e,h:emo(e,'mid'),ok:!!k})),'كلهم '+gs[0]+' ما عدا واحد')},
  clock(){const L=glv('clock'),half=L>=4&&Math.random()<.5,h=1+Math.floor(Math.random()*12),no=pickL([2,3,3,4,4]);
   const lab=(hh,hf)=>'الساعة '+ar(hh)+(hf?' ونص':'');const opts=[[h,half]];while(opts.length<no){const c=[1+Math.floor(Math.random()*12),L>=4&&Math.random()<.4];if(!opts.some(o=>o[0]===c[0]&&o[1]===c[1]))opts.push(c)}
   const ha=((h%12)+(half?.5:0))*30,ma=half?180:0;
   Q.say='الساعة كام؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">الساعة كام؟ 🕐</div>${sayBtn}</div><svg class="clk" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#0faeb0" stroke-width="10"/>${Array.from({length:12},(_,i)=>{const a=(i+1)*30*Math.PI/180;return `<text x="${100+Math.sin(a)*70}" y="${100-Math.cos(a)*70+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#2a2a2a">${ar(i+1)}</text>`}).join('')}<line x1="100" y1="100" x2="${100+Math.sin(ma*Math.PI/180)*72}" y2="${100-Math.cos(ma*Math.PI/180)*72}" stroke="#ff178c" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+Math.sin(ha*Math.PI/180)*46}" y2="${100-Math.cos(ha*Math.PI/180)*46}" stroke="#2a2a2a" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#2a2a2a"/></svg>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">الساعة كام؟ 🕐</div>${sayBtn}</div><svg class="clk" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#0faeb0" stroke-width="10"/>${Array.from({length:12},(_,i)=>{const a=(i+1)*30*Math.PI/180;return `<text x="${100+Math.sin(a)*70}" y="${100-Math.cos(a)*70+8}" text-anchor="middle" font-size="22" font-weight="800" fill="#2a2a2a">${ar(i+1)}</text>`}).join('')}<line x1="100" y1="100" x2="${100+Math.sin(ma*Math.PI/180)*72}" y2="${100-Math.cos(ma*Math.PI/180)*72}" stroke="#ff178c" stroke-width="6" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+Math.sin(ha*Math.PI/180)*46}" y2="${100-Math.cos(ha*Math.PI/180)*46}" stroke="#2a2a2a" stroke-width="10" stroke-linecap="round"/><circle cx="100" cy="100" r="8" fill="#2a2a2a"/></svg>
    <div class="answers">${shuffle(opts).map(o=>`<button class="ans opb" data-a="${o[0]}" data-ok="${o[0]===h&&o[1]===half?1:0}"><small style="font-size:17px">${lab(o[0],o[1])}</small></button>`).join('')}</div><div class="how">العقرب القصير بيقول الساعة، والطويل لو على ١٢ تبقى «بالظبط»${L>=4?' ولو على ٦ تبقى «ونص»':''}</div>`},
  odd(){
   const L=glv('odd'),n=pickL([4,6,9,12,16]),cols=n<=4?2:n<=9?3:4,pos=Math.floor(Math.random()*n);let a,b;
   if(L<=2){a=rnd(MEMO);b=rnd(MEMO.filter(x=>x!==a))}else{const pr=deal('o',ODDP);[a,b]=Math.random()<.5?pr:[pr[1],pr[0]]}
   Q.say='فين الصورة المختلفة؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="oddg" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:n},(_,i)=>`<button class="ans oddc" data-a="${i}" data-ok="${i===pos?1:0}">${emo(i===pos?b:a,n>9?'':'mid')}</button>`).join('')}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="oddg" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({length:n},(_,i)=>`<button class="ans oddc" data-a="${i}" data-ok="${i===pos?1:0}">${emo(i===pos?b:a,n>9?'':'mid')}</button>`).join('')}</div>`;
  },
  sort(){
   const L=glv('sort'),n=pickL([3,3,4,4,5]),p=deal('so',THINGS),desc=L>=5&&Math.random()<.5,step=pickL([18,14,12,10,8]);
   Q.say=desc?'نلمسهم من الكبير للصغير':'نلمسهم من الصغير للكبير';Q.sortNext=0;Q.sortDesc=desc;Q.sortN=n;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${desc?'من الكبير للصغير ⬇️':'من الصغير للكبير ⬆️'}</div>${sayBtn}</div><div class="sortrow">${shuffle([...Array(n).keys()]).map(i=>`<button class="sortb" data-sz="${i}"><span class="emo" style="font-size:${24+i*step}px">${p.e}</span><b></b></button>`).join('')}</div><div class="how">${desc?'نلمس الأكبر الأول':'نلمس الأصغر الأول'}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${desc?'من الكبير للصغير ⬇️':'من الصغير للكبير ⬆️'}</div>${sayBtn}</div><div class="sortrow">${shuffle([...Array(n).keys()]).map(i=>`<button class="sortb" data-sz="${i}"><span class="emo" style="font-size:${24+i*step}px">${p.e}</span><b></b></button>`).join('')}</div><div class="how">${desc?'نلمس الأكبر الأول':'نلمس الأصغر الأول'}</div>`;
  },
  shadow(){
   const L=glv('shadow'),no=pickL([2,3,3,4,4]);let tg,opts;
@@ -3201,14 +3204,14 @@ const QGEN={
   else{const pr=deal('shp',ODDP);tg=rnd(pr);const other=pr[0]===tg?pr[1]:pr[0];opts=[tg,other,...shuffle(MEMO.filter(x=>x!==tg&&x!==other)).slice(0,no-2)]}
   const rot=L>=5?Math.round(Math.random()*60-30):0,flip=L>=4&&Math.random()<.5;
   Q.say='مين صاحب الضل ده؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="shbox"><span class="emo big" style="transform:rotate(${rot}deg)${flip?' scaleX(-1)':''}">${tg}</span></div><div class="answers">${shuffle(opts).map(o=>`<button class="ans" data-a="${o}" data-ok="${o===tg?1:0}">${emo(o,'mid')}</button>`).join('')}</div><div class="how">نبص على الضل الأسود ونلاقي صاحبه</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="shbox"><span class="emo big" style="transform:rotate(${rot}deg)${flip?' scaleX(-1)':''}">${tg}</span></div><div class="answers">${shuffle(opts).map(o=>`<button class="ans" data-a="${o}" data-ok="${o===tg?1:0}">${emo(o,'mid')}</button>`).join('')}</div><div class="how">نبص على الضل الأسود ونلاقي صاحبه</div>`;
  },
  letter(){
   Q.lets=Q.lets||new Set();
   const no=pickL([2,3,3,4,4]),p=deal('l',WORDS,x=>!Q.lets.has(x.w[0])),L0=p.w[0];Q.lets.add(L0);
   const near=shuffle(WORDS.map(x=>x.w[0]).filter((l,i,a)=>l!==L0&&a.indexOf(l)===i)).slice(0,no-1),opts=shuffle([L0,...near]);
   Q.say=p.w+'، بيبدأ بحرف إيه؟';Q.word=p.w;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">بيبدأ بحرف إيه؟</div>${sayBtn}</div><div class="bigart">${emo(p.e,'big')}</div><div class="reveal" id="reveal" hidden><b>${L0}</b>${p.w.slice(1)}</div><div class="answers">${opts.map(l=>`<button class="ans letter" data-a="${l}" data-ok="${l===L0?1:0}">${l}</button>`).join('')}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">بيبدأ بحرف إيه؟</div>${sayBtn}</div><div class="bigart">${emo(p.e,'big')}</div><div class="reveal" id="reveal" hidden><b>${L0}</b>${p.w.slice(1)}</div><div class="answers">${opts.map(l=>`<button class="ans letter" data-a="${l}" data-ok="${l===L0?1:0}">${l}</button>`).join('')}</div>`;
  },
  pattern(){
   const L=glv('pattern'),pool=shuffle(THINGS.slice()),k=rnd(pickL([['AB'],['AB','AAB','ABB'],['AB','AAB','ABB','ABC'],['AAB','ABB','ABC','AABB'],['ABC','AABB','ABCD','ABBC']]));
@@ -3216,14 +3219,14 @@ const QGEN={
   const seq=Array.from({length:len+1},(_,i)=>unit[i%unit.length]),ans=seq.pop(),no=L>=4?4:3;
   const opts=shuffle([ans,...shuffle([...new Set(unit.filter(u=>u!==ans)),pool[4],pool[5]]).slice(0,no-1)]);
   Q.say='إيه اللي بعد كده؟';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="seq">${seq.map(p=>`<span>${emo(p.e)}</span>`).join('')}<span class="qm">؟</span></div><div class="answers">${opts.map(p=>`<button class="ans" data-a="${p.e}" data-ok="${p===ans?1:0}" aria-label="${p.n}">${emo(p.e,'mid')}</button>`).join('')}</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="seq">${seq.map(p=>`<span>${emo(p.e)}</span>`).join('')}<span class="qm">؟</span></div><div class="answers">${opts.map(p=>`<button class="ans" data-a="${p.e}" data-ok="${p===ans?1:0}" aria-label="${p.n}">${emo(p.e,'mid')}</button>`).join('')}</div>`;
  }
 };
 /* memory */
 function roundMemory(){
   const pairs=pickL([4,6,6,8,8],'memory'),pick=shuffle(MEMO.slice()).slice(0,pairs);
   mem={cards:shuffle([...pick,...pick]),open:[],got:0,tries:0,pairs};
-  $('#stage').innerHTML=`<div class="q">نلاقي كل اتنين شبه بعض</div><div class="mem">${mem.cards.map((e,i)=>`<button class="mcard" data-m="${i}" aria-label="كارت">${emo(e)}</button>`).join('')}</div><div class="streak" id="memInfo">محاولات: ٠</div>`;
+  $('#stageIn').innerHTML=`<div class="q">نلاقي كل اتنين شبه بعض</div><div class="mem">${mem.cards.map((e,i)=>`<button class="mcard" data-m="${i}" aria-label="كارت">${emo(e)}</button>`).join('')}</div><div class="streak" id="memInfo">محاولات: ٠</div>`;
   speak('نلاقي كل اتنين شبه بعض');
 }
 function flip(i,el){
@@ -3237,6 +3240,27 @@ function flip(i,el){
     if(mem.got===mem.pairs){const tries=mem.tries,st=tries<=mem.pairs+2?3:tries<=mem.pairs+5?2:1;mem=null;setTimeout(()=>finishGame('memory',st,10+st*5,'خلصنا في '+ar(tries)+' محاولات'),600)}
   }else setTimeout(()=>{ea.classList.remove('up');eb.classList.remove('up');if(mem)mem.open=[]},800);
 }
+/* ---------- living stage: a motion layer over each game's painted scene ---------- */
+const SC={cv:null,ctx:null,w:0,h:0,dpr:1,t:0,raf:0,leaves:[]};
+function stopScene(){if(SC.raf)cancelAnimationFrame(SC.raf);SC.raf=0;SC.cv=null;SC.ctx=null}
+function sizeScene(){const cv=SC.cv;if(!cv)return;const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;
+  const dpr=Math.min(2,devicePixelRatio||1);SC.dpr=dpr;SC.w=r.width;SC.h=r.height;cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr)}
+function startScene(){stopScene();const cv=document.getElementById('scnCv');if(!cv)return;SC.cv=cv;SC.ctx=cv.getContext('2d');SC.leaves=[];SC.t=0;sizeScene();SC.raf=requestAnimationFrame(sceneTick)}
+let scLast=0;
+function sceneTick(ts){
+  if(!SC.ctx)return;const dt=Math.min(.05,(ts-(scLast||ts))/1000);scLast=ts;SC.t+=dt;
+  if(!SC.w)sizeScene();
+  const c=SC.ctx,W=SC.w,H=SC.h;if(!W){SC.raf=requestAnimationFrame(sceneTick);return}
+  c.setTransform(SC.dpr,0,0,SC.dpr,0,0);c.clearRect(0,0,W,H);
+  if(SC.leaves.length<9&&Math.random()<dt*2.4)SC.leaves.push({x:-12,y:H*.12+Math.random()*H*.5,vx:15+Math.random()*20,vy:4+Math.random()*7,a:Math.random()*6.3,s:.5+Math.random()*.4});
+  for(const l of SC.leaves){l.x+=l.vx*dt;l.y+=(Math.sin(SC.t*1.5+l.a)*9+l.vy)*dt;l.a+=dt*1.6}
+  SC.leaves=SC.leaves.filter(l=>l.x<W+24&&l.y<H+20);
+  for(const l of SC.leaves){c.save();c.globalAlpha=.9;c.translate(l.x,l.y);c.rotate(l.a);c.scale(l.s,l.s);
+    c.beginPath();c.moveTo(-5,0);c.quadraticCurveTo(0,-4,5,0);c.quadraticCurveTo(0,4,-5,0);blob(c,'#8fd15a','#4f8a2a',1);c.restore()}
+  const ms=Math.max(.38,Math.min(.52,W/680));
+  try{drawNabta(c,44,H-40,ms,{t:SC.t,walk:0,face:1})}catch(e){}
+  SC.raf=requestAnimationFrame(sceneTick)}
+addEventListener('resize',()=>{if(SC.cv)sizeScene()});
 /* arcade */
 const AW=360,AH=460;
 /* ---------- paint (نلوّن) ---------- */
@@ -3261,7 +3285,7 @@ const PICS=(()=>{const pet=Array.from({length:6},(_,i)=>{const a=i/6*Math.PI*2;r
 ]})();
 function startPaint(pick){
   const pic=pick!=null?PICS[pick]:rnd(PICS);PT={pic,col:PALETTE[0]};Q={id:'paint',n:1,total:1,miss:0,say:'يلا نلوّن ال'+pic.n};
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نلوّن ${pic.n} 🎨</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نلوّن ${pic.n} 🎨</div>${sayBtn}</div>
    <div class="pics">${PICS.map((p,i)=>`<button class="picb ${p===pic?'on':''}" data-pic="${i}" aria-label="${p.n}"><svg viewBox="0 0 300 300"><g class="rg">${p.r}</g><g class="dg">${p.d}</g></svg></button>`).join('')}</div>
    <div class="pbox"><svg class="paint" id="paint" viewBox="0 0 300 300"><g class="rg">${pic.r}</g><g class="dg">${pic.d}</g></svg>
    <div class="pal">${PALETTE.map((c,i)=>`<button class="pc ${i===0?'on':''}" data-pc="${c}" style="background:${c}" aria-label="لون"></button>`).join('')}</div></div>
@@ -3286,7 +3310,7 @@ function nextMaze(){
   MZ.round++;Q.n=MZ.round;qprog();
   const n=[4,5,6,7,8][glv('maze')-1]+MZ.round-1,W=genMaze(n);Object.assign(MZ,{n,W,pos:0,moves:0,best:mazeBFS(W,n),trail:[0]});
   MZ.flower=bloomURL(rnd(PLANTS));const px=Math.min(300,innerWidth-90);
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نوصّل نبتة للوردة 🌷</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نوصّل نبتة للوردة 🌷</div>${sayBtn}</div>
    <svg class="maze" id="maze" viewBox="-2 -2 ${n*10+4} ${n*10+4}" style="width:${px}px;height:${px}px"></svg>
    <div class="how">نسحب صباعنا في الطريق، أو نستخدم الأسهم</div>
    <div class="mpad" dir="ltr"><button data-mv="l">⬅️</button><button data-mv="t">⬆️</button><button data-mv="b">⬇️</button><button data-mv="r">➡️</button></div>`;
@@ -3333,7 +3357,7 @@ function nextTrace(){
   const sh=TR.pool[TR.i%TR.pool.length];TR.i++;Q.n=TR.i;qprog();
   const tol=[34,30,26,22,20][glv('trace')-1];TR.cur={sh,pts:densify(sh.p,7),hit:null,tol,draw:[],off:false,done:false};TR.cur.hit=new Array(TR.cur.pts.length).fill(false);
   const d='M'+sh.p.map(q=>q.join(' ')).join(' L');
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نرسم ${sh.n} ✍️</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نرسم ${sh.n} ✍️</div>${sayBtn}</div>
    <svg class="trace" id="trsvg" viewBox="0 0 300 300"><path d="${d}" class="tr-bg"/><path d="${d}" class="tr-dash"/><path id="trdraw" class="tr-me" d=""/>
    <circle cx="${sh.p[0][0]}" cy="${sh.p[0][1]}" r="14" class="tr-start"/><text x="${sh.p[0][0]}" y="${sh.p[0][1]-22}" class="tr-go">ابدأ هنا</text></svg>
    <div class="trbar"><i id="trfill"></i></div>`;
@@ -3362,7 +3386,7 @@ function nextFeed(){
   const lv=glv('feed'),[lo,hi]=[[1,3],[2,5],[3,6],[4,8],[5,10]][lv-1],n=lo+Math.floor(Math.random()*(hi-lo+1)),a=deal('fd',ANIMALS),plate=Math.min(12,n+2+Math.floor(Math.random()*3));
   Object.assign(FD,{a,n,fed:0,need:lv>=3,busy:false});
   const fem=a.v.startsWith('بت');FD.w=fem?'عايزة':'عايز';Q.say=a.n+' '+FD.w+' '+n+' '+a.fn;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">${a.n} ${FD.w} <b class="fdn">${ar(n)}</b> ${a.f}</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${a.n} ${FD.w} <b class="fdn">${ar(n)}</b> ${a.f}</div>${sayBtn}</div>
    <div class="fdan" id="fdan"><span class="emo">${a.e}</span><div class="fdc" id="fdc">${ar(0)}</div></div>
    <div class="plate">${Array.from({length:plate},(_,i)=>`<button class="fdi" data-fd="${i}"><span class="emo">${a.f}</span></button>`).join('')}</div>
    ${FD.need?'<button class="btn big" data-fdok>خلاص كده ✓</button>':''}<div class="how">نلمس الأكل عشان نأكّله لـ${a.n}</div>`;
@@ -3458,7 +3482,7 @@ function bubDraw(c){
 let SM=null;
 const SMC=[{c:'#ef3b3b',f:262,n:'الأحمر'},{c:'#ffc93c',f:330,n:'الأصفر'},{c:'#43b54a',f:392,n:'الأخضر'},{c:'#2f8ff0',f:523,n:'الأزرق'}];
 function startSimon(){const lv=glv('simon');SM={seq:[],target:[4,5,6,7,8][lv-1],miss:0,inp:0,busy:true};Q={id:'simon',n:0,total:SM.target,miss:0,say:'نسمع اللحن ونعيده'};
-  $('#stage').innerHTML=`<div class="qrow"><div class="q" id="smq">نسمع ونتفرج 👀</div>${sayBtn}</div><div class="simon">${SMC.map((s,i)=>`<button class="smb" data-sm="${i}" style="--c:${s.c}" aria-label="${s.n}"><span class="emo">🌸</span></button>`).join('')}</div><div class="how">نبتة هتنوّر الوردات بالترتيب، وبعدين نلمسهم بنفس الترتيب</div>`;
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q" id="smq">نسمع ونتفرج 👀</div>${sayBtn}</div><div class="simon">${SMC.map((s,i)=>`<button class="smb" data-sm="${i}" style="--c:${s.c}" aria-label="${s.n}"><span class="emo">🌸</span></button>`).join('')}</div><div class="how">نبتة هتنوّر الوردات بالترتيب، وبعدين نلمسهم بنفس الترتيب</div>`;
   speak('يلا نسمع اللحن ونعيده');$('#stage .simon').addEventListener('pointerdown',smTap);
   for(let i=0;i<[1,1,2,2,2][lv-1];i++)SM.seq.push(Math.floor(Math.random()*4));
   setTimeout(smNext,1300)}
@@ -3485,7 +3509,7 @@ function bdNext(){
   BD={n,tgt,cur:Array(n*n).fill(null),col:cols[0],cols,busy:false};
   Q.say='نبني زي الصورة';
   const plate=(arr,act)=>`<div class="bplate ${act?'act':''}" style="--n:${n}">${arr.map((c,i)=>`<${act?'button':'span'} class="bcell ${c?'on':''}" ${act?`data-bx="${i}"`:''} style="${c?'--c:'+c:''}"></${act?'button':'span'}>`).join('')}</div>`;
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نبني زي الصورة 🧱</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نبني زي الصورة 🧱</div>${sayBtn}</div>
    <div class="bwrap"><div class="bside"><small>الصورة</small>${plate(tgt)}</div><div class="bside main"><small>ترابيزتنا</small><div id="bmine">${plate(BD.cur,true)}</div></div></div>
    <div class="bpal">${cols.map(c=>`<button class="bpc ${c===BD.col?'on':''}" data-bc="${c}" style="--c:${c}" aria-label="لون"></button>`).join('')}</div>
    <div class="how">نختار اللون، ونلمس المكان على الترابيزة. لمسة تانية تشيل المكعب.</div>`;
@@ -3517,7 +3541,7 @@ function fsNext(){
   else if(mode==='num'){prompt=`<b class="fbig">${ar(nums[ti])}</b>${L<=3?`<span class="fdots">${'●'.repeat(nums[ti])}</span>`:''}`;Q.say='نصطاد سمكة رقم '+nums[ti]}
   else{prompt=`<b class="fbig">${shp[ti][0]}</b>`;Q.say='نصطاد السمكة اللي عليها '+shp[ti][1]}
   FS={fish,ti,busy:false,t:0};
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نصطاد 🎣</div>${prompt}${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نصطاد 🎣</div>${prompt}${sayBtn}</div>
    <div class="pond" id="pond"><div class="rod"></div><div class="line" id="fline"></div>${fish.map((f,k)=>`<button class="fishb" data-fish="${k}" style="--c:${f.c}"><svg viewBox="0 0 70 42"><path d="M10 21 Q26 3 46 12 L62 4 L59 21 L62 38 L46 30 Q26 39 10 21Z" fill="var(--c)" stroke="rgba(0,0,0,.35)" stroke-width="2"/><path d="M30 10 Q36 21 30 32" stroke="rgba(255,255,255,.55)" stroke-width="3" fill="none"/><circle cx="19" cy="18" r="4" fill="#fff"/><circle cx="18" cy="18" r="2.2" fill="#222"/></svg>${f.lab?`<i>${f.lab}</i>`:''}</button>`).join('')}<div class="weeds">🌿🪸🌿🐚🌿</div></div>
    <div class="how">نلمس السمكة الصح والسنارة تصطادها</div>`;
   speak(Q.say);
@@ -3543,7 +3567,7 @@ function sortTap(b){if(!Q||Q.busy||b.classList.contains('ok'))return;const i=+b.
 const ODDP=[['🍎','🍅'],['🐶','🐱'],['⭐','🌟'],['🐟','🐠'],['🍋','🍌'],['🐸','🐢'],['🌸','🌺'],['🚗','🚕'],['🐥','🐤'],['🐝','🐞'],['🍊','🍑'],['🐻','🐼'],['🦁','🐯'],['🌲','🌳'],['🥕','🌽'],['🐮','🐷'],['🎈','🎀'],['🍩','🍪'],['🐰','🐭'],['🍓','🍒']];
 
 function startArcade(id){
-  $('#stage').innerHTML=`<div class="ahud"><span class="gchip" id="aScore"></span><span class="gchip" id="aLives"></span><span class="gchip" id="aTime"></span></div>
+  $('#stageIn').innerHTML=`<div class="ahud"><span class="gchip" id="aScore"></span><span class="gchip" id="aLives"></span><span class="gchip" id="aTime"></span></div>
    <div class="awrap"><canvas id="ac"></canvas><div class="astart" id="aStart"><div class="tip">${{catch:'نحرّك نبتة يمين وشمال بالصباع ونمسك الفاكهة في السبت. الدود لأ! 🐛',whack:'نلمس الدود والحلزون والخنافس بسرعة لما يطلعوا. الدعسوقة 🐞 صاحبتنا، منلمسهاش!',race:'نلمس يمين الشاشة أو شمالها عشان العربية تغيّر الحارة. نلم العملات ونبعد عن الأقماع والصخور 🚧',bubbles:'نفرقع الفقاقيع بالترتيب: ١ وبعدين ٢ وبعدين ٣… 🫧'}[id]}</div>${id==='race'?`<div class="carpick">${CARCOLS.map((c,i)=>`<button class="cchip ${i===(S.car||0)?'on':''}" data-car="${i}" style="background:${c}" aria-label="لون العربية"></button>`).join('')}</div>`:''}<button class="btn big" id="aGo">ابدأ</button></div></div>`;
   if(id==='whack'){const tp0=$('#aStart .tip');if(tp0)tp0.insertAdjacentHTML('beforebegin','<div class="wkv"><span class="wk ok">🐛<i>👆</i><b>✅</b></span><span class="wk no">🐞<i>✋</i><b>🚫</b></span></div>')}
   {const tp=$('#aStart .tip');if(tp){tp.insertAdjacentHTML('afterbegin','<b class="tipsnd">🔊</b> ');tp.onclick=()=>speak(tp.textContent);setTimeout(()=>{if(tp.isConnected&&AR&&AR.state==='ready')speak(tp.textContent)},450)}}
@@ -3783,7 +3807,7 @@ function nextPuzzle(){
   const pw=Math.floor(W/cols),ph=Math.floor(W/rows),BW=pw*cols,BH=ph*rows;
   Object.assign(PZ,{cols,rows,pw,ph,BW,BH,sc,img,left:n,sel:null});
   Q.say='يلا نركّب الصورة';
-  $('#stage').innerHTML=`<div class="qrow"><div class="q">نركّب الصورة 🧩</div>${sayBtn}</div>
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نركّب الصورة 🧩</div>${sayBtn}</div>
    <div class="pzb" id="pzb" dir="ltr" style="width:${BW}px;height:${BH}px;grid-template-columns:repeat(${cols},${pw}px);grid-template-rows:repeat(${rows},${ph}px)"><div class="pzghost" style="background-image:url(${img});background-size:${BW}px ${BH}px"></div>${Array.from({length:n},(_,i)=>`<div class="pzs" data-s="${i}"></div>`).join('')}</div>
    <div class="pztray" id="pzt">${shuffle([...Array(n).keys()]).map(i=>`<div class="pzp" data-p="${i}"></div>`).join('')}</div>
    ${PZ.round===1?'<div class="how">نسحب كل حتة لمكانها، أو نلمس الحتة وبعدين نلمس مكانها</div>':''}`;
@@ -4581,7 +4605,7 @@ function tutOvClose(silent){const o=$('#tutOv');if(o)o.remove();if(AR&&AR.paused
 function showTut(g){
   const h=HOWTO[g.id];if(!h){launchGame(g);return}
   $('#qprog').innerHTML='';
-  $('#stage').innerHTML=`<div class="tut k"><div class="tuth"><span class="tbig">${g.icon}</span><b>${g.name}</b></div>
+  $('#stageIn').innerHTML=`<div class="tut k"><div class="tuth"><span class="tbig">${g.icon}</span><b>${g.name}</b></div>
    <div class="tsteps2">${h.s.map((st,k)=>`<div class="ts" style="animation-delay:${k*.2}s"><span class="tn">${ar(k+1)}</span><span class="tv">${st[0]}</span><small>${st[1]}</small></div>`).join('')}</div>
    <button class="btn big red tgo" data-tutgo>يلا نلعب ▶</button>
    <div class="tlearn">🎓 للأهالي: بتعلّم ${h.l}</div></div>`;
@@ -4790,7 +4814,7 @@ function fallbackMap(){const isOpen=i=>i===0||S.lv[i-1]>0||S.lv[i]>0;
 addEventListener('error',e=>{try{console.warn('[nabta] error',e.message)}catch(_){}});
 
 /* =================== NEW GAMES DATA =================== */
-function QB(say,art,opts,how){Q.say=say;$('#stage').innerHTML=`<div class="qrow"><div class="q">${say}</div>${sayBtn}</div>${art?`<div class="bigart">${art}</div>`:''}<div class="answers">${shuffle(opts).map(o=>`<button class="ans ${o.c||''}" data-a="${o.k}" data-ok="${o.ok?1:0}" aria-label="${o.k}">${o.h}</button>`).join('')}</div>${how?`<div class="how">${how}</div>`:''}`}
+function QB(say,art,opts,how){Q.say=say;$('#stageIn').innerHTML=`<div class="qrow"><div class="q">${say}</div>${sayBtn}</div>${art?`<div class="bigart">${art}</div>`:''}<div class="answers">${shuffle(opts).map(o=>`<button class="ans ${o.c||''}" data-a="${o.k}" data-ok="${o.ok?1:0}" aria-label="${o.k}">${o.h}</button>`).join('')}</div>${how?`<div class="how">${how}</div>`:''}`}
 const HOMES=[['🐟','سمكة','البحر','🌊'],['🐦','عصفورة','العش','🪺'],['🐝','نحلة','الخلية','🍯'],['🐄','بقرة','المزرعة','🏡'],['🐫','جمل','الصحرا','🏜️'],['🐧','بطريق','التلج','🧊'],['🐒','قرد','الشجر','🌳'],['🐸','ضفدع','البركة','🪷'],['🕷️','عنكبوت','الشبكة','🕸️'],['🦁','أسد','الغابة','🌴']];
 const FOODS=[['🐰','أرنب','🥕'],['🐒','قرد','🍌'],['🐼','باندا','🎋'],['🐭','فار','🧀'],['🐶','كلب','🦴'],['🐱','قطة','🐟'],['🐝','نحلة','🌸'],['🐿️','سنجاب','🌰'],['🐄','بقرة','🌾'],['🐔','فرخة','🌽']];
 const JOBS=[['🧑‍⚕️','الدكتور','🩺'],['🧑‍🍳','الطباخ','🍳'],['🧑‍🚒','راجل المطافي','🧯'],['👮','الظابط','🚓'],['🧑‍🌾','الفلاح','🚜'],['🧑‍🏫','المدرّس','📚'],['🧑‍🎨','الرسام','🎨'],['🧑‍✈️','الطيار','✈️'],['💇','الكوافير','✂️'],['🧑‍🔧','الميكانيكي','🔧'],['🧑‍🚀','رائد الفضاء','🚀']];
@@ -4816,7 +4840,7 @@ let DT=null;
 function startDots(){Q={id:'dots',n:0,total:3,miss:0};DT={};dotsNext()}
 function dotsNext(){Q.n++;qprog();const L=glv('dots'),pool=DOTS.filter(d=>d.p.length<=[5,6,8,9,10][L-1]),d=deal('dt',pool.length?pool:DOTS);
  DT={d,i:0,busy:false};Q.say='نوصّل النقط بالترتيب من ١';
- $('#stage').innerHTML=`<div class="qrow"><div class="q">نوصّل النقط بالترتيب ✏️</div>${sayBtn}</div><svg class="dots" id="dotsv" viewBox="-6 -6 112 112"><polyline id="dline" points="" fill="none" stroke="#0faeb0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${d.p.map((q,i)=>`<g data-dot="${i}" class="dt ${i===0?'nx':''}"><circle cx="${q[0]}" cy="${q[1]}" r="6.2"/><text x="${q[0]}" y="${q[1]+2.4}" text-anchor="middle">${ar(i+1)}</text></g>`).join('')}</svg><div class="how">نلمس رقم ١ وبعده ٢ وبعده ٣… لحد ما الشكل يكمل</div>`;speak(Q.say)}
+ $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نوصّل النقط بالترتيب ✏️</div>${sayBtn}</div><svg class="dots" id="dotsv" viewBox="-6 -6 112 112"><polyline id="dline" points="" fill="none" stroke="#0faeb0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${d.p.map((q,i)=>`<g data-dot="${i}" class="dt ${i===0?'nx':''}"><circle cx="${q[0]}" cy="${q[1]}" r="6.2"/><text x="${q[0]}" y="${q[1]+2.4}" text-anchor="middle">${ar(i+1)}</text></g>`).join('')}</svg><div class="how">نلمس رقم ١ وبعده ٢ وبعده ٣… لحد ما الشكل يكمل</div>`;speak(Q.say)}
 function dotTap(g){if(!DT||DT.busy)return;const i=+g.dataset.dot,d=DT.d;
  if(i!==DT.i){Q.miss++;SND.no();g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),400);return}
  SND.pop();g.classList.remove('nx');g.classList.add('done');DT.i++;const pts=d.p.slice(0,DT.i);if(DT.i===d.p.length)pts.push(d.p[0]);
@@ -4832,7 +4856,7 @@ function spotNext(){Q.n++;qprog();const L=glv('spot'),n=[3,3,4,4,4][L-1],k=[1,2,
  const diff=shuffle([...Array(n*n).keys()]).slice(0,k),b=a.slice();diff.forEach(i=>{let e;do{e=rnd(pool)}while(e===a[i]);b[i]=e});
  SP={diff:new Set(diff),found:new Set(),busy:false};Q.say='فين '+(k>1?ar(k)+' اختلافات':'الاختلاف')+' بين الصورتين؟';
  const grid=(arr,act)=>`<div class="spg" style="--n:${n}">${arr.map((e,i)=>`<${act?'button':'span'} class="spc" ${act?`data-sp="${i}"`:''}>${e}</${act?'button':'span'}>`).join('')}</div>`;
- $('#stage').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="spw"><div><small>الصورة الأولى</small>${grid(a)}</div><div><small>نلمس الاختلاف هنا 👇</small>${grid(b,true)}</div></div><div class="how" id="spl">لقينا ٠ من ${ar(k)}</div>`;speak(Q.say)}
+ $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="spw"><div><small>الصورة الأولى</small>${grid(a)}</div><div><small>نلمس الاختلاف هنا 👇</small>${grid(b,true)}</div></div><div class="how" id="spl">لقينا ٠ من ${ar(k)}</div>`;speak(Q.say)}
 function spotTap(c){if(!SP||SP.busy)return;const i=+c.dataset.sp;if(SP.found.has(i))return;
  if(SP.diff.has(i)){SP.found.add(i);c.classList.add('ok');SND.pop();burst(center(c),['#ffe066','#7ad35b'],10);$('#spl').textContent='لقينا '+ar(SP.found.size)+' من '+ar(SP.diff.size);
   if(SP.found.size===SP.diff.size){SP.busy=true;SND.harvest();speak('عين صقر!');setTimeout(()=>{if(!SP)return;if(Q.n>=Q.total){const st=Q.miss===0?3:Q.miss<=2?2:1;SP=null;finishGame('spot',st,12+st*5,Q.miss?'غلطنا '+ar(Q.miss)+' مرات بس':'عين صقر! 🦅')}else spotNext()},1100)}}
@@ -4841,13 +4865,13 @@ function spotTap(c){if(!SP||SP.busy)return;const i=+c.dataset.sp;if(SP.found.has
 /* ---------- I spy ---------- */
 function ispyNext(){const L=glv('ispy'),n=[12,16,20,25,30][L-1],cols=n<=12?4:n<=20?5:6,pool=shuffle(MEMO.slice()),tg=pool[0],others=pool.slice(1,Math.min(pool.length,[5,7,9,12,14][L-1]));
  const cells=shuffle([tg,...Array.from({length:n-1},()=>rnd(others))]);Q.say='فين ال'+(WORDS.find(w=>w.e===tg)?.w||'صورة دي')+'؟';
- $('#stage').innerHTML=`<div class="qrow"><div class="q">فين دي؟</div><span class="emo mid isy">${tg}</span>${sayBtn}</div><div class="oddg" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(e=>`<button class="ans oddc" data-a="${e}" data-ok="${e===tg?1:0}">${emo(e,n>20?'':'mid')}</button>`).join('')}</div>`}
+ $('#stageIn').innerHTML=`<div class="qrow"><div class="q">فين دي؟</div><span class="emo mid isy">${tg}</span>${sayBtn}</div><div class="oddg" style="grid-template-columns:repeat(${cols},1fr)">${cells.map(e=>`<button class="ans oddc" data-a="${e}" data-ok="${e===tg?1:0}">${emo(e,n>20?'':'mid')}</button>`).join('')}</div>`}
 
 /* ---------- tic tac toe ---------- */
 let XO=null;const XL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 function startXO(){Q={id:'xo',n:0,total:3,miss:0,win:0};XO={};xoNext()}
 function xoNext(){Q.n++;qprog();XO={b:Array(9).fill(''),busy:false,me:'🌸',ai:'🌱'};Q.say='إحنا الوردة وبنلعب الأول';
- $('#stage').innerHTML=`<div class="qrow"><div class="q">إكس أو مع نبتة · دور ${ar(Q.n)} من ${ar(Q.total)}</div>${sayBtn}</div><div class="xo">${XO.b.map((_,i)=>`<button class="xoc" data-xo="${i}" aria-label="خانة ${ar(i+1)}"></button>`).join('')}</div><div class="how" id="xoh">إحنا 🌸 ونبتة 🌱. أول واحد يعمل ٣ ورا بعض يكسب</div>`;speak(Q.say)}
+ $('#stageIn').innerHTML=`<div class="qrow"><div class="q">إكس أو مع نبتة · دور ${ar(Q.n)} من ${ar(Q.total)}</div>${sayBtn}</div><div class="xo">${XO.b.map((_,i)=>`<button class="xoc" data-xo="${i}" aria-label="خانة ${ar(i+1)}"></button>`).join('')}</div><div class="how" id="xoh">إحنا 🌸 ونبتة 🌱. أول واحد يعمل ٣ ورا بعض يكسب</div>`;speak(Q.say)}
 const xoWin=(b,p)=>XL.some(l=>l.every(i=>b[i]===p));
 function xoAI(){const b=XO.b,L=glv('xo'),free=b.map((v,i)=>v?-1:i).filter(i=>i>=0);
  const find=p=>free.find(i=>{const c=b.slice();c[i]=p;return xoWin(c,p)});
@@ -4865,7 +4889,7 @@ function xoTap(c){if(!XO||XO.busy)return;const i=+c.dataset.xo;if(XO.b[i])return
 let BL=null;
 function startBalloons(){Q={id:'balloons',n:1,total:1,miss:0};const L=glv('balloons'),cols=shuffle(CLRS.slice()).slice(0,[3,3,4,5,5][L-1]),tg=cols[0];
  BL={tg,cols,score:0,need:[8,10,12,14,16][L-1],t:30,sp:[.12,.14,.16,.19,.22][L-1],items:[],next:0,last:performance.now()};Q.say='نفرقع البلالين اللي لونها '+tg.name.replace(/^ال/,'');
- $('#stage').innerHTML=`<div class="qrow"><div class="q">نفرقع البلالين</div><span class="fsw" style="--c:${tg.hex}"></span>${sayBtn}</div><div class="blhud"><span id="blS">🎈 ٠ من ${ar(BL.need)}</span><span id="blT">⏱ ٣٠</span></div><div class="bsky" id="bsky"></div><div class="how">نلمس البلالين اللي بنفس اللون بس</div>`;speak(Q.say);
+ $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نفرقع البلالين</div><span class="fsw" style="--c:${tg.hex}"></span>${sayBtn}</div><div class="blhud"><span id="blS">🎈 ٠ من ${ar(BL.need)}</span><span id="blT">⏱ ٣٠</span></div><div class="bsky" id="bsky"></div><div class="how">نلمس البلالين اللي بنفس اللون بس</div>`;speak(Q.say);
  const me=BL;const step=t=>{if(BL!==me||!$('#bsky'))return;const dt=Math.min(.05,(t-me.last)/1000);me.last=t;me.t-=dt;me.next-=dt;const sky=$('#bsky');
   if(me.next<=0){me.next=.55;const c=Math.random()<.45?me.tg:rnd(me.cols),b=document.createElement('button');b.className='blo';b.style.setProperty('--c',c.hex);b.style.left=(8+Math.random()*78)+'%';b.dataset.ok=c===me.tg?1:0;b.innerHTML='<i></i>';sky.appendChild(b);me.items.push({el:b,y:0})}
   me.items.forEach(o=>{o.y+=dt*me.sp;o.el.style.bottom=(o.y*100-20)+'%';if(o.y>1.25){o.el.remove();o.dead=1}});me.items=me.items.filter(o=>!o.dead);
