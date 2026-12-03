@@ -1405,8 +1405,8 @@ img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 @keyframes tscl{from{translate:-130px 0}to{translate:calc(100vw + 130px) 0}}
 .ts-trees{position:absolute;left:0;right:0;bottom:29.5%;height:150px;pointer-events:none}
 .ts-trees img{position:absolute;bottom:0;width:auto;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(20,60,20,.10))}
-.ts-trees img.l{left:1.5%;height:74%}
-.ts-trees img.r{right:0.5%;height:100%}
+.ts-trees img.l{left:4%;height:70%;max-width:32%}
+.ts-trees img.r{right:3%;height:92%;max-width:32%}
 .tsnd.nround{background:linear-gradient(180deg,#31c4c6,var(--n-teal));color:#fff}
 #title .tart{height:min(230px,25vh)}
 @media (prefers-reduced-motion:reduce){.ts-sun,.ts-cl{animation:none}}
@@ -5400,13 +5400,14 @@ function advScene(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color 
     const hc=th.env==='snow'?['#dbe9f6','#c4d9ee']:th.env==='candy'?['#ffc2dc','#ffa8cf']:th.env==='sea'?['#9fd8ef','#7cc4e8']:['#b9e39a','#94d27c'];
     band('far',Math.round(H*.32),hc,22,2);this.far=this.add.tileSprite(0,gy-H*.3,W,H*.32,'far').setOrigin(0).setScrollFactor(0);
     {const[c,g]=mk(900,330);const kind=th.env==='sea'?'tree_palm':th.env==='snow'?'tree_pine':'tree_round';
-     [[150,1.02],[350,.72],[565,.94],[755,.66]].forEach(([x,sc])=>{const a=ART.get(kind);if(!a)return;const h=200*sc;g.globalAlpha=.96;g.drawImage(a,x-h/2,330-h,h,h);g.globalAlpha=1});
-     [[95,.52],[260,.44],[470,.5],[665,.4],[845,.46]].forEach(([x,sc])=>{const a=ART.get('bush');if(!a)return;const h=150*sc;g.drawImage(a,x-h/2,332-h,h,h)});
+     const fit=(x,h)=>Math.min(Math.max(x,h/2+4),900-h/2-4);
+     [[150,1.02],[350,.72],[565,.94],[755,.66]].forEach(([x,sc])=>{const a=ART.get(kind);if(!a)return;const h=200*sc;g.globalAlpha=.96;g.drawImage(a,fit(x,h)-h/2,330-h,h,h);g.globalAlpha=1});
+     [[95,.52],[260,.44],[470,.5],[665,.4],[845,.46]].forEach(([x,sc])=>{const a=ART.get('bush');if(!a)return;const h=150*sc;g.drawImage(a,fit(x,h)-h/2,332-h,h,h)});
      tex('mid',c)}
     // a lighter row behind the tree line, so the horizon has depth
     {const[c,g]=mk(900,220);const kind=th.env==='sea'?'tree_palm':th.env==='snow'?'tree_pine':'tree_round';
-     [[70,.44],[190,.34],[320,.46],[455,.36],[600,.44],[735,.34],[865,.42]].forEach(([x,sc])=>{
-       const a=ART.get(kind);if(!a)return;const h=200*sc;g.globalAlpha=.42;g.drawImage(a,x-h/2,220-h,h,h)});
+     [[70,.44],[190,.34],[320,.46],[455,.36],[600,.44],[735,.34],[862,.42]].forEach(([x,sc])=>{
+       const a=ART.get(kind);if(!a)return;const h=200*sc;const xx=Math.min(Math.max(x,h/2+4),900-h/2-4);g.globalAlpha=.42;g.drawImage(a,xx-h/2,220-h,h,h)});
      tex('mid2',c)}
     this.mid2=this.add.tileSprite(0,gy-232,W,220,'mid2').setOrigin(0).setScrollFactor(0).setAlpha(.9);
     {const[c,g]=mk(900,160);g.fillStyle='rgba(255,255,255,.95)';[[120,80,1],[520,60,.8],[780,100,.6]].forEach(([x,y,s])=>{for(const[dx,dy,r]of[[0,0,34],[38,-18,40],[80,-4,32],[-34,8,24],[110,10,22]]){g.beginPath();g.arc(x+dx*s,y+dy*s,r*s,0,7);g.fill()}});tex('cl',c)}
@@ -5636,14 +5637,24 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     const night=yardNight();this.night=night;
     if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'orchard',seed:21,hz:.28,notrees:1},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
     {const g2=cvb.getContext('2d'),kx=cvb.width/W,hy=H*.28;
+     // Every tree is placed so its whole silhouette sits inside the frame (never sliced by a screen
+     // edge) and below the HUD. put() clamps the centre and the height, so no row can run off.
+     const cw=cvb.width,edge=6*kx;
+     // the scene is drawn in device pixels, so convert the top bar's height (CSS px) into scene units
+     const cssW=(this.scale.canvas&&this.scale.canvas.getBoundingClientRect().width)||W,dprK=cw/cssW,hudB=66*dprK;
+     const put=(name,xCss,baseCss,sc,alpha)=>{const a=ART.get(name);if(!a)return;
+       let h=H*.2*sc*kx;const maxH=baseCss*kx-hudB;if(h>maxH)h=maxH;
+       const x=Math.min(Math.max(xCss*kx,h/2+edge),cw-h/2-edge);
+       g2.globalAlpha=alpha;g2.drawImage(a,x-h/2,baseCss*kx-h,h,h);g2.globalAlpha=1};
      // two rows so the tree line reads as depth, not wallpaper: a pale far row higher up the slope
-     // (small, mixed shapes) and a full-size near row below it with gaps at .30 and .68
-     [[.02,'tree_round',.46],[.16,'tree_palm',.52],[.35,'tree_round',.42],[.58,'tree_palm',.5],[.74,'tree_round',.44],[.91,'tree_palm',.48]].forEach(([fx,k,sc])=>{
-       const a=ART.get(k);if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.74;g2.drawImage(a,fx*W*kx-h/2,(hy-9*kx)-h,h,h);g2.globalAlpha=1});
-     [[.07,'tree_round',1.02],[.19,'tree_palm',.86],[.44,'tree_round',.94],[.55,'tree_palm',.8],[.8,'tree_round',1],[.93,'tree_palm',.84]].forEach(([fx,k,sc])=>{
-       const a=ART.get(k);if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.97;g2.drawImage(a,fx*W*kx-h/2,(hy+7*kx)-h,h,h);g2.globalAlpha=1});
-     [[.13,.52],[.31,.42],[.5,.5],[.68,.4],[.87,.46]].forEach(([fx,sc])=>{
-       const a=ART.get('bush');if(!a)return;const h=H*.075*sc*2*kx;g2.drawImage(a,fx*W*kx-h/2,(hy+10*kx)-h,h,h)});
+     // (small, mixed shapes) and a fuller near row below it with gaps at .30 and .68
+     [[.04,'tree_round',.46],[.17,'tree_palm',.52],[.35,'tree_round',.42],[.58,'tree_palm',.5],[.74,'tree_round',.44],[.90,'tree_palm',.48]]
+       .forEach(([fx,k,sc])=>put(k,fx*W,hy-9,sc,.74));
+     [[.09,'tree_round',1.0],[.20,'tree_palm',.84],[.44,'tree_round',.92],[.55,'tree_palm',.78],[.79,'tree_round',.98],[.91,'tree_palm',.82]]
+       .forEach(([fx,k,sc])=>put(k,fx*W,hy+7,sc,.97));
+     [[.13,.52],[.31,.42],[.5,.5],[.68,.4],[.86,.46]].forEach(([fx,sc])=>{
+       const a=ART.get('bush');if(!a)return;let h=H*.075*sc*2*kx;const x=Math.min(Math.max(fx*W*kx,h/2+edge),cw-h/2-edge);
+       g2.drawImage(a,x-h/2,(hy+10)*kx-h,h,h)});
      g2.globalAlpha=1}
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
