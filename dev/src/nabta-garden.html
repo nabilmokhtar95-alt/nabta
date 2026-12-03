@@ -278,7 +278,10 @@ button:disabled{cursor:default}
 .lnode.bad{animation:shake .35s;box-shadow:0 5px 0 #f19aa6,0 0 0 3px var(--berry)}
 
 .view:not([hidden]){animation:viewin .28s ease-out}
-@keyframes viewin{from{opacity:0;transform:translateY(10px)}}
+@keyframes viewin{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.view:not([hidden]) .gcard,.view:not([hidden]) .panel{animation:cardin .5s cubic-bezier(.3,1.4,.5,1) both}
+.tab.on i.ti{animation:tabpop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes tabpop{0%{scale:.7}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]),.view:not([hidden]) .gcard,.view:not([hidden]) .panel,.tab.on i.ti{animation:none}}
 .nameform{display:flex;flex-direction:column;gap:14px;align-items:center}
 .nameform input{width:100%;max-width:320px;font:inherit;font-size:24px;font-weight:800;text-align:center;padding:12px 16px;border-radius:18px;border:3px solid var(--leaf);background:#fff;color:var(--ink);outline:none;user-select:text;-webkit-user-select:text}
 .nameform input:focus{box-shadow:0 0 0 4px rgba(15,174,176,.25)}
@@ -1353,6 +1356,45 @@ body:has(#ac) #mas,body:has(#bsky) #mas{display:none!important}
 .mchest.got{filter:none;opacity:.9;background:#fff7d0}
 .mchest.pop{animation:phap .2s 4 alternate}
 
+/* ===== v50: svg tab icons + livelier title ===== */
+.tab i.ti{display:grid;place-items:center;filter:none;color:#2f6f73;height:28px}.tab i.ti svg{width:27px;height:27px}
+.tab.on i.ti{color:#06686a}
+.tab:not(.on) i.ti{opacity:.78}
+.tsnd{position:absolute;top:max(12px,env(safe-area-inset-top,0px));inset-inline-start:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);display:grid;place-items:center;color:#06686a;box-shadow:0 3px 10px rgba(0,0,0,.15);z-index:3}
+.tsnd svg{width:24px;height:24px}.tsnd .off{display:none}.tsnd.mute .on{display:none}.tsnd.mute .off{display:block}
+.tbub{position:relative;max-width:min(300px,84vw);background:#fff;color:#16494b;font-weight:800;font-size:16px;line-height:1.5;text-align:center;border-radius:18px;padding:10px 16px;box-shadow:0 5px 0 rgba(0,0,0,.12);animation:bubin .5s cubic-bezier(.3,1.5,.5,1) .6s both;z-index:2}
+.tbub::after{content:"";position:absolute;bottom:-9px;left:50%;translate:-50% 0;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes bubin{from{opacity:0;scale:.7;translate:0 10px}to{opacity:1;scale:1;translate:0 0}}
+#tPlay{animation:tpulse 2.2s ease-in-out infinite}
+@keyframes tpulse{0%,100%{scale:1}50%{scale:1.05}}
+.lv{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.lv i{position:absolute;top:-8%;width:16px;height:22px;border-radius:2px 14px 2px 14px;background:#8fd45f;opacity:.7;animation:lvfall linear infinite}
+.lv i:nth-child(1){left:8%;animation-duration:9s}.lv i:nth-child(2){left:24%;animation-duration:12s;animation-delay:-4s;background:#b6e87e}
+.lv i:nth-child(3){left:41%;animation-duration:10s;animation-delay:-7s}.lv i:nth-child(4){left:58%;animation-duration:13s;animation-delay:-2s;background:#ffd96a}
+.lv i:nth-child(5){left:74%;animation-duration:11s;animation-delay:-6s;background:#b6e87e}.lv i:nth-child(6){left:90%;animation-duration:9.5s;animation-delay:-8s}
+@keyframes lvfall{0%{translate:0 0;rotate:0deg}50%{translate:22px 55vh;rotate:180deg}100%{translate:-10px 112vh;rotate:360deg}}
+@media (prefers-reduced-motion:reduce){.lv,#tPlay{animation:none}}
+/* ===== v51: richer UI layer ===== */
+img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
+.gcard{background:linear-gradient(180deg,#fff 0%,#eafafa 100%)!important;border:3px solid #fff!important;border-radius:26px!important;box-shadow:0 7px 0 #8fd0d3,0 14px 22px rgba(10,90,100,.22),inset 0 3px 0 rgba(255,255,255,.9)!important;position:relative;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.gcard:active{transform:translateY(4px) scale(.98)}
+.gcard::after{content:'';position:absolute;inset:0;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,0) 38%);pointer-events:none}
+.btn{background-image:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.tab.on{background:linear-gradient(180deg,#d9f5f6,#b9ecee)!important;box-shadow:inset 0 2px 0 #fff,0 3px 0 #8fd0d3}
+@media (prefers-reduced-motion:no-preference){.gcard{animation:cardin .45s cubic-bezier(.3,1.4,.5,1) both}.gcard:nth-child(2n){animation-delay:.06s}.gcard:nth-child(3n){animation-delay:.12s}@keyframes cardin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}}
+/* ===== stage 1: title scene layers (each layer swappable by an image later) ===== */
+#title .tscene{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;pointer-events:none;z-index:0;overflow:hidden}
+.ts-sun{position:absolute;top:104px;right:14px;left:auto;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,#fff7b0,#ffd84a 60%,#ffc928);box-shadow:0 0 50px 20px rgba(255,230,120,.65);animation:tsun 6s ease-in-out infinite}
+@keyframes tsun{50%{scale:1.08;box-shadow:0 0 64px 28px rgba(255,230,120,.75)}}
+.ts-cl{position:absolute;display:block;height:30px;border-radius:40px;background:#fff;opacity:.92;box-shadow:inset 0 -6px 0 #dbeef7;animation:tscl linear infinite}
+.ts-cl::before,.ts-cl::after{content:"";position:absolute;background:#fff;border-radius:50%;box-shadow:inset 0 -6px 0 #dbeef7}
+.ts-cl::before{width:44px;height:44px;top:-20px;left:12px}.ts-cl::after{width:34px;height:34px;top:-12px;left:50px}
+.ts-cl.c1{width:96px;top:22%;animation-duration:38s}.ts-cl.c2{width:76px;top:34%;animation-duration:52s;animation-delay:-20s;opacity:.75}.ts-cl.c3{width:110px;top:12%;animation-duration:64s;animation-delay:-40s;opacity:.85}
+@keyframes tscl{from{translate:-140px 0}to{translate:calc(100vw + 140px) 0}}
+.ts-trees{position:absolute;left:0;right:0;bottom:30%;width:100%;height:110px}
+.tsnd.nround{background:linear-gradient(180deg,#31c4c6,var(--n-teal));color:#fff}
+#title .tart{height:min(230px,25vh)}
+@media (prefers-reduced-motion:reduce){.ts-sun,.ts-cl{animation:none}}
 /* ===== R42 3D Nabta art ===== */
 #tCv,#mascotCv{display:none!important}
 .nart{display:block;filter:drop-shadow(0 10px 8px rgba(0,0,0,.22));user-select:none;-webkit-user-drag:none}
@@ -1680,6 +1722,22 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 #pgate .ops button.no{animation:stShake .4s;background:#ffe3e3}
 #pgate .cx{margin-top:14px;background:transparent;color:#678;font-weight:700}
 .agen{display:block;font-size:13px;font-weight:600;color:#7a6a40;background:#fff6d8;border-radius:12px;padding:6px 10px;margin:6px 0}
+#v-toys .ph{background:#fff;border-radius:22px;padding:11px 16px 13px;width:fit-content;max-width:100%;margin-inline-end:auto;box-sizing:border-box;box-shadow:0 5px 0 rgba(10,128,131,.12),0 0 0 3px rgba(255,255,255,.8);position:relative;z-index:2}
+#v-toys .ph h2{font-size:29px;line-height:1.15}
+#v-toys .ph p{display:block;margin:3px 0 0;font-weight:800;font-size:13px;color:#4a6567}
+.ngseeds{display:flex!important;gap:6px!important}
+.ngseed{flex:1 1 0;min-width:0}
+/* ===== Stage 1 garden scene polish. Layers stay swappable: painted background, #ylay (animals/props), .kpl (plots). ===== */
+.kgscene::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(115% 62% at 80% 6%,rgba(255,248,205,.5),rgba(255,248,205,0) 62%),radial-gradient(150% 55% at 50% 106%,rgba(28,66,28,.24),rgba(28,66,28,0) 64%),linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 24%)}
+.kp{bottom:16%}
+.kpbed{background:radial-gradient(ellipse at 50% 26%,#8b5936 0%,#633c22 46%,#40240e 100%);box-shadow:0 7px 0 #7b5030,0 11px 15px rgba(0,0,0,.3),inset 0 7px 9px rgba(0,0,0,.42),inset 0 -8px 12px rgba(255,214,150,.1)}
+.kpbed::before{content:"";position:absolute;left:9%;right:9%;top:13%;height:58%;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.15) 0 2px,transparent 3px) 0 0/14px 12px,radial-gradient(ellipse at 50% 16%,rgba(0,0,0,.3),transparent 72%)}
+.kpbed::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-7px;height:24px;border-radius:50%;z-index:-1;background:radial-gradient(ellipse at 50% 8%,#93dd5e,#52ac35 58%,#3a8a2a 100%);box-shadow:0 5px 9px rgba(0,0,0,.26),inset 0 2px 0 rgba(255,255,255,.4)}
+.kpadd{width:auto;height:auto;bottom:-24px;border-radius:999px;padding:4px 13px 4px 7px;display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:400;font-size:15px;line-height:1.5;color:#fff;letter-spacing:.2px;background:linear-gradient(180deg,#93e264,#4aa92f 56%,#3a8a2a);border:3px solid #fff;box-shadow:0 5px 0 #2c7a2a,0 9px 13px rgba(0,0,0,.26),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.12);animation:addb 1.9s ease-in-out infinite}
+.kpadd::before{content:"+";display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#fff;color:#3a8a2a;font-family:system-ui,sans-serif;font-size:15px;font-weight:900;line-height:1}
+.kp.th .kpadd,.kp.tw .kpadd,.kp.tb .kpadd{display:none}
+.kptag{border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.16),0 6px 12px rgba(0,0,0,.22)}
+
 </style>
 <script>document.documentElement.classList.add('boot')</script>
 
@@ -1800,11 +1858,11 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
   </main>
 
   <nav class="tabs" id="tabs">
-    <button class="tab on" data-tab="garden"><i>🏡</i>الجنينة</button>
-    <button class="tab" data-tab="map"><i>🗺️</i>المغامرة<span class="badge" id="mapBadge" hidden>!</span></button>
-    <button class="tab" data-tab="play"><i>🎮</i>الألعاب<span class="badge" id="playBadge" hidden>جديد</span></button>
-    <button class="tab" data-tab="closet"><i>🎩</i>الدولاب</button>
-    <button class="tab" data-tab="toys"><i>🧸</i>ألعابنا</button>
+    <button class="tab on" data-tab="garden"><i class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V15" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 17C16 10 11 7 5 7c0 6 4 10 11 10z" fill="#7cc35a" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 14c0-5 4-8 11-8 0 6-4 9-11 8z" fill="#a8dc7c" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 28h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>الجنينة</button>
+    <button class="tab" data-tab="map"><i class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z" fill="#ffe3a0" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5v19M20 8v19" stroke="currentColor" stroke-width="1.6"/><circle cx="23" cy="12" r="2.2" fill="#e8127c"/></svg></i>المغامرة<span class="badge" id="mapBadge" hidden>!</span></button>
+    <button class="tab" data-tab="play"><i class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="15" rx="7.5" fill="#ffb3d6" stroke="currentColor" stroke-width="1.8"/><path d="M10 13v7M6.5 16.5h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="14.5" r="1.7" fill="currentColor"/><circle cx="24.5" cy="18" r="1.7" fill="currentColor"/></svg></i>الألعاب<span class="badge" id="playBadge" hidden>جديد</span></button>
+    <button class="tab" data-tab="closet"><i class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 8a2.6 2.6 0 1 1 2.6 2.6c-1.4 0-2.6.9-2.6 2.3V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 14L3.5 22.5a1.8 1.8 0 0 0 1 3.3h23a1.8 1.8 0 0 0 1-3.3z" fill="#bfeaf0" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i>الدولاب</button>
+    <button class="tab" data-tab="toys"><i class="ti"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="15" width="11" height="11" rx="2" fill="#ffd96a" stroke="currentColor" stroke-width="1.8"/><rect x="17" y="15" width="11" height="11" rx="2" fill="#9fe0e3" stroke="currentColor" stroke-width="1.8"/><rect x="10.5" y="4" width="11" height="11" rx="2" fill="#ffb3d6" stroke="currentColor" stroke-width="1.8"/></svg></i>المتجر</button>
   </nav>
 </div>
 
@@ -1822,16 +1880,19 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 </div>
 
 <div id="title" dir="rtl" lang="ar">
-  <div class="rays"></div>
+  <div class="rays"></div><div class="tscene" aria-hidden="true"><div class="ts-sun"></div><i class="ts-cl c1"></i><i class="ts-cl c2"></i><i class="ts-cl c3"></i>
+  <svg class="ts-trees" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdd63"/><stop offset=".55" stop-color="#4aa83c"/><stop offset="1" stop-color="#2f7f2c"/></linearGradient><linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b07c46"/><stop offset="1" stop-color="#6b4520"/></linearGradient><radialGradient id="tsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1e3c1e" stop-opacity=".3"/><stop offset="1" stop-color="#1e3c1e" stop-opacity="0"/></radialGradient></defs><ellipse cx="38" cy="104" rx="34" ry="9" fill="url(#tsh)"/><ellipse cx="357" cy="104" rx="40" ry="10" fill="url(#tsh)"/><rect x="34" y="60" width="9" height="44" rx="4" fill="url(#tb)"/><circle cx="38" cy="50" r="26" fill="url(#tf)"/><circle cx="24" cy="61" r="16" fill="url(#tf)"/><circle cx="52" cy="60" r="14" fill="url(#tf)"/><ellipse cx="30" cy="40" rx="11" ry="7" fill="#ffffff" opacity=".22"/><rect x="352" y="50" width="10" height="54" rx="4" fill="url(#tb)"/><circle cx="357" cy="36" r="31" fill="url(#tf)"/><circle cx="338" cy="52" r="19" fill="url(#tf)"/><circle cx="374" cy="50" r="16" fill="url(#tf)"/><ellipse cx="346" cy="24" rx="13" ry="8" fill="#ffffff" opacity=".22"/></svg></div>
+  <div class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <button class="tsnd nround" id="tSnd" type="button" aria-label="الصوت"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
   <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 90 Q70 40 150 80 T300 70 T400 60 V200 H0Z" fill="#a8dc7c"/>
     <path d="M0 130 Q100 80 200 120 T400 110 V200 H0Z" fill="#7cc35a"/>
     <path d="M0 165 Q120 135 240 160 T400 150 V200 H0Z" fill="#5ea845"/>
   </svg>
-  <div class="brand tlogo" role="img" aria-label="نبتة - Fun Learning Activities"></div>
+  <div class="brand tlogo" role="img" aria-label="نبتة"></div>
   <div class="logo">جنينة نبتة</div>
   <div class="tagline">نزرع، نسقي، ونحمي الزرع من الدود!</div>
-  <div class="tforage">لعبة لأطفال من ٣ لـ ٦ سنين</div>
+  <div class="tforage">لعبة لأطفال من ٣ لـ ٦ سنين · دوس ▶ وابدأ</div>
   <canvas id="tCv" width="340" height="400"></canvas>
   <div class="tbtns">
     <button class="btn big red" id="tPlay">▶ يلا نلعب</button>
@@ -2760,7 +2821,7 @@ function idleHint(){
   if(empty&&S.coins>=cheapest){say(rnd(['في حوض فاضي مستني بذرة 🌱','يلا نزرع حاجة جديدة! 🌷']));return}
   const r=Math.random();
   if(r<.2){say('🗺️ المغامرة مستنيانا! فيها وحوش ونجوم وجوايز',6000);return}
-  if(r<.32){say('🧸 ألعاب نبتة الحقيقية في تبويب "ألعابنا" تحت',6000);return}
+  if(r<.32){say('🧸 ألعاب نبتة الحقيقية في تبويب "المتجر" تحت',6000);return}
   if(r<.45){say('🎮 فيه ألعاب جديدة في تبويب الألعاب! 🧺🐛🔤',6000);return}
   if(r<.7)say('🤓 هل تعرفوا؟ '+rnd(allFacts()),7000);
 }
@@ -3743,11 +3804,11 @@ const TOYS=[
  {id:'kitchen',isNew:1,n:'المطبخ التفاعلي ٣٥ قطعة',en:'Home Kitchen Playset',img:'kitchen',age:'من سنتين',sk:['الخيال','التقليد','الكلام'],d:'بوتاجاز بنور وأصوات طبخ، حنفية بتنزّل مية حقيقية، فرن، تلاجة، أطباق، أواني، خضار وحلويات 🎂. ارتفاع ٣٦ سم وعرض ٣١ سم.'},
  {id:'cars30',isNew:1,n:'بوكس الـ٣٠ عربية معدن',en:'Pull-back Metal Cars · 30 pcs',img:'cars30',age:'٣+',sk:['الحركة','الألوان','العدّ'],d:'٣٠ عربية معدن بسحب خلفي بألوان وموديلات متنوعة. كل عربية بتجري بسرعة أول ما تسحبها لورا وتسيبها.'},
  {id:'eggs',isNew:1,n:'بيض تطابق الأشكال',en:'Shape Puzzle Eggs · 6 pcs',img:'eggs',age:'٣+',sk:['الأشكال','الألوان','تآزر العين واليد'],d:'٦ بيضات، كل بيضة نصين: نص فيه شكل هندسي والنص التاني مفرّغ، والطفل يطابقهم. بيتعلم الأشكال والألوان.'},
- {id:"balls",isNew:1,n:"كور سيليكون حسية ٦ قطع",en:"Sensory Silicone Balls · 6 pcs",img:"balls",age:"من الولادة",sk:["اللمس والإدراك", "تمييز الألوان", "عضلات الإيد"],d:"علبة ٦ كور سيليكون طرية وآمنة حتى لو الطفل حطها في بُقه، ألوانها جذابة وفيها زمارة. تنفع في البانيو والشنطة والبيت، وبتستخدم كعضاضة."},
+ {id:"balls",isNew:1,n:"كور سيليكون حسية ٦ قطع",en:"Sensory Silicone Balls · 6 pcs",img:"balls",age:"من الولادة",sk:["اللمس والإدراك", "تمييز الألوان", "عضلات الإيد"],d:"علبة ٦ كور سيليكون طرية وآمنة حتى لو الطفل حطها في بقه، ألوانها جذابة وفيها زمارة. تنفع في البانيو والشنطة والبيت، وبتستخدم كعضاضة."},
  {id:"babyphone",isNew:1,n:"موبايل وعضاضة البيبي (الفجلة)",en:"Baby Radish Phone & Teether",img:"babyphone",age:"من ٦ شهور",sk:["السمع", "الأرقام", "الحواس"],d:"موبايل على شكل فجلة بأزرار ملونة وأصوات، والأرنوب اللي فيه بينوّر، ومعاه العلاقة بتاعته. بيتستخدم كمان كعضاضة."},
- {id:"sippycup",isNew:1,n:"كوب شاليموه ٢٦٠ مل",en:"Straw Sippy Cup · 260 ml",img:"sippycup",age:"من ٦ شهور",sk:["الاعتماد على النفس", "مسكة الإيد"],d:"كوب شاليموه جديد بالبوكس بتاعه، شيك وتقيل، جاي متغلف ومتعقم من جوه. ماتريال فوق الممتازة، مترقم ٢٦٠ مل، ضد الكسر ومضاد للتسرب."},
+ {id:"sippycup",isNew:1,n:"كوب شاليموه ٢٦٠ مل",en:"Straw Sippy Cup · 260 ml",img:"sippycup",age:"من ٦ شهور",sk:["الاعتماد على النفس", "مسكة الإيد"],d:"كوب شاليموه جديد بالبوكس بتاعه، شيك وتقيل، جاي متغلف ومتعقم من جوه. خامة ممتازة جداً، مترقم ٢٦٠ مل، ضد الكسر ومضاد للتسرب."},
  {id:"bathseat",isNew:1,n:"كرسي الاستحمام للأطفال",en:"Baby Bath Seat",img:"bathseat",age:"من ٦ شهور",sk:["الأمان", "المتعة في البانيو"],d:"قاعدة ثابتة بكوب شفط يمنع الانزلاق، تصميم مريح بدعم للضهر والدراعين، سهل الفك والتركيب والدخول والخروج. خامة آمنة خالية من BPA."},
- {id:"foammat",isNew:1,n:"سجادة الصدمات الفوم",en:"Foam Play Mat",img:"foammat",age:"من الولادة",sk:["الأمان", "الحركة والزحف"],d:"سجادة فوم مبطنة بتحمي الأطفال من الصدمات والوقعات، عازلة للمية والرطوبة، خامة ووتر بروف مانعة للتزحلق وسهلة التنضيف، وبتتفرد على الناحيتين بألوان جذابة."},
+ {id:"foammat",isNew:1,n:"سجادة الصدمات الفوم",en:"Foam Play Mat",img:"foammat",age:"من الولادة",sk:["الأمان", "الحركة والزحف"],d:"سجادة فوم مبطنة بتحمي الأطفال من الصدمات والوقعات، عازلة للمية والرطوبة، خامة مقاومة للمية ومانعة للتزحلق وسهلة التنضيف، وبتتفرد على الناحيتين بألوان جذابة."},
  {id:"octopus",isNew:1,n:"الأخطبوط الراقص",en:"Dancing Octopus",img:"octopus",age:"من سنة",sk:["المزيكا", "الحركة", "التتبع بالعين"],d:"بيشتغل بوضعين: بيرقص وهو واقف، ولما يتقلب بيمشي على ضهره. بيغيّر اتجاهه لوحده لما يخبط في حاجة (Bump & Go)، وفيه إضاءة LED ملونة ومزيكا مبهجة."},
  {id:"fruitapple",isNew:1,n:"تفاحة الفواكه الجامبو",en:"Fruit Cutting Apple · 60+ pcs",img:"fruitapple",age:"من سنة ونص",sk:["أسماء الفواكه والخضار", "الخيال", "المهارات الدقيقة"],d:"تفاحة كبيرة فيها أكتر من ٦٠ قطعة فواكه وخضار بتتقطع (سكوتش): فراولة وبطيخ وكيوي وأناناس ومانجا وتفاح وعنب وبرتقال وخوخ وكل الخضار. معاها طبقين وبلانشة وسكينة التقطيع، والتفاحة تنفع بونبونيرة."},
  {id:"kitchenware",isNew:1,n:"طقم أدوات المطبخ ٨١ قطعة",en:"Kitchen Ware Set · 81 pcs",img:"kitchenware",age:"٣+",sk:["الخيال", "التقليد", "الكلام"],d:"٨١ قطعة بلون مميز: شواية وأسياخ ومسّاكة نشوي عليها درة ولحمة وسوسيس بيتفكّوا ويتركبوا في السيخ، وحلة ضغط وحلة عادية وطاسة وبرّاد وأدوات تقديم وقشّارة بطاطس وقطّاعة بيتزا."},
@@ -5105,7 +5166,7 @@ function kgMount(){if($('#kg'))return;const vg=$('#v-garden'),gw=$('#gwrap');if(
     const hb=e.target.closest('[data-hb]');if(hb){hideTap(+hb.dataset.hb,hb);return}
     if(e.target.closest('#kgGift')){kgGift();return}})}
 function kpMount(){const y=$('#yard');if(!y||y.querySelector('.kpl'))return;
-  const d=document.createElement('div');d.className='kpl';d.innerHTML=[0,1,2].map(i=>`<button class="kp empty" data-kp="${i}" aria-label="حوض"><span class="kpbed"></span><img alt="" hidden><span class="kpadd">🌱</span><span class="kptag"></span><i class="kpbar"><b></b></i></button>`).join('');y.appendChild(d);
+  const d=document.createElement('div');d.className='kpl';d.innerHTML=[0,1,2].map(i=>`<button class="kp empty" data-kp="${i}" aria-label="حوض فاضي، ازرع"><span class="kpbed"></span><img alt="" hidden><span class="kpadd">ازرع</span><span class="kptag"></span><i class="kpbar"><b></b></i></button>`).join('');y.appendChild(d);
   const pb=document.createElement('button');pb.className='gparb';pb.dataset.gpar='1';pb.setAttribute('aria-label','ركن الأهالي');pb.textContent='👨‍👩‍👧';y.appendChild(pb)}
 function kpRender(){document.querySelectorAll('#yard [data-kp]').forEach(el=>{const i=+el.dataset.kp,pl=S.plots[i],img=el.querySelector('img'),tag=el.querySelector('.kptag'),bar=el.querySelector('.kpbar b');
   if(i>=plotsFor(S.level)){el.hidden=true;return}el.hidden=false;
@@ -5383,6 +5444,8 @@ async function ngStart(){if(NG.game||NG.starting)return;NG.starting=true;try{awa
   ngMount();document.body.classList.add('ng');ngBar();
   const urls=new Set();['pose_walk','pose_run','pose_water','pose_harvest','pose_cheer','pose_wave','face_sleep','face_think'].forEach(k=>urls.add(NP(k)));
   (S.zoo||[]).forEach(z=>['idle','happy','hungry','eat','sleep','dirty'].forEach(st=>{const u=ZI(z.e,st);if(u)urls.add(u)}));
+  Object.values(TTU).forEach(u=>urls.add(u));
+  ['👆','❤️','😋','💤','🧼','🌱',...Object.values(PEMO)].forEach(em=>{const c=[...em].map(x=>x.codePointAt(0).toString(16)).filter(h=>h!=='fe0f');if(c.length)urls.add('tw/'+c.join('-')+'.svg')});
   NG.img={};await Promise.all([...urls].map(u=>new Promise(r=>{const i=new Image();i.onload=()=>{NG.img[u]=i;r()};i.onerror=r;i.src=u})));
   const host=$('#gGame');if(!host||view!=='garden'){NG.starting=false;return}NG.D=Math.min(2,devicePixelRatio||1);
   NG.game=new Phaser.Game({type:Phaser.AUTO,parent:'gGame',transparent:false,backgroundColor:'#bfe9ff',scale:{mode:Phaser.Scale.NONE,width:Math.round(host.clientWidth*NG.D),height:Math.round(host.clientHeight*NG.D),zoom:1/NG.D},audio:{noAudio:true},scene:ngSceneClass()});NG.starting=false}
@@ -5393,6 +5456,7 @@ function ngPlant(id,btn){const g=ngScene();if(!g)return;const n=Math.min(3,plots
   const hungryFor=(S.zoo||[]).some(z=>z.food===id&&z.full<.45);
   if(S.coins<P[id].cost&&!hungryFor){SND.no();speak('محتاجين عملات! نروح المغامرة ونجمع');return}
   g.walkTo(g.beds[k].x,g.bedY-40,()=>{g.pose('pose_harvest',700);if(S.coins<P[id].cost)S.coins+=P[id].cost;plant(k,id);const w=(S.zoo||[]).find(z=>z.food===id&&z.full<.45);if(w)S.plots[k].for=w.e;g.pop(g.beds[k].x,g.bedY-30,'🌱',6);ngBar();save()})}
+const TTU={'🔒':'tw/1f512.svg','🐛':'tw/1f41b.svg','🧺':'tw/1f9fa.svg','💧':'tw/1f4a7.svg'};
 function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';return class extends Phaser.Scene{
   constructor(){super('garden')}
   tex(u){if(!u)return null;const k='u'+u.length+'_'+u.slice(-24);if(!this.textures.exists(k)){const im=NG.img[u];if(!im)return null;this.textures.addImage(k,im)}return k}
@@ -5409,19 +5473,37 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     this.pets=[];this.slots=[.2,.4,.6,.8].map(f=>W*f);
     this.slots.forEach(x=>{g.fillStyle(0x7cc35a,1);g.fillEllipse(x,this.petY+4,U*.19,U*.065);g.fillStyle(0x9ad870,1);g.fillEllipse(x,this.petY,U*.17,U*.05)});
     // beds
-    this.beds=[.2,.5,.8].map((f,i)=>{const x=W*f,b=sh;b.fillStyle(0x8a5a33,1);b.fillEllipse(x,this.bedY+6,U*.27,U*.1);b.fillStyle(0x4a2c18,1);b.fillEllipse(x,this.bedY,U*.25,U*.085);
+    this.beds=[.2,.5,.8].map((f,i)=>{const x=W*f,b=sh;
+      // grass fringe under the mound, then the soil mound with a lit rim (kept as separate painted layers so the art can be swapped)
+      b.fillStyle(0x6fbf4a,1);b.fillEllipse(x,this.bedY+U*.028,U*.315,U*.115);b.fillStyle(0x9ad870,1);b.fillEllipse(x,this.bedY+U*.012,U*.3,U*.1);
+      b.fillStyle(0x8a5a33,1);b.fillEllipse(x,this.bedY+6,U*.27,U*.1);b.fillStyle(0x4a2c18,1);b.fillEllipse(x,this.bedY,U*.25,U*.085);
+      b.fillStyle(0x6b4326,1);b.fillEllipse(x,this.bedY-U*.008,U*.2,U*.058);
       const zone=this.add.zone(x,this.bedY-U*.12,U*.27,U*.32).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
       const im=this.add.image(x,this.bedY+2,'__DEFAULT').setOrigin(.5,1).setVisible(false);
       const tag=this.add.text(0,2,'',{fontSize:Math.round(U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const tc=this.add.container(x,this.bedY-U*.36,[this.add.circle(0,0,U*.06,0xffffff).setStrokeStyle(4*NG.D,0x7cc35a),tag]).setDepth(15);tag.cont=tc;tc.setVisible(false);this.tweens.add({targets:tc,scale:1.08,yoyo:true,repeat:-1,duration:600});
       const bar=this.add.graphics(),fr=this.add.image(x+U*.1,this.bedY-U*.02,'__DEFAULT').setVisible(false);
-      return{x,im,tag,bar,fr,key:''}});
+      // empty-bed button: glossy "+ ازرع" pill sitting UNDER the bed, not on top of it
+      const pill=this.add.container(x,this.bedY+U*.105).setDepth(14);
+      const pg=this.add.graphics();
+      pg.fillStyle(0x2c7a2a,1);pg.fillRoundedRect(-U*.115,-U*.033+5*NG.D,U*.23,U*.068,U*.034);
+      pg.fillStyle(0x4aa92f,1);pg.fillRoundedRect(-U*.115,-U*.033,U*.23,U*.068,U*.034);
+      pg.fillStyle(0x93e264,1);pg.fillRoundedRect(-U*.103,-U*.028,U*.206,U*.03,U*.026);
+      pg.lineStyle(3*NG.D,0xffffff,1);pg.strokeRoundedRect(-U*.115,-U*.033,U*.23,U*.068,U*.034);
+      const pplus=this.add.circle(-U*.072,0,U*.023,0xffffff).setStrokeStyle(1.5*NG.D,0xd8f3c6);
+      const ppt=this.add.text(-U*.072,.5*NG.D,'+',{fontSize:Math.round(U*.036)+'px',fontFamily:'"Baloo Bhaijaan 2",sans-serif',color:'#3a8a2a',fontStyle:'bold'}).setOrigin(.5);
+      const plab=this.add.text(-U*.04,1*NG.D,'ازرع',{fontSize:Math.round(U*.033)+'px',fontFamily:'"Lalezar","Baloo Bhaijaan 2",sans-serif',color:'#ffffff'}).setOrigin(0,.5);
+      pill.add([pg,pplus,ppt,plab]);
+      this.tweens.add({targets:pill,scale:{from:1,to:1.06},yoyo:true,repeat:-1,duration:1300,ease:'Sine.easeInOut'});
+      return{x,im,tag,bar,fr,pill,key:''}});
     // nabta
     // bake the static ground into one texture (graphics re-tessellate every frame otherwise)
     c2.globalAlpha=1;gbt.refresh();
     this.shd=this.add.ellipse(W/2,this.midY+4,U*.16,U*.035,0x1e3c1e,.25);
     this.nab=this.add.image(W/2,this.midY,this.ntex('pose_wave')).setOrigin(.5,1);this.nabH=U*.3;this.setN('pose_wave');this.nab.setDepth(20);
     
-    this.hand=this.add.text(0,0,'👆',{fontSize:Math.round(U*.12)+'px',fontFamily:EFF}).setOrigin(.5,0).setDepth(30).setVisible(false);
+    const hk=this.urlTex('tw/1f446.svg');
+    this.hand=hk?this.add.image(0,0,hk).setOrigin(.5,0).setDepth(30).setVisible(false):this.add.text(0,0,'👆',{fontSize:Math.round(U*.12)+'px',fontFamily:EFF}).setOrigin(.5,0).setDepth(30).setVisible(false);
+    if(this.hand.setDisplaySize)this.hand.setDisplaySize(U*.1,U*.1);
     if(night){this.add.rectangle(0,0,W,H,0x0b1e46,.28).setOrigin(0).setDepth(25)}
     this.mkArrows();this.buildPets();this.walkT=0;this.busy=false;this.tkey='';this.input.on('pointerdown',(p,over)=>{this.sw={x:p.x,y:p.y};this.sw0=this.sw;if(over&&over.length)return;if(!this.busy)this.walkTo(p.x,clamp(p.y,this.petY+20,this.bedY-30))});
     this.input.on('pointerup',p=>{const s0=this.sw;this.sw=null;if(!s0||s0.y>this.midY)return;const dx=p.x-s0.x;if(Math.abs(dx)>this.U*.16&&Math.abs(p.y-s0.y)<this.U*.2){if(this.busy&&!this.cb&&this.tx!=null){this.tx=null;this.busy=false;this.setN('pose_wave')}this.turnPage(dx<0?1:-1)}});
@@ -5438,7 +5520,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   buildPets(){(this.pets||[]).forEach(p=>{p.im.destroy();p.bub.destroy();p.zone.destroy()});const sh=ngShown();this.pets=sh.map((i,k)=>{const a=S.zoo[i],x=this.slots[k];
       const im=this.add.image(x,this.petY,this.tex(ZI(a.e,'idle'))||'__DEFAULT').setOrigin(.5,1);const h=this.U*(.23+.025*a.lvl);im.setScale(h/im.frame.height);
       this.tweens.add({targets:im,scaleY:im.scaleY*1.035,yoyo:true,repeat:-1,duration:1500+k*170,ease:'Sine.easeInOut'});
-      const bub=this.add.container(x,this.petY-h-this.U*.07);const bg=this.add.circle(0,0,this.U*.065,0xffffff).setStrokeStyle(4*NG.D,0xffe066);const tx=this.add.text(0,1,'',{fontSize:Math.round(this.U*.075)+'px',fontFamily:EFF}).setOrigin(.5);bub.add([bg,tx]);bub.bg=bg;bub.tx=tx;
+      const bub=this.add.container(x,this.petY-h-this.U*.07);const bg=this.add.circle(0,0,this.U*.065,0xffffff).setStrokeStyle(4*NG.D,0xffe066);const tx=this.add.text(0,1,'',{fontSize:Math.round(this.U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const bi=this.add.image(0,1,'__DEFAULT').setVisible(false);bub.add([bg,bi,tx]);bub.bg=bg;bub.tx=tx;bub.im=bi;
       this.tweens.add({targets:bub,y:bub.y-6,yoyo:true,repeat:-1,duration:700+k*90});
       const zone=this.add.zone(x,this.petY-h/2,this.U*.19,h+this.U*.12).setInteractive();zone.on('pointerup',p=>{const s0=this.sw0;if(s0&&Math.hypot(p.x-s0.x,p.y-s0.y)>this.U*.08)return;this.tapPet(i)});
       return{i,a,im,bub,zone,x,h,st:'',hopT:4+Math.random()*6}});
@@ -5467,6 +5549,9 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     this.time.delayedCall(200,()=>{NG.page=tp;this.buildPets();for(const p of this.pets)for(const o of[p.im,p.bub]){const x0=o.x;o.x+=dir*W*.6;this.tweens.add({targets:o,x:x0,duration:300,ease:'Back.easeOut'})}
       this.paging=false;this.tkey='';ngBar();this.task()})}
   walkTo(x,y,cb){this.busy=true;this.tx=x;this.ty=y;this.cb=cb;this.hand.setVisible(false)}
+  emoU(em){if(!em)return null;const c=[...em].map(x=>x.codePointAt(0).toString(16)).filter(h=>h!=='fe0f');return c.length?'tw/'+c.join('-')+'.svg':null}
+  urlTex(u){const im=u&&NG.img[u];if(!im)return null;const k='eu_'+u.replace(/[^a-z0-9]/gi,'_');if(!this.textures.exists(k)){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.drawImage(im,0,0,96,96);this.textures.addCanvas(k,c)}return k}
+  emoTex(em){return this.urlTex(this.emoU(em))}
   etex(em){const k='em_'+em;if(!this.textures.exists(k)){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');x.font='76px '+EFF;x.textAlign='center';x.textBaseline='middle';x.fillText(em,48,53);this.textures.addCanvas(k,c)}return k}
   pop(x,y,em,n){const ek=this.etex(em);for(let i=0;i<(n||8);i++){const t=this.add.image(x,y,ek).setScale(.34*NG.D).setDepth(40);const a=Math.random()*Math.PI*2,d=(40+Math.random()*50)*NG.D;this.tweens.add({targets:t,x:x+Math.cos(a)*d,y:y+Math.sin(a)*d-30,alpha:0,scale:.5*NG.D,duration:800,onComplete:()=>t.destroy()})}}
   flyTo(em,x0,y0,x1,y1,cb){const t=this.add.text(x0,y0,em,{fontSize:Math.round(this.U*.09)+'px',fontFamily:EFF}).setOrigin(.5).setDepth(40);this.tweens.add({targets:t,x:x1,y:y1,duration:520,ease:'Quad.easeInOut',onComplete:()=>{t.destroy();cb&&cb()}});this.tweens.add({targets:t,scale:1.4,yoyo:true,duration:260})}
@@ -5520,14 +5605,20 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     this.hand.y+=Math.sin(time/180)*.6;
     for(const p of this.pets){const a=p.a;p.eat=Math.max(0,(p.eat||0)-dt);const st=p.eat>0?'eat':this.night&&!p.awake?'sleep':a.full<.45?'hungry':(a.clean??1)<.4?'dirty':'idle';
       if(p.st!==st){p.st=st;const k=this.tex(ZI(a.e,st));if(k){const h=p.h;p.im.setTexture(k);p.im.setScale(h/p.im.frame.height)}
-        p.bub.tx.setText(st==='hungry'?(PEMO[a.food]||'🌱'):st==='dirty'?'🧼':st==='sleep'?'💤':st==='eat'?'😋':'❤️');p.bub.setScale(st==='idle'?.6:1).setAlpha(st==='idle'?.7:1);p.bub.bg.setStrokeStyle(4*NG.D,st==='hungry'&&(S.barn[a.food]||0)>0?0x3fa33a:0xffe066)}
+        const be=st==='hungry'?(PEMO[a.food]||'🌱'):st==='dirty'?'🧼':st==='sleep'?'💤':st==='eat'?'😋':'❤️';const bk=this.emoTex(be);
+        if(bk){p.bub.im.setTexture(bk).setVisible(true);p.bub.im.setScale(this.U*.08/p.bub.im.frame.height);p.bub.tx.setText('')}else{p.bub.im.setVisible(false);p.bub.tx.setText(be)}p.bub.setScale(st==='idle'?.6:1).setAlpha(st==='idle'?.7:1);p.bub.bg.setStrokeStyle(4*NG.D,st==='hungry'&&(S.barn[a.food]||0)>0?0x3fa33a:0xffe066)}
       if(st==='idle'&&(p.hopT-=dt)<=0){p.hopT=6+Math.random()*7;this.tweens.add({targets:p.im,y:this.petY-18,yoyo:true,duration:220,ease:'Quad.easeOut'})}}
     const n=Math.min(3,plotsFor(S.level));
     this.beds.forEach((b,i)=>{const p=i<n?S.plots[i]:null;const st=p?stageOf(p):-1,th=p&&p.growth<1&&p.water<=0,key=p?p.type+st+th:'e'+(i<n);
       if(b.key!==key){b.key=key;if(p){const ck=`p${partReady(p.type)?'a':''}:${p.type}:${st}:${th&&st<3?1:0}`;if(!this.textures.exists(ck))this.textures.addCanvas(ck,plantSpr(P[p.type],st,th&&st<3));b.im.setTexture(ck).setVisible(true);b.im.setScale(this.U*.42/b.im.frame.height)}else b.im.setVisible(false);
         if(p&&p.for&&ZI(p.for)){const k=this.tex(ZI(p.for,'hungry'));if(k){b.fr.setTexture(k).setVisible(true);b.fr.setScale(this.U*.1/b.fr.frame.height)}}else b.fr.setVisible(false)}
       {const hb=!!(p&&p.bug)&&bugOk('worm');if(b.hb!==hb){b.hb=hb;if(hb){if(!this.textures.exists('bg_worm'))this.textures.addImage('bg_worm',BIMG.worm);if(!b.bugIm){b.bugIm=this.add.image(b.x+this.U*.08,this.bedY+this.U*.02,'bg_worm').setOrigin(.5,1).setDepth(12);b.bugIm.setScale(this.U*.12/b.bugIm.height);this.tweens.add({targets:b.bugIm,angle:{from:-6,to:6},yoyo:true,repeat:-1,duration:380})}b.bugIm.setVisible(true).setAlpha(1)}else if(b.bugIm){const bi=b.bugIm;b.bugIm=null;if(!this.textures.exists('bg_worm_d'))this.textures.addImage('bg_worm_d',BIMG.worm_d);bi.setTexture('bg_worm_d').setScale(this.U*.12/bi.frame.height);this.tweens.killTweensOf(bi);this.tweens.add({targets:bi,y:bi.y-this.U*.5,x:bi.x+this.U*.3,angle:360,alpha:0,duration:700,onComplete:()=>bi.destroy()})}}}
-      {const tt=i>=n?'🔒':!p?'🌱':p.bug?'🐛':p.growth>=1?'🧺':p.water<=0?'💧':'';if(b.tag.text!==tt){b.tag.setText(tt);b.tag.cont.setVisible(!!tt);b.tag.cont.y=this.bedY-this.U*(p?.4:.05)}}
+      {const tt=i>=n?'🔒':!p?'':p.bug?'🐛':p.growth>=1?'🧺':p.water<=0?'💧':'';
+       if(b.pill)b.pill.setVisible(!p&&i<n);
+       if(b.tk!==tt){b.tk=tt;const k=tt&&TTU[tt]?this.urlTex(TTU[tt]):null;
+         if(k){if(!b.tagIm){b.tagIm=this.add.image(0,0,k).setOrigin(.5);b.tag.cont.add(b.tagIm)}b.tagIm.setTexture(k).setVisible(true);b.tagIm.setScale(this.U*.075/b.tagIm.frame.height);b.tag.setText('')}
+         else{if(b.tagIm)b.tagIm.setVisible(false);b.tag.setText(tt)}
+         b.tag.cont.setVisible(!!tt);b.tag.cont.y=this.bedY-this.U*(p?.4:.05)}}
       const bk=p&&p.growth<1?Math.round(p.growth*60):-1;if(b.bk!==bk){b.bk=bk;b.bar.clear();if(p&&p.growth<1){const w=this.U*.18;b.bar.fillStyle(0xffffff,.8).fillRoundedRect(b.x-w/2,this.bedY+this.U*.045,w,8*NG.D,4*NG.D);b.bar.fillStyle(0x3fa33a,1).fillRoundedRect(b.x-w/2,this.bedY+this.U*.045,Math.max(2,w*p.growth),8*NG.D,4*NG.D)}}})}
 }}
 {const o=setTab;setTab=function(id){o(id);if(id==='garden'&&!document.body.classList.contains('gpar'))setTimeout(ngStart,30);else if(id!=='garden')ngStop()}}
@@ -5763,6 +5854,11 @@ function closeTitle(tab){audio();SND.pop();$('#title').hidden=true;document.body
   if(firstRun)return;
   if(!S.named)setTimeout(()=>askName(gift),350);else{gift();if(S.name)speak('أهلاً يا '+S.name)}}
 $('#tPlay').onclick=()=>closeTitle('garden');
+(function(){const sn=$('#tSnd');
+ const muted=()=>!!S&&S.voice===false&&!S.music;
+ const sync=()=>{try{sn.classList.toggle('mute',muted())}catch(_){}};
+ sync();setTimeout(sync,1500);setTimeout(sync,4000);
+ sn.onclick=()=>{const m=muted();S.voice=m;S.music=m;if(m)audio();else{try{speechSynthesis.cancel()}catch(_){}}setMusic();save();sync();SND.tap()}})();
 $('#tGarden').onclick=()=>closeTitle('map');
 
 /* =================== PARENT GATE =================== */

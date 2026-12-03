@@ -1,0 +1,10 @@
+/* Nabta shared design system v1: one identity for store + game */
+:root{--n-teal:#0a9fa1;--n-teal-d:#06686a;--n-berry:#e8127c;--n-lime:#b6d814;--n-sun:#ffc928;--n-ink:#103230;--n-paper:#f3faf6;--n-line:#d3e8e0}
+.nbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;padding:12px 24px;font-weight:700;color:#fff;background:linear-gradient(180deg,#ff59ad,var(--n-berry));box-shadow:0 6px 0 #a50d57,0 12px 18px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4);text-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .12s,box-shadow .12s;cursor:pointer;text-decoration:none}
+.nbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #a50d57,0 4px 8px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4)}
+.nbtn.t{background:linear-gradient(180deg,#31c4c6,var(--n-teal));box-shadow:0 6px 0 var(--n-teal-d),0 12px 18px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4)}
+.nbtn.g{background:linear-gradient(180deg,#3ee07a,#16b153);box-shadow:0 6px 0 #0c7a37,0 12px 18px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4)}
+.nround{width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#31c4c6,var(--n-teal));box-shadow:0 4px 0 var(--n-teal-d),0 8px 12px rgba(0,60,70,.25),inset 0 2px 0 rgba(255,255,255,.45)}
+.nround:active{transform:translateY(3px);box-shadow:0 1px 0 var(--n-teal-d)}
+.nround svg{width:22px;height:22px}
+@media (prefers-reduced-motion:reduce){.nbtn,.nround{transition:none}}

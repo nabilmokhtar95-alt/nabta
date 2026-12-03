@@ -23,7 +23,7 @@ m="/* =================== TITLE =================== */"
 s=s.replace(m,"window.__T={get S(){return S},openGame,get Q(){return Q},get DT(){return DT},get SP(){return SP},get XO(){return XO},get BL(){return BL},get AR(){return AR},get G(){return G},startLevel,get ADV(){return ADV}};window.NG=NG;window.__D={drawNabta:(...a)=>drawNabta(...a),NA,DEFLOOK,naPose:(...a)=>naPose(...a),NP};\n"+m,1)
 open(os.path.join(O,'test28.html'),'w',encoding='utf8').write(s)
 s=art
-head='''<link rel="manifest" href="manifest.webmanifest">
+head='''<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="nabta.css"><script src="tw.js" defer></script><script src="splash.js"></script>
 <meta name="theme-color" content="#0faeb0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
