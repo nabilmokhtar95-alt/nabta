@@ -1393,7 +1393,10 @@ img.tw{filter:drop-shadow(0 2px 1px rgba(0,0,0,.25))}
 .ts-cl::before{width:44px;height:44px;top:-20px;left:12px}.ts-cl::after{width:34px;height:34px;top:-12px;left:50px}
 .ts-cl.c1{width:96px;top:22%;animation-duration:38s}.ts-cl.c2{width:76px;top:34%;animation-duration:52s;animation-delay:-20s;opacity:.75}.ts-cl.c3{width:110px;top:12%;animation-duration:64s;animation-delay:-40s;opacity:.85}
 @keyframes tscl{from{translate:-140px 0}to{translate:calc(100vw + 140px) 0}}
-.ts-trees{position:absolute;left:0;right:0;bottom:30%;width:100%;height:110px}
+.ts-trees{position:absolute;left:0;right:0;bottom:29.5%;height:150px;pointer-events:none}
+.ts-trees img{position:absolute;bottom:0;width:auto;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(20,60,20,.10))}
+.ts-trees img.l{left:1.5%;height:74%}
+.ts-trees img.r{right:0.5%;height:100%}
 .tsnd.nround{background:linear-gradient(180deg,#31c4c6,var(--n-teal));color:#fff}
 #title .tart{height:min(230px,25vh)}
 @media (prefers-reduced-motion:reduce){.ts-sun,.ts-cl{animation:none}}
@@ -1894,7 +1897,7 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 
 <div id="title" dir="rtl" lang="ar">
   <div class="rays"></div><div class="tscene" aria-hidden="true"><div class="ts-sun"></div><i class="ts-cl c1"></i><i class="ts-cl c2"></i><i class="ts-cl c3"></i>
-  <svg class="ts-trees" viewBox="0 0 400 120" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="tf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdd63"/><stop offset=".55" stop-color="#4aa83c"/><stop offset="1" stop-color="#2f7f2c"/></linearGradient><linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b07c46"/><stop offset="1" stop-color="#6b4520"/></linearGradient><radialGradient id="tsh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1e3c1e" stop-opacity=".3"/><stop offset="1" stop-color="#1e3c1e" stop-opacity="0"/></radialGradient></defs><ellipse cx="38" cy="104" rx="34" ry="9" fill="url(#tsh)"/><ellipse cx="357" cy="104" rx="40" ry="10" fill="url(#tsh)"/><rect x="34" y="60" width="9" height="44" rx="4" fill="url(#tb)"/><circle cx="38" cy="50" r="26" fill="url(#tf)"/><circle cx="24" cy="61" r="16" fill="url(#tf)"/><circle cx="52" cy="60" r="14" fill="url(#tf)"/><ellipse cx="30" cy="40" rx="11" ry="7" fill="#ffffff" opacity=".22"/><rect x="352" y="50" width="10" height="54" rx="4" fill="url(#tb)"/><circle cx="357" cy="36" r="31" fill="url(#tf)"/><circle cx="338" cy="52" r="19" fill="url(#tf)"/><circle cx="374" cy="50" r="16" fill="url(#tf)"/><ellipse cx="346" cy="24" rx="13" ry="8" fill="#ffffff" opacity=".22"/></svg></div>
+  <div class="ts-trees" aria-hidden="true"><img class="l" data-slot="tree_round" alt=""><img class="r" data-slot="tree_round" alt=""></div></div>
   <div class="lv" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <button class="tsnd nround" id="tSnd" type="button" aria-label="الصوت"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 9a4 4 0 0 1 0 6M18.8 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
   <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
@@ -4915,7 +4918,7 @@ function paintEnv(sp,W,H){const cv=document.createElement('canvas');cv.width=W;c
     if(e==='city'){blur(1.5,()=>{for(let i=0;i<9;i++){const w=(34+R()*30)*k,h=(50+R()*90)*k,x=i*W/9;c.fillStyle=['#9fc4e0','#b7d3ea','#8db6d6'][i%3];c.fillRect(x,hz-h,w,h+10);c.fillStyle='rgba(255,255,255,.6)';for(let yy=hz-h+8*k;yy<hz-8*k;yy+=14*k)for(let xx=x+6*k;xx<x+w-8*k;xx+=12*k)c.fillRect(xx,yy,6*k,8*k)}})}
     if(e==='sea'){water(hz,null);blur(2,()=>{c.fillStyle='#8fcf9a';c.beginPath();c.ellipse(W*.25,hz+2,80*k,14*k,0,Math.PI,0);c.fill()});hill(H*.86,22,G[1],.6,40);hill(H*.95,14,G[2],0,200)}
     else{hill(hz-10*k,26,G[0],3,0);haze(hz-10*k,pal==='night'||pal==='space'?'120,200,220':'255,255,255');
-      if(e==='forest'||e==='orchard'){for(let i=0;i<7;i++)tree(R()*W,hz+8*k,.7+R()*.3,e==='forest'?'#2f7a3e':'#3f9e4c',2)}
+      if((e==='forest'||e==='orchard')&&!sp.notrees){for(let i=0;i<7;i++)tree(R()*W,hz+8*k,.7+R()*.3,e==='forest'?'#2f7a3e':'#3f9e4c',2)}
       hill(hz+18*k,20,G[1],1.4,120);
       if(e==='pond'){c.fillStyle=lg(0,H*.72,0,H*.95,['#6fc7ee','#2c8fcc']);c.beginPath();c.ellipse(W/2,H*.84,W*.42,H*.12,0,0,7);c.fill();c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=2*k;c.beginPath();c.ellipse(W/2,H*.84,W*.42,H*.12,0,Math.PI*1.1,Math.PI*1.6);c.stroke();for(let i=0;i<4;i++){c.fillStyle='#4fb35a';c.beginPath();c.arc(W*(.25+i*.17),H*(.82+(i%2)*.06),12*k,.3,Math.PI*2-.3);c.lineTo(W*(.25+i*.17),H*(.82+(i%2)*.06));c.fill()}}
       else hill(hz+46*k,14,G[2],0,260);
@@ -5320,6 +5323,9 @@ const ART=(()=>{
     setTimeout(fin,1500)});
   return {get,url,preload,slots:()=>Object.keys(P),delivered:()=>Object.keys(F)};
 })();
+// any element that asks for a slot by name gets the art, so delivered art swaps in here too
+function paintSlots(root){(root||document).querySelectorAll('[data-slot]').forEach(el=>{const u=ART.url(el.dataset.slot);if(!u)return;if(el.tagName==='IMG')el.src=u;else el.style.backgroundImage=`url("${u}")`})}
+paintSlots();
 
 /* =================== NEW ADVENTURE (Phaser) =================== */
 const ADVT=[{env:'meadow',n:'الجنينة',bug:'🐛',ground:['#9ad870','#5ea845'],tree:'🌳',plant:'tulip'},{env:'sea',n:'الشط',bug:'🦀',ground:['#f7dfa2','#dcb46a'],tree:'🌴',plant:'sunflower'},{env:'snow',n:'التلج',bug:'🐌',ground:['#f4f9ff','#c9dcef'],tree:'🌲',plant:'rose'},{env:'candy',n:'جزيرة الحلوى',bug:'🐜',ground:['#ffd0e6','#ff9ec8'],tree:'🍭',plant:'strawberry'}];
@@ -5608,7 +5614,13 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   tex(u){if(!u)return null;const k='u'+u.length+'_'+u.slice(-24);if(!this.textures.exists(k)){const im=NG.img[u];if(!im)return null;this.textures.addImage(k,im)}return k}
   create(){const W=this.scale.width,H=this.scale.height;this.W=W;this.H=H;const U=Math.min(W,H*.62);this.U=U;
     const night=yardNight();this.night=night;
-    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'orchard',seed:21,hz:.28},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
+    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'orchard',seed:21,hz:.28,notrees:1},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
+    {const g2=cvb.getContext('2d'),kx=cvb.width/W,hy=H*.28;
+     [[.06,1.05],[.24,.74],[.43,.96],[.62,.68],[.8,1.02],[.95,.72]].forEach(([fx,sc])=>{
+       const a=ART.get('tree_round');if(!a)return;const h=H*.2*sc*kx;g2.globalAlpha=.97;g2.drawImage(a,fx*W*kx-h/2,(hy+6*kx)-h,h,h);g2.globalAlpha=1});
+     [[.13,.5],[.34,.42],[.53,.5],[.72,.4],[.9,.46]].forEach(([fx,sc])=>{
+       const a=ART.get('bush');if(!a)return;const h=H*.075*sc*2*kx;g2.drawImage(a,fx*W*kx-h/2,(hy+10*kx)-h,h,h)});
+     g2.globalAlpha=1}
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
     this.add.image(0,0,'gbg').setOrigin(0).setDisplaySize(W,H);
