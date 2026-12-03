@@ -5136,13 +5136,14 @@ const GSCN={
 const GSC_CACHE={};
 /* scenery props are drawn from the bundled twemoji svgs, never from an emoji font:
    a device with no emoji font would otherwise paint empty boxes. */
+const TWHAVE=new Set([/*TWHAVE*/]);
 const PROPI={},PROPF=new Set();
 function propArt(e){
   if(!e)return null;
   const cps=[...e].map(x=>x.codePointAt(0).toString(16)).filter(h=>h!=='fe0f');
   if(!cps.length)return null;
   const k=cps.join('-');
-  if(PROPF.has(k))return 'fallback';
+  if(PROPF.has(k)||(TWHAVE.size&&!TWHAVE.has(k)))return 'fallback';
   let im=PROPI[k];
   if(!im){im=PROPI[k]=new Image();im.onload=propQueuePaint;im.onerror=()=>{PROPF.add(k);propQueuePaint()};im.src='tw/'+k+'.svg'}
   return (im.complete&&im.naturalWidth)?im:null;

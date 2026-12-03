@@ -5,6 +5,8 @@
 import os
 D=os.path.dirname(os.path.abspath(__file__));O=os.path.join(D,'out');os.makedirs(O,exist_ok=True)
 s=open(os.path.join(D,'src','nabta-garden.html'),encoding='utf8').read()
+TW=sorted(f[:-4] for f in os.listdir(os.path.join(D,'..','tw')) if f.endswith('.svg'))
+s=s.replace('/*TWHAVE*/', ','.join("'"+k+"'" for k in TW), 1)
 i=s.index('</style>')+len('</style>')
 art=f'''<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
