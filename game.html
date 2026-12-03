@@ -3374,7 +3374,8 @@ function countAsk(p,total,split){
 function roundMemory(){
   const pairs=pickL([4,6,6,8,8],'memory'),pick=shuffle(MEMO.slice()).slice(0,pairs);
   mem={cards:shuffle([...pick,...pick]),open:[],got:0,tries:0,pairs};
-  $('#stageIn').innerHTML=`<div class="q">نلاقي كل اتنين شبه بعض</div><div class="mem">${mem.cards.map((e,i)=>`<button class="mcard" data-m="${i}" aria-label="كارت">${emo(e)}</button>`).join('')}</div><div class="streak" id="memInfo">محاولات: ٠</div>`;
+  Q={id:'memory',n:0,total:1,miss:0,busy:false,say:'نلاقي كل اتنين شبه بعض'};
+  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نلاقي كل اتنين شبه بعض</div>${sayBtn}</div><div class="mem">${mem.cards.map((e,i)=>`<button class="mcard" data-m="${i}" aria-label="كارت">${emo(e)}</button>`).join('')}</div><div class="streak" id="memInfo">محاولات: ٠</div>`;
   speak('نلاقي كل اتنين شبه بعض');
 }
 function flip(i,el){
@@ -3386,7 +3387,7 @@ function flip(i,el){
   if(mem.cards[a]===mem.cards[b]){
     ea.classList.add('got');eb.classList.add('got');mem.open=[];mem.got++;SND.ready();burst(center(eb),['#ffe066','#fff'],10);
     if(mem.got===mem.pairs){const tries=mem.tries,st=tries<=mem.pairs+2?3:tries<=mem.pairs+5?2:1;mem=null;setTimeout(()=>finishGame('memory',st,10+st*5,'خلصنا في '+ar(tries)+' محاولات'),600)}
-  }else setTimeout(()=>{ea.classList.remove('up');eb.classList.remove('up');if(mem)mem.open=[]},800);
+  }else{SND.nope();setTimeout(()=>{ea.classList.remove('up');eb.classList.remove('up');if(mem)mem.open=[]},glv('memory')<=2?1300:800)}
 }
 /* ---------- living stage: a motion layer over each game's painted scene ---------- */
 const SC={cv:null,ctx:null,w:0,h:0,dpr:1,t:0,raf:0,leaves:[]};
