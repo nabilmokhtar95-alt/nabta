@@ -1771,9 +1771,9 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 
 <div class="app" id="app" dir="rtl" lang="ar">
   <header class="top">
-    <button class="avatar" id="avatar" aria-label="المستوى"><img id="avatarImg" alt=""><b id="lvl">1</b></button>
-    <div class="pill"><span class="coin"></span><span id="coins">0</span></div>
-    <div class="pill"><span class="ico starI">⭐</span><span id="starsN">0</span></div>
+    <button class="avatar" id="avatar" aria-label="المستوى"><img id="avatarImg" alt=""><b id="lvl">١</b></button>
+    <div class="pill"><span class="coin"></span><span id="coins">٠</span></div>
+    <div class="pill"><span class="ico starI">⭐</span><span id="starsN">٠</span></div>
     <span class="grow"></span><div class="brand hlogo" role="img" aria-label="نبتة"></div><span class="grow"></span>
     <button class="round" id="setBtn" aria-label="الإعدادات">⚙️</button>
   </header>
@@ -2364,9 +2364,8 @@ function setTab(id){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;audio();SND.tap();setTab(b.dataset.tab)});
 const totalStars=()=>Object.values(S.lv||{}).reduce((a,b)=>a+b,0);
-const num=n=>Number(n||0).toLocaleString('en-US');
 function updateTop(){
-  $('#coins').textContent=num(S.coins);$('#lvl').textContent=num(S.level);$('#starsN').textContent=num(totalStars());
+  $('#coins').textContent=ar(S.coins);$('#lvl').textContent=ar(S.level);$('#starsN').textContent=ar(totalStars());
   $('#avatar').style.setProperty('--xp',(S.xp/xpNeed(S.level)*100).toFixed(1));
   const u=url(nabtaSpr());if($('#avatarImg').src!==u)$('#avatarImg').src=u;$('#avatarImg').style.background=bgOf();
   $('#mapBadge').hidden=totalStars()>0;$('#playBadge').hidden=GAMES.every(g=>S.gst[g.id]!=null);
