@@ -231,6 +231,11 @@ button:disabled{cursor:default}
 #fsp{transition:box-shadow .2s;border-radius:999px;display:inline-flex;align-items:center}
 #fsp.fsPulse{animation:fsGlow 1s ease-in-out 2;border-radius:14px}
 @keyframes fsGlow{0%,100%{box-shadow:0 0 0 0 rgba(255,206,61,0)}50%{box-shadow:0 0 0 4px #ffce3d,0 0 18px 6px rgba(255,206,61,.6)}}
+/* pilot-answer */
+.ans.chk{animation:ansChk .28s ease-out}
+@keyframes ansChk{0%{transform:scale(1)}45%{transform:scale(1.07)}100%{transform:scale(1.04)}}
+.ans.hint{animation:ansHint 1.6s ease-in-out}
+@keyframes ansHint{0%,100%{box-shadow:0 0 0 0 rgba(255,206,61,0)}30%,70%{box-shadow:0 0 0 4px #ffce3d,0 0 18px 6px rgba(255,206,61,.6)}}
 @media (prefers-reduced-motion:reduce){.ans{animation:none!important}}
 .ans.good{background:#d4f5c0;box-shadow:0 5px 0 #8fcf73,0 0 0 2px #8fcf73;animation:plotpop .35s}
 .ans.bad{background:#ffd6dc;box-shadow:0 5px 0 #f19aa6,0 0 0 2px #f19aa6;animation:shake .35s}
@@ -2155,10 +2160,16 @@ const SND={
  no:()=>tone(220,.15,'sine',.1,0,160),
  sun:()=>[392,523,659,784].forEach((f,i)=>tone(f,.3,'sine',.1,i*.05)),
  ready:()=>{tone(1175,.12,'sine',.08);tone(1568,.18,'sine',.08,.1)},
- hit:()=>{tone(180,.2,'square',.1,0,60);noise(.15,.25)}
+ hit:()=>{tone(180,.2,'square',.1,0,60);noise(.15,.25)},
+ /* pilot-polish: warmer feedback cues */
+ yes:()=>{tone(523,.1,'triangle',.13);tone(659,.1,'triangle',.13,.07);tone(784,.16,'triangle',.14,.14);tone(1047,.22,'sine',.1,.21)},
+ place:()=>{tone(760,.05,'triangle',.12);tone(1180,.09,'sine',.1,.04)},
+ bite:()=>{tone(980,.06,'sine',.1);tone(1180,.06,'sine',.11,.09)},
+ nope:()=>{tone(330,.14,'sine',.08,0,247);tone(247,.2,'sine',.07,.13)},
+ win:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,.2,'triangle',.12,i*.08));tone(1568,.4,'sine',.08,.44)}
 };
 // haptics: a light buzz with the sounds that mean something (Android; iOS ignores it)
-{const HAP={no:[40,30,40],harvest:18,level:[20,40,20,40,40],coin:10,hit:30,bug:14};for(const k in HAP){const f=SND[k];SND[k]=(...a)=>{try{navigator.vibrate&&navigator.vibrate(HAP[k])}catch(_){}return f(...a)}}}
+{const HAP={no:[40,30,40],nope:[24,30,24],yes:16,place:8,bite:10,win:[20,40,20,40,40],harvest:18,level:[20,40,20,40,40],coin:10,hit:30,bug:14};for(const k in HAP){const f=SND[k];SND[k]=(...a)=>{try{navigator.vibrate&&navigator.vibrate(HAP[k])}catch(_){}return f(...a)}}}
 const SCALE=[392,440,523,587,659,784,880];
 function setMusic(){clearInterval(musicTimer);if(!S.music)return;audio();musicTimer=setInterval(()=>{
   if(!S.music||!ac)return;const f=rnd(SCALE),t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
@@ -3139,7 +3150,7 @@ function finishGame(id,stars,coins,extra){
   if(stars>0&&S.plan&&S.plan.d===today()&&S.plan.ids.includes(id)&&!S.plan.done[id]){S.plan.done[id]=1;const pn=S.plan.ids.filter(i=>S.plan.done[i]).length;dmsg+=`<li>📅 خطة النهارده: ${ar(pn)} من ${ar(S.plan.ids.length)}${pn===S.plan.ids.length?' · الصندوق مستنينا! 🎁':''}</li>`}
   S.gst[id]=Math.max(S.gst[id]||0,stars);S.coins+=coins;S.games=(S.games||0)+1;quest('game');
   S.glvl=S.glvl||{};const gl=glv(id);let lvMsg='';
-  if(stars===3&&gl<5){S.glvl[id]=gl+1;lvMsg=`<li>⬆️ مستوى ${ar(gl+1)}</li>`}else if(stars<=1&&gl>1){S.glvl[id]=gl-1;lvMsg=''}
+  if(stars===3&&gl<5&&!LVLHOLD){S.glvl[id]=gl+1;lvMsg=`<li>⬆️ مستوى ${ar(gl+1)}</li>`}else if(stars<=1&&gl>1){S.glvl[id]=gl-1;lvMsg=''}LVLSTREAK=0;LVLHOLD=false;
   const unl=newUnlocks(before);
   if($('#qprog'))$('#qprog').innerHTML='';
   $('#stageIn').innerHTML=`<div class="ribbon ${stars?'green':''}">${stars===3?'تحفة!':stars===2?'برافو!':stars===1?'كويس!':'نحاول تاني'}</div>
@@ -3155,18 +3166,22 @@ function finishGame(id,stars,coins,extra){
 /* quizzes */
 const MIXQ=['color','shapes','count','shadow','odd','pattern','sort','letter','more','opp','home','food','jobs','weather','senses','healthy','daynight','transport','nextnum','shapesreal','colormix','group'];
 const OPP=[['كبير','🐘','صغير','🐭'],['سخن','🔥','ساقع','🧊'],['طويل','🦒','قصير','🐧'],['سريع','🐆','بطيء','🐢'],['نهار','☀️','ليل','🌙'],['فرحان','😄','زعلان','😢'],['فوق','🎈','تحت','⚓'],['صاحي','😃','نايم','😴'],['مفتوح','📖','مقفول','📕'],['جديد','🎁','قديم','📦'],['تقيل','🏋️','خفيف','🪶'],['نضيف','🛁','وسخ','🐷']];
-function startQuiz(id){Q={id,n:0,total:id==='mix'?10:6,miss:0,busy:false,mix:id==='mix'};nextQ()}
+function startQuiz(id){LVLSTREAK=0;LVLHOLD=false;Q={id,n:0,total:id==='mix'?10:6,miss:0,busy:false,mix:id==='mix'};nextQ()}
 function qprog(){$('#qprog').innerHTML=Array.from({length:Q.total},(_,k)=>`<i class="${k<Q.n-1?'on':k===Q.n-1?'cur':''}"></i>`).join('')}
 function nextQ(){
   if(Q.n>=Q.total){const st=Q.miss===0?3:Q.miss<=2?2:1;finishGame(Q.id,st,Q.total*3+st*4,Q.miss?'غلطنا '+ar(Q.miss)+' مرات بس':'ولا غلطة! 👏');Q=null;return}
   Q.n++;Q.busy=false;qprog();if(Q.mix){let c;do{c=rnd(MIXQ)}while(c===Q.cur&&Math.random()<.8);Q.cur=c}QGEN[Q.mix?Q.cur:Q.id]();speak(Q.say);
 }
+/* pilot-answer: anticipation before the result, a wrong pick dims and then the right
+   answer lights up so the retry is guided, and two misses in a row hold the level. */
 function answer(btn){
   if(!Q||Q.busy)return;
-  if(btn.dataset.ok==='1'){Q.busy=true;btn.classList.add('good');FX.good(btn);SND.harvest();burst(center(btn),['#ffe066','#7ad35b','#fff'],18);
-    const rv=$('#reveal');if(rv)rv.hidden=false;speak((Q.mix?Q.cur:Q.id)==='letter'?btn.dataset.a+'، '+(Q.word||''):rnd(['برافو!','صح!','تحفة!','هايل!']));
-    const id=Q.id;setTimeout(()=>{if(Q&&Q.id===id&&view==='play')nextQ()},1000)}
-  else{if(btn.classList.contains('bad'))return;Q.miss++;btn.classList.add('bad');FX.bad(btn);SND.no();say('قربنا! نجرب تاني 💪')}
+  if(btn.dataset.ok==='1'){Q.busy=true;btn.classList.add('chk');SND.tap();
+    setTimeout(()=>{if(!Q)return;btn.classList.remove('chk');btn.classList.add('good');FX.good(btn);LVLSTREAK=0;SND.yes();burst(center(btn),['#ffe066','#7ad35b','#fff'],18);
+      const rv=$('#reveal');if(rv)rv.hidden=false;speak((Q.mix?Q.cur:Q.id)==='letter'?btn.dataset.a+'، '+(Q.word||''):rnd(['برافو!','صح!','تحفة!','هايل!']));
+      const id=Q.id;setTimeout(()=>{if(Q&&Q.id===id&&view==='play')nextQ()},1000)},280)}
+  else{if(btn.classList.contains('bad'))return;Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;btn.classList.add('bad');FX.bad(btn);SND.nope();say('قربنا! نجرب تاني 💪');
+    setTimeout(()=>{if(!Q||Q.busy)return;const right=document.querySelector('#stageIn [data-ok="1"]:not(.bad)');if(right){right.classList.add('hint');setTimeout(()=>right.classList.remove('hint'),1700)}},550)}
 }
 const WORDS=[
  {w:'أرنب',e:'🐰'},{w:'أسد',e:'🦁'},{w:'بطة',e:'🦆'},{w:'بطيخة',e:'🍉'},{w:'تفاحة',e:'🍎'},{w:'تمساح',e:'🐊'},{w:'ثعلب',e:'🦊'},
@@ -3184,6 +3199,8 @@ const MEMO=['🐰','🦁','🐘','🦒','🐸','🐼','🐵','🐱','🐶','🐮
 const emo=(e,cls)=>{const u=self.ZIG&&self.ZIG(e);return u?`<span class="emo zemo ${cls||''}"><img src="${u}" alt=""></span>`:`<span class="emo ${cls||''}">${e}</span>`};
 function deal(key,pool,ok){Q.used=Q.used||{};const u=Q.used[key]=Q.used[key]||new Set();let c=pool.filter(x=>!u.has(x)&&(!ok||ok(x)));if(!c.length){u.clear();c=pool.filter(x=>!ok||ok(x))}const x=rnd(c);u.add(x);return x}
 const glv=id=>(S.glvl&&S.glvl[id])||1;
+/* pilot-polish: two misses in a row hold the level instead of letting a lucky finish raise it */
+let LVLSTREAK=0,LVLHOLD=false;
 const pickL=(arr,id)=>arr[Math.min(arr.length,glv(id||Q.id))-1];
 const QGEN={
  count(){
@@ -3326,8 +3343,8 @@ function countAsk(p,total,split){
   $('#stageIn').onclick=e=>{
     const btn=e.target.closest('[data-cn]');if(!btn||!Q||Q.busy||!Q.cnt)return;
     audio();
-    if(btn.dataset.ok==='1'){Q.busy=true;btn.classList.add('good');FX.good(btn);SND.harvest();burst(center(btn),['#ffe066','#7ad35b','#fff'],18);speak(rnd(['برافو! عديتها صح!','صح! '+NUMW[total-1]+'!','هايل!']));const id=Q.id;setTimeout(()=>{if(Q&&Q.id===id&&view==='play')nextQ()},1200)}
-    else{Q.miss++;Q.cnt=null;btn.classList.add('bad');FX.bad(btn);SND.no();speak('دي '+NUMW[+btn.dataset.cn-1]+'... تعالى نعدّ تاني');setTimeout(()=>{if(Q&&Q.id==='count'&&view==='play')countPhase(p,total,split)},1500)}
+    if(btn.dataset.ok==='1'){Q.busy=true;btn.classList.add('good');FX.good(btn);LVLSTREAK=0;SND.yes();burst(center(btn),['#ffe066','#7ad35b','#fff'],18);speak(rnd(['برافو! عديتها صح!','صح! '+NUMW[total-1]+'!','هايل!']));const id=Q.id;setTimeout(()=>{if(Q&&Q.id===id&&view==='play')nextQ()},1200)}
+    else{Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;Q.cnt=null;btn.classList.add('bad');FX.bad(btn);SND.nope();speak('دي '+NUMW[+btn.dataset.cn-1]+'... تعالى نعدّ تاني');setTimeout(()=>{if(Q&&Q.id==='count'&&view==='play')countPhase(p,total,split)},1500)}
   };
 }
 /* memory */
@@ -3609,7 +3626,7 @@ let BD=null,FS=null;
 /* pilot-fish2: cast the hook yourself. One decision per cast: where to drop it.
    Right fish -> anticipation bite -> catch. Wrong fish -> it sniffs and leaves,
    the narrator restates the target (spoken + the prompt pulses). */
-function startFishing2(){Q={id:'fishing',n:0,total:6,miss:0};FS={};fs2Next()}
+function startFishing2(){LVLSTREAK=0;LVLHOLD=false;Q={id:'fishing',n:0,total:6,miss:0};FS={};fs2Next()}
 function fs2Next(){
   if(Q.n>=Q.total){const st=Q.miss===0?3:Q.miss<=2?2:1,m=Q.miss;FS=null;Q=null;finishGame('fishing',st,14+st*5,m?'غلطنا '+ar(m)+' مرات بس':'صياد ماهر!');return}
   const L=glv('fishing');Q.n++;qprog();
@@ -3656,16 +3673,16 @@ function fs2Cast(e){
     if(best<0||bd>R){speak('رمّي جنب السمك');retract();FS.busy=false;return}
     const f=FS.fish[best],el=els[best];f.hold=true;
     if(best===FS.ti){
-      el.classList.add('bite');speak('خدّت!');
+      el.classList.add('bite');SND.bite();speak('خدّت!');
       setTimeout(()=>{
         if(!FS)return;
         f.caught=true;el.classList.remove('bite');el.classList.add('up');
-        retract();SND.harvest();burst(center(el),[f.c,'#fff','#8fd6ff'],16);
+        retract();LVLSTREAK=0;SND.yes();burst(center(el),[f.c,'#fff','#8fd6ff'],16);
         speak(rnd(['اصطدناها!','برافو!','صياد شاطر!']));
         setTimeout(()=>{if(FS){FS.busy=false;fs2Next()}},1000);
       },650);
     }else{
-      Q.miss++;el.classList.add('nah');
+      Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;el.classList.add('nah');SND.nope();
       const q=$('#fsp');if(q){q.classList.add('fsPulse');setTimeout(()=>q.classList.remove('fsPulse'),1600)}
       speak('دي مش اللي عايزينها... عايزين '+FS.tsay);
       setTimeout(()=>{if(!FS)return;el.classList.remove('nah');f.hold=false;retract();FS.busy=false},1200);
@@ -4008,12 +4025,12 @@ function pzTry(el,slot){
   if(!PZ)return;document.querySelectorAll('.pzp.sel').forEach(x=>x.classList.remove('sel'));PZ.sel=null;
   if(+slot.dataset.s===+el.dataset.p&&!slot.firstChild){if(el._ph){el._ph.remove();el._ph=null}el.classList.remove('drag');Object.assign(el.style,{position:'',left:'',top:'',zIndex:''});pzStyle(el,true);el.classList.add('done');slot.appendChild(el);SND.ready();burst(center(slot),['#ffe066','#fff','#0faeb0'],12);
     if(!--PZ.left){SND.harvest();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle()},1400)}}
-  else{PZ.miss++;SND.no();pzReset(el);el.classList.add('bad');slot.classList.add('bad');setTimeout(()=>{el.classList.remove('bad');slot.classList.remove('bad')},450)}
+  else{PZ.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;SND.nope();pzReset(el);el.classList.add('bad');slot.classList.add('bad');setTimeout(()=>{el.classList.remove('bad');slot.classList.remove('bad')},450)}
 }
 /* pilot-puzzle2: one piece at a time at young levels (one decision per screen, the home
    slot pulses, tap flies the piece home); older levels keep the tray but a wrong drop
    teaches by lighting the right home instead of just buzzing. */
-function startPuzzle2(){PZ={round:0,miss:0,set:PZSETS[glv('puzzle')-1]};Q={id:'puzzle',n:0,total:3,miss:0};nextPuzzle2()}
+function startPuzzle2(){LVLSTREAK=0;LVLHOLD=false;PZ={round:0,miss:0,set:PZSETS[glv('puzzle')-1]};Q={id:'puzzle',n:0,total:3,miss:0};nextPuzzle2()}
 function nextPuzzle2(){
   if(PZ.round>=3){const st=PZ.miss===0?3:PZ.miss<=2?2:1,m=PZ.miss;PZ=null;Q=null;finishGame('puzzle',st,14+st*5,m?'غلطنا '+ar(m)+' مرات بس':'ولا غلطة! 👏');return}
   PZ.round++;Q.n=PZ.round;qprog();
@@ -4063,15 +4080,15 @@ function pz2Place(el,i){
     cl.remove();el.style.visibility='';el._fly=0;
     slot.appendChild(el);pzStyle(el,true);el.classList.add('done');el.classList.remove('pzBig');
     document.querySelectorAll('#pzb .pzs').forEach(sl=>sl.classList.remove('pzPulse'));
-    SND.pop();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
-    if(!--PZ.left){SND.harvest();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1500)}
+    LVLSTREAK=0;SND.place();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
+    if(!--PZ.left){SND.win();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1500)}
     else{PZ.cur++;speak(rnd(['جميل!','كده صح!','تحفة!']));setTimeout(()=>{if(PZ&&PZ.one)pz2Next()},650)}
   },580);
 }
 function pzTry2(el,slot){
   if(!PZ)return;document.querySelectorAll('.pzp.sel').forEach(x=>x.classList.remove('sel'));PZ.sel=null;
-  if(+slot.dataset.s===+el.dataset.p&&!slot.firstChild){if(el._ph){el._ph.remove();el._ph=null}el.classList.remove('drag');Object.assign(el.style,{position:'',left:'',top:'',zIndex:''});pzStyle(el,true);el.classList.add('done');slot.appendChild(el);SND.pop();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
-    if(!--PZ.left){SND.harvest();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1400)}}
+  if(+slot.dataset.s===+el.dataset.p&&!slot.firstChild){if(el._ph){el._ph.remove();el._ph=null}el.classList.remove('drag');Object.assign(el.style,{position:'',left:'',top:'',zIndex:''});pzStyle(el,true);el.classList.add('done');slot.appendChild(el);LVLSTREAK=0;SND.place();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
+    if(!--PZ.left){SND.win();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1400)}}
   else{PZ.miss++;SND.no();pzReset(el);el.classList.add('bad');slot.classList.add('bad');setTimeout(()=>{el.classList.remove('bad');slot.classList.remove('bad')},450);
     const home=document.querySelector(`#pzb .pzs[data-s="${el.dataset.p}"]`);
     if(home&&!home.firstChild){home.classList.add('pzPulse');setTimeout(()=>home.classList.remove('pzPulse'),1800)}
