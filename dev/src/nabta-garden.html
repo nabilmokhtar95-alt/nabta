@@ -46,10 +46,10 @@ button:disabled{cursor:default}
 
 /* ---------- shell ---------- */
 .app{position:relative;z-index:2;height:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:9px;padding-block:10px 8px;padding-left:var(--gut-l);padding-right:var(--gut-r);position:relative;z-index:6}
+.top{display:flex;align-items:center;gap:9px;padding-block:calc(13px + env(safe-area-inset-top,0px)) 8px;padding-left:var(--gut-l);padding-right:var(--gut-r);position:relative;z-index:6}
 .avatar{width:52px;height:52px;border-radius:50%;padding:4px;background:conic-gradient(var(--leaf) calc(var(--xp,0)*1%),rgba(255,255,255,.7) 0);position:relative;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .avatar img{width:100%;height:100%;border-radius:50%;background:var(--cream);object-fit:contain;display:block}
-.avatar{margin-inline-end:5px}.avatar b{position:absolute;bottom:-8px;inset-inline-end:auto;left:50%;translate:-50% 0;min-width:23px;height:23px;border-radius:12px;background:var(--leaf);color:#fff;border:2px solid #fff;font-size:13px;display:grid;place-items:center;padding-inline:4px;font-variant-numeric:tabular-nums}
+.avatar{margin-inline-end:5px}.avatar b{position:absolute;bottom:-12px;inset-inline-end:auto;left:50%;translate:-50% 0;min-width:19px;height:19px;border-radius:10px;background:var(--leaf);color:#fff;border:2px solid #fff;font-size:11px;display:grid;place-items:center;padding-inline:3px;font-variant-numeric:tabular-nums;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .pill{display:flex;align-items:center;gap:6px;background:var(--cream);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;box-shadow:0 3px 0 var(--cream-d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill .ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px}
 .coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#f5b82e 60%,#c9850f);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 0 0 2px #fff6d0;display:grid;place-items:center;font-size:12px;color:#8a5a0a;font-weight:800;flex:none}
@@ -1755,9 +1755,9 @@ html.boot #title::after{content:"بنجهّز الجنينة… 🌱";position:f
 
 <div class="app" id="app" dir="rtl" lang="ar">
   <header class="top">
-    <button class="avatar" id="avatar" aria-label="المستوى"><img id="avatarImg" alt=""><b id="lvl">١</b></button>
-    <div class="pill"><span class="coin"></span><span id="coins">٠</span></div>
-    <div class="pill"><span class="ico starI">⭐</span><span id="starsN">٠</span></div>
+    <button class="avatar" id="avatar" aria-label="المستوى"><img id="avatarImg" alt=""><b id="lvl">1</b></button>
+    <div class="pill"><span class="coin"></span><span id="coins">0</span></div>
+    <div class="pill"><span class="ico starI">⭐</span><span id="starsN">0</span></div>
     <span class="grow"></span><div class="brand hlogo" role="img" aria-label="نبتة"></div><span class="grow"></span>
     <button class="round" id="setBtn" aria-label="الإعدادات">⚙️</button>
   </header>
@@ -2348,8 +2348,9 @@ function setTab(id){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;audio();SND.tap();setTab(b.dataset.tab)});
 const totalStars=()=>Object.values(S.lv||{}).reduce((a,b)=>a+b,0);
+const num=n=>Number(n||0).toLocaleString('en-US');
 function updateTop(){
-  $('#coins').textContent=ar(S.coins);$('#lvl').textContent=ar(S.level);$('#starsN').textContent=ar(totalStars());
+  $('#coins').textContent=num(S.coins);$('#lvl').textContent=num(S.level);$('#starsN').textContent=num(totalStars());
   $('#avatar').style.setProperty('--xp',(S.xp/xpNeed(S.level)*100).toFixed(1));
   const u=url(nabtaSpr());if($('#avatarImg').src!==u)$('#avatarImg').src=u;$('#avatarImg').style.background=bgOf();
   $('#mapBadge').hidden=totalStars()>0;$('#playBadge').hidden=GAMES.every(g=>S.gst[g.id]!=null);
@@ -5501,6 +5502,25 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
       pill.add([pg,pplus,ppt,plab]);
       this.tweens.add({targets:pill,scale:{from:1,to:1.06},yoyo:true,repeat:-1,duration:1300,ease:'Sine.easeInOut'});
       return{x,im,tag,bar,fr,pill,key:''}});
+    // scattered ground props so the open field reads as a meadow, not a blank panel
+    {let rs=9137;const R=()=>(rs=(rs*16807)%2147483647)/2147483647;
+     const clear=(x,y)=>!(y>this.bedY-U*.17||(Math.abs(y-this.midY)<H*.058)||Math.hypot((x-W/2)/(U*.24),(y-this.midY)/(U*.34))<1||Math.hypot((x-W/2)/(U*.2),(y-this.petY)/(U*.24))<1);
+     const tuft=(x,y,sc)=>{c2.save();c2.lineCap='round';
+       c2.fillStyle='rgba(48,120,38,.18)';c2.beginPath();c2.ellipse(x*kk,(y+1*sc)*kk,9*sc*kk,3.2*sc*kk,0,0,7);c2.fill();
+       c2.strokeStyle='rgba(52,124,40,.55)';c2.lineWidth=2.2*sc*kk;
+       for(const[bx,bh,tx] of [[-6,15,-11],[-3,20,-4],[0,24,2],[3,19,9],[6,14,12]]){c2.beginPath();c2.moveTo(x*kk,y*kk);c2.quadraticCurveTo((x+(bx*.4))*kk,(y-bh*.55)*kk,(x+tx)*kk,(y-bh)*kk);c2.stroke()}
+       c2.strokeStyle='rgba(110,190,80,.5)';c2.lineWidth=1.6*sc*kk;c2.beginPath();c2.moveTo(x*kk,y*kk);c2.quadraticCurveTo((x+2*sc)*kk,(y-13*sc)*kk,(x+3*sc)*kk,(y-22*sc)*kk);c2.stroke();c2.restore()};
+     const flower=(x,y,sc,col)=>{c2.save();c2.strokeStyle='rgba(52,124,40,.6)';c2.lineWidth=2*sc*kk;c2.lineCap='round';c2.beginPath();c2.moveTo(x*kk,y*kk);c2.lineTo(x*kk,(y-15*sc)*kk);c2.stroke();
+       c2.strokeStyle='rgba(52,124,40,.5)';c2.lineWidth=1.6*sc*kk;c2.beginPath();c2.moveTo(x*kk,(y-7*sc)*kk);c2.lineTo((x+5*sc)*kk,(y-11*sc)*kk);c2.stroke();
+       c2.fillStyle='rgba(52,124,40,.45)';c2.beginPath();c2.ellipse((x+5.5*sc)*kk,(y-11*sc)*kk,3*sc*kk,1.8*sc*kk,-.5,0,7);c2.fill();
+       c2.fillStyle=col;for(let i=0;i<6;i++){const a=i*1.047;c2.beginPath();c2.arc((x+Math.cos(a)*4.4*sc)*kk,(y-15*sc+Math.sin(a)*4.4*sc)*kk,3.4*sc*kk,0,7);c2.fill()}
+       c2.fillStyle='#ffca3a';c2.beginPath();c2.arc(x*kk,(y-15*sc)*kk,2.8*sc*kk,0,7);c2.fill();c2.restore()};
+     const stone=(x,y,sc)=>{c2.save();c2.fillStyle='rgba(30,60,30,.13)';c2.beginPath();c2.ellipse(x*kk,(y+2*sc)*kk,8*sc*kk,3.4*sc*kk,0,0,7);c2.fill();
+       c2.fillStyle='#b6c0b2';c2.beginPath();c2.ellipse(x*kk,y*kk,7*sc*kk,5*sc*kk,0,0,7);c2.fill();
+       c2.fillStyle='#dbe1d4';c2.beginPath();c2.ellipse((x-1.4*sc)*kk,(y-1.5*sc)*kk,4.4*sc*kk,2.9*sc*kk,0,0,7);c2.fill();c2.restore()};
+     let n=0;for(let i=0;i<80&&n<20;i++){const x=W*(.05+R()*.9),y=H*(.38+R()*.45);if(!clear(x,y))continue;n++;tuft(x,y,.85+R()*.5)}
+     n=0;for(let i=0;i<60&&n<9;i++){const x=W*(.07+R()*.86),y=H*(.38+R()*.45);if(!clear(x,y))continue;n++;flower(x,y,.8+R()*.45,['#ffffff','#ffd0e6','#fff0a8'][n%3])}
+     n=0;for(let i=0;i<40&&n<6;i++){const x=W*(.07+R()*.86),y=H*(.38+R()*.45);if(!clear(x,y))continue;n++;stone(x,y,.85+R()*.45)}}
     // nabta
     // bake the static ground into one texture (graphics re-tessellate every frame otherwise)
     c2.globalAlpha=1;gbt.refresh();
