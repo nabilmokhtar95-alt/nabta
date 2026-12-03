@@ -28,7 +28,7 @@
   color-scheme:light;
 }
 [hidden]{display:none!important}
-.brand{background:url(ga/8e1647a3869a.webp) center/contain no-repeat}
+.brand{background:url(ga/da3efcd78eb8.webp) center/contain no-repeat}
 html,body{height:100%}
 body{background:var(--sky2);color:var(--ink);font-family:var(--ui);font-size:16px;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
@@ -580,7 +580,7 @@ button:disabled{cursor:default}
 .logo{font-family:var(--display);font-size:clamp(40px,11vw,64px);color:#fff;line-height:1;text-shadow:0 3px 0 var(--leaf-d),0 6px 0 var(--leaf-d),0 10px 14px rgba(0,0,0,.18);-webkit-text-stroke:2px var(--leaf-d);paint-order:stroke fill}
 .tagline{font-weight:800;color:var(--ink);font-size:18px;background:rgba(255,255,255,.7);padding:2px 14px;border-radius:999px}
 #tCv{width:150px;height:176px}
-.tlogo{width:min(250px,64vw);aspect-ratio:480/404;clip-path:inset(0 0 7.5% 0);filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
+.tlogo{width:min(250px,64vw);aspect-ratio:480/380;filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
 .hlogo{width:80px;height:50px;flex:none;padding:3px 9px;border-radius:18px;background-color:rgba(255,253,246,.94);background-origin:content-box;box-shadow:0 3px 0 var(--cream-d)}
 /* night: keep text on the sky readable */
 .night .ph h2,.night .hubh{color:#fff;text-shadow:0 2px 0 var(--leaf-d),0 0 14px rgba(0,0,0,.35)}
@@ -5482,7 +5482,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   tex(u){if(!u)return null;const k='u'+u.length+'_'+u.slice(-24);if(!this.textures.exists(k)){const im=NG.img[u];if(!im)return null;this.textures.addImage(k,im)}return k}
   create(){const W=this.scale.width,H=this.scale.height;this.W=W;this.H=H;const U=Math.min(W,H*.62);this.U=U;
     const night=yardNight();this.night=night;
-    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:'paper',seed:21,hz:.33},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
+    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'orchard',seed:21,hz:.28},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
     this.add.image(0,0,'gbg').setOrigin(0).setDisplaySize(W,H);
