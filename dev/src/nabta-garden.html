@@ -46,10 +46,10 @@ button:disabled{cursor:default}
 
 /* ---------- shell ---------- */
 .app{position:relative;z-index:2;height:100%;max-width:820px;margin:0 auto;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:8px;padding-block:10px 8px;padding-left:var(--gut-l);padding-right:var(--gut-r);position:relative;z-index:6}
-.avatar{width:50px;height:50px;border-radius:50%;padding:4px;background:conic-gradient(var(--leaf) calc(var(--xp,0)*1%),rgba(255,255,255,.7) 0);position:relative;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.top{display:flex;align-items:center;gap:9px;padding-block:10px 8px;padding-left:var(--gut-l);padding-right:var(--gut-r);position:relative;z-index:6}
+.avatar{width:52px;height:52px;border-radius:50%;padding:4px;background:conic-gradient(var(--leaf) calc(var(--xp,0)*1%),rgba(255,255,255,.7) 0);position:relative;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.08)}
 .avatar img{width:100%;height:100%;border-radius:50%;background:var(--cream);object-fit:contain;display:block}
-.avatar b{position:absolute;bottom:-5px;inset-inline-end:-5px;min-width:24px;height:24px;border-radius:12px;background:var(--leaf);color:#fff;border:2px solid #fff;font-size:13px;display:grid;place-items:center;padding-inline:4px;font-variant-numeric:tabular-nums}
+.avatar{margin-inline-end:5px}.avatar b{position:absolute;bottom:-8px;inset-inline-end:auto;left:50%;translate:-50% 0;min-width:23px;height:23px;border-radius:12px;background:var(--leaf);color:#fff;border:2px solid #fff;font-size:13px;display:grid;place-items:center;padding-inline:4px;font-variant-numeric:tabular-nums}
 .pill{display:flex;align-items:center;gap:6px;background:var(--cream);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;box-shadow:0 3px 0 var(--cream-d);font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill .ico{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:15px}
 .coin{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#f5b82e 60%,#c9850f);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15),0 0 0 2px #fff6d0;display:grid;place-items:center;font-size:12px;color:#8a5a0a;font-weight:800;flex:none}
@@ -574,7 +574,7 @@ button:disabled{cursor:default}
 .logo{font-family:var(--display);font-size:clamp(40px,11vw,64px);color:#fff;line-height:1;text-shadow:0 3px 0 var(--leaf-d),0 6px 0 var(--leaf-d),0 10px 14px rgba(0,0,0,.18);-webkit-text-stroke:2px var(--leaf-d);paint-order:stroke fill}
 .tagline{font-weight:800;color:var(--ink);font-size:18px;background:rgba(255,255,255,.7);padding:2px 14px;border-radius:999px}
 #tCv{width:150px;height:176px}
-.tlogo{width:min(250px,64vw);aspect-ratio:480/404;filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
+.tlogo{width:min(250px,64vw);aspect-ratio:480/404;clip-path:inset(0 0 7.5% 0);filter:drop-shadow(0 4px 0 rgba(255,255,255,.8)) drop-shadow(0 8px 16px rgba(0,60,60,.18));animation:tbob 3s ease-in-out infinite}
 .hlogo{width:80px;height:50px;flex:none;padding:3px 9px;border-radius:18px;background-color:rgba(255,253,246,.94);background-origin:content-box;box-shadow:0 3px 0 var(--cream-d)}
 /* night: keep text on the sky readable */
 .night .ph h2,.night .hubh{color:#fff;text-shadow:0 2px 0 var(--leaf-d),0 0 14px rgba(0,0,0,.35)}
@@ -5407,12 +5407,12 @@ function kgTask(){if(document.body.classList.contains('ng')||view!=='garden'||do
   const sh=petShown(),pets=sh.map(i=>({i,a:S.zoo[i],el:y.querySelector(`[data-pet="${i}"]`)})).filter(o=>o.el);
   let t=null;const P_=(i,k)=>({el:plotEl(i),key:'p'+i+k});
   const fed=pets.find(o=>o.a.full<.45&&(S.barn[o.a.food]||0)>0);
-  if(fed)t={el:fed.el,key:'f'+fed.i,chip:`${zimg(fed.a.e,'hungry','kti')}<b>⬅</b>${pemo(fed.a.food)}`,say:fed.a.n+' جعان! نلمسه ونأكّله'};
+  if(fed)t={el:fed.el,key:'f'+fed.i,chip:`${zimg(fed.a.e,'hungry','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${pemo(fed.a.food)}`,say:fed.a.n+' جعان! نلمسه ونأكّله'};
   if(!t)for(let i=0;i<n;i++){const p=pl(i);if(p&&p.growth>=1){t={...P_(i,'h'),chip:'<span>🧺</span>'+pemo(p.type),say:'الزرع جاهز! نلمسه ونحصده'};break}}
   if(!t)for(let i=0;i<n;i++){const p=pl(i);if(p&&p.bug){t={...P_(i,'b'),chip:'<span>🐛</span><b>👆</b>',say:'فيه دودة! نلمسها'};break}}
   if(!t)for(let i=0;i<n;i++){const p=pl(i);if(p&&p.growth<1&&p.water<=.35){t={...P_(i,'w'),chip:'<span>💧</span>'+pemo(p.type),say:'الزرع عطشان! نلمسه ونسقيه'};break}}
-  if(!t){const hu=pets.find(o=>o.a.full<.45&&!S.plots.slice(0,n).some(p=>p&&p.type===o.a.food));if(hu&&S.plots.slice(0,n).some(p=>!p))t={el:hu.el,key:'h'+hu.i,chip:`${zimg(hu.a.e,'hungry','kti')}<b>⬅</b><span>🌱</span>`,say:hu.a.n+' جعان! نلمسه ونزرعله أكله'}}
-  if(!t){const d=pets.find(o=>(o.a.clean??1)<.4);if(d)t={el:d.el,key:'d'+d.i,chip:`${zimg(d.a.e,'dirty','kti')}<b>⬅</b><span>🧼</span>`,say:d.a.n+' متوسخ! نحمّيه'}}
+  if(!t){const hu=pets.find(o=>o.a.full<.45&&!S.plots.slice(0,n).some(p=>p&&p.type===o.a.food));if(hu&&S.plots.slice(0,n).some(p=>!p))t={el:hu.el,key:'h'+hu.i,chip:`${zimg(hu.a.e,'hungry','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>🌱</span>`,say:hu.a.n+' جعان! نلمسه ونزرعله أكله'}}
+  if(!t){const d=pets.find(o=>(o.a.clean??1)<.4);if(d)t={el:d.el,key:'d'+d.i,chip:`${zimg(d.a.e,'dirty','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>🧼</span>`,say:d.a.n+' متوسخ! نحمّيه'}}
   if(!t){const g=S.plots.slice(0,n).some(p=>p&&p.growth<1);t={el:$('[data-kg="adv"]'),key:'adv'+g,chip:g?'<span>🌱</span><b>⏳</b><span>🗺️</span>':'<span>🗺️</span><b>👆</b>',say:g?'الزرع بيكبر… نروح المغامرة لحد ما يكبر':'يلا نروح المغامرة!'}}
   let c=y.querySelector('.kgtask');if(!c){c=document.createElement('div');c.className='kgtask';y.appendChild(c)}
   if(KT.key!==t.key){KT={key:t.key};c.innerHTML=t.chip;c.classList.remove('kpop');void c.offsetWidth;c.classList.add('kpop');document.querySelectorAll('.ghint').forEach(e=>e.classList.remove('ghint'));if(t.el)t.el.classList.add('ghint');if(t.say)say(t.say)}
@@ -5466,7 +5466,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   tex(u){if(!u)return null;const k='u'+u.length+'_'+u.slice(-24);if(!this.textures.exists(k)){const im=NG.img[u];if(!im)return null;this.textures.addImage(k,im)}return k}
   create(){const W=this.scale.width,H=this.scale.height;this.W=W;this.H=H;const U=Math.min(W,H*.62);this.U=U;
     const night=yardNight();this.night=night;
-    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:night?'night':'meadow',seed:21,hz:.56},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
+    if(this.textures.exists('gbg'))this.textures.remove('gbg');const cvb=paintEnv({env:'paper',seed:21,hz:.33},Math.round(Math.min(W,1000)),Math.round(Math.min(W,1000)*H/W)),gbt=this.textures.addCanvas('gbg',cvb);
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
     this.add.image(0,0,'gbg').setOrigin(0).setDisplaySize(W,H);
@@ -5475,7 +5475,6 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     g.fillStyle(0xe9d3a4,1);g.fillRoundedRect(-20,this.midY-H*.045,W+40,H*.09,30);g.fillStyle(0xd8bd85,1);for(let x=10;x<W;x+=46)g.fillEllipse(x,this.midY+(x%92?6:-6),18,8);
     // pens
     this.pets=[];this.slots=[.2,.4,.6,.8].map(f=>W*f);
-    this.slots.forEach(x=>{g.fillStyle(0x7cc35a,1);g.fillEllipse(x,this.petY+4,U*.19,U*.065);g.fillStyle(0x9ad870,1);g.fillEllipse(x,this.petY,U*.17,U*.05)});
     // beds
     this.beds=[.2,.5,.8].map((f,i)=>{const x=W*f,b=sh;
       // grass fringe under the mound, then the soil mound with a lit rim (kept as separate painted layers so the art can be swapped)
@@ -5524,7 +5523,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   ntex(k){const u=NP(k),im=NG.img[u];if(!im)return this.tex(u);const c=naPose(im,S.look);if(c===im)return this.tex(u);const key='nd_'+k+'_'+lookKey();if(!this.textures.exists(key))this.textures.addCanvas(key,c);return key}
   setN(k,ext){const t=this.ntex(k);if(!t)return;this.nab.setTexture(t);this.nab.setScale(this.nabH*(ext||1)/this.nab.frame.height)}
   pose(k,ms){this.setN(k,1.04);this.tweens.add({targets:this.nab,y:this.nab.y-10,yoyo:true,duration:150});clearTimeout(this.pt);this.pt=setTimeout(()=>{if(this.scene&&this.sys.isActive()&&!this.busy)this.setN('pose_wave')},ms||900)}
-  buildPets(){(this.pets||[]).forEach(p=>{p.im.destroy();p.bub.destroy();p.zone.destroy()});const sh=ngShown();this.pets=sh.map((i,k)=>{const a=S.zoo[i],x=this.slots[k];
+  buildPets(){(this.pets||[]).forEach(p=>{p.im.destroy();p.bub.destroy();p.zone.destroy();p.pad&&p.pad.destroy()});const sh=ngShown();this.pets=sh.map((i,k)=>{const a=S.zoo[i],x=this.slots[k];
       const im=this.add.image(x,this.petY,this.tex(ZI(a.e,'idle'))||'__DEFAULT').setOrigin(.5,1);const h=this.U*(.23+.025*a.lvl);im.setScale(h/im.frame.height);
       this.tweens.add({targets:im,scaleY:im.scaleY*1.035,yoyo:true,repeat:-1,duration:1500+k*170,ease:'Sine.easeInOut'});
       const bub=this.add.container(x,this.petY-h-this.U*.07);const bg=this.add.circle(0,0,this.U*.065,0xffffff).setStrokeStyle(4*NG.D,0xffe066);const tx=this.add.text(0,1,'',{fontSize:Math.round(this.U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const bi=this.add.image(0,1,'__DEFAULT').setVisible(false);bub.add([bg,bi,tx]);bub.bg=bg;bub.tx=tx;bub.im=bi;
@@ -5590,12 +5589,12 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   task(){if(document.body.classList.contains('gpar'))return;if(this.paging)return;this.arrowsUpd();const n=Math.min(3,plotsFor(S.level));let t=null;
     const z=S.zoo||[],arw=dir=>this.arrows&&this.arrows.find(A=>A.dir===dir),off=f=>{const i=z.findIndex((a,i)=>ngPageOf(i)!==NG.page&&f(a));if(i<0)return null;const A=arw(ngPageOf(i)>NG.page?1:-1);return A&&A.c.visible?{i,a:z[i],A}:null};
     const offT=(o,st)=>({k:'pg'+o.i+st,x:o.A.hx-this.U*.04,y:o.A.hy+this.U*.07,chip:`${zimg(o.a.e,st,'kti')}<b>${o.A.dir>0?'▶':'◀'}</b>`,say:o.a.n+' بينادي علينا! نروحله'});
-    const fed=this.pets.find(p=>p.a.full<.45&&(S.barn[p.a.food]||0)>0);if(!fed){const o=off(a=>a.full<.45&&(S.barn[a.food]||0)>0);if(o)t=offT(o,'hungry')}if(!t&&fed)t={k:'f'+fed.i,x:fed.x,y:this.petY,chip:`${zimg(fed.a.e,'hungry','kti')}<b>⬅</b>${pemo(fed.a.food)}`,say:fed.a.n+' جعان! نلمسه ونأكّله'};
+    const fed=this.pets.find(p=>p.a.full<.45&&(S.barn[p.a.food]||0)>0);if(!fed){const o=off(a=>a.full<.45&&(S.barn[a.food]||0)>0);if(o)t=offT(o,'hungry')}if(!t&&fed)t={k:'f'+fed.i,x:fed.x,y:this.petY,chip:`${zimg(fed.a.e,'hungry','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${pemo(fed.a.food)}`,say:fed.a.n+' جعان! نلمسه ونأكّله'};
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.bug)t={k:'b'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>🐛</span><b>👆</b>',say:'دودة على الزرع! نلمسها'}}
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.growth>=1)t={k:'h'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>🧺</span>'+pemo(p.type),say:'الزرع جاهز! نحصده'}}
     for(let i=0;!t&&i<n;i++){const p=S.plots[i];if(p&&p.growth<1&&p.water<=0)t={k:'w'+i,x:this.beds[i].x,y:this.bedY,chip:'<span>💧</span>'+pemo(p.type),say:'الزرع عطشان! نسقيه'}}
-    if(!t){const hi=[...this.pets.map(p=>p.i),...z.map((a,i)=>i)].find(i=>z[i].full<.45&&!(S.barn[z[i].food]>0)&&!S.plots.slice(0,n).some(q=>q&&q.type===z[i].food)),hu=hi!=null&&{i:hi,a:z[hi]};if(hu&&S.plots.slice(0,n).some(q=>!q))t={k:'s'+hu.i,seed:hu.a.food,chip:`${zimg(hu.a.e,'hungry','kti')}<b>⬅</b>${pemo(hu.a.food)}`,say:hu.a.n+' عايز '+P[hu.a.food].name+'! نزرعه'}}
-    if(!t){const d=this.pets.find(p=>(p.a.clean??1)<.4);if(d)t={k:'d'+d.i,x:d.x,y:this.petY,chip:`${zimg(d.a.e,'dirty','kti')}<b>⬅</b><span>🧼</span>`,say:d.a.n+' متوسخ! نحمّيه'}}
+    if(!t){const hi=[...this.pets.map(p=>p.i),...z.map((a,i)=>i)].find(i=>z[i].full<.45&&!(S.barn[z[i].food]>0)&&!S.plots.slice(0,n).some(q=>q&&q.type===z[i].food)),hu=hi!=null&&{i:hi,a:z[hi]};if(hu&&S.plots.slice(0,n).some(q=>!q))t={k:'s'+hu.i,seed:hu.a.food,chip:`${zimg(hu.a.e,'hungry','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${pemo(hu.a.food)}`,say:hu.a.n+' عايز '+P[hu.a.food].name+'! نزرعه'}}
+    if(!t){const d=this.pets.find(p=>(p.a.clean??1)<.4);if(d)t={k:'d'+d.i,x:d.x,y:this.petY,chip:`${zimg(d.a.e,'dirty','kti')}<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="#0faeb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>🧼</span>`,say:d.a.n+' متوسخ! نحمّيه'}}
     if(!t){const o=off(a=>a.full<.45||(a.clean??1)<.4);if(o)t=offT(o,ngNeed(o.a))}
     if(!t){const g=S.plots.slice(0,n).some(q=>q&&q.growth<1);if(!g&&S.plots.slice(0,n).some(q=>!q))t={k:'e',seed:ngFoods()[0],chip:'<span>🌱</span><b>👇</b>',say:'نزرع بذرة!'};else t={k:'g',chip:'<span>🌱</span><b>👆✨</b>',say:''}}
     const c=$('#ngTask');document.querySelectorAll('#ngBar .ghint').forEach(e=>e.classList.remove('ghint'));

@@ -85,10 +85,10 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 @keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
 @media (max-width:860px){.hero .in{grid-template-columns:1fr}.bed{max-width:420px}}
 
-.ruler{padding-block:28px 10px}
+.ruler{padding-block:12px 0}
 .ruler .rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:start}
 .st .pi{display:flex;align-items:flex-end;justify-content:center;height:140px;width:100%;border-bottom:14px solid transparent;border-image:repeating-linear-gradient(90deg,var(--soil) 0 2px,var(--soil-soft) 2px 22px) 14}
-@media (max-width:600px){.st .pi{height:96px}}
+@media (max-width:600px){.st .pi{height:72px}.st b{margin-top:4px}.st{padding:4px 0 6px}}
 .st{position:relative;border:0;background:none;display:grid;justify-items:center;gap:4px;padding:6px 0 8px;border-radius:20px 20px 16px 16px}
 .st img{height:var(--h);max-height:100%;max-width:92%;object-fit:contain;transition:transform .25s;filter:drop-shadow(0 6px 4px rgba(0,0,0,.12))}
 .st:hover img{transform:translateY(-6px)}
@@ -496,14 +496,14 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
 .trust .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-d)}
 .trust .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .trust b{display:block;font-size:14.5px;line-height:1.3}.trust small{display:block;color:var(--muted);font-size:12.5px;line-height:1.35}
-@media (max-width:760px){.trust{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.trust li{flex-direction:row;align-items:center;gap:9px;padding:9px 10px;border-radius:15px}.trust .ic{width:30px;height:30px;border-radius:9px}.trust .ic svg{width:17px;height:17px}.trust b{font-size:12.5px}.trust small{font-size:11px}}
+@media (max-width:760px){.trust{grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.trust li{flex-direction:row;align-items:center;gap:7px;padding:6px 8px;border-radius:13px}.trust .ic{width:26px;height:26px;border-radius:8px}.trust .ic svg{width:15px;height:15px}.trust b{font-size:11.5px;line-height:1.2}.trust small{font-size:10px;line-height:1.2}}
 .wab{background:#1faa59!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(31,170,89,.7)!important}
 .cta2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .trust.t2{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}@media (max-width:760px){.trust.t2{grid-template-columns:1fr 1fr}}
 .gbridge{display:flex;align-items:center;gap:14px;margin:12px 0 0;padding:12px 16px;border-radius:26px;background:linear-gradient(120deg,#c9f1ee,#e9f8c8);box-shadow:0 5px 0 #b5dcd2,0 12px 20px rgba(6,70,72,.1);text-decoration:none;color:var(--ink)}
 .gbridge img{height:78px;width:auto;filter:drop-shadow(0 6px 5px rgba(0,60,60,.25))}.gbridge b{display:block;font-family:var(--display);font-weight:400;font-size:21px}.gbridge small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .gbridge .nbtn{margin-inline-start:auto;padding:9px 16px;font-style:normal;font-size:14px;white-space:nowrap}
-@media (max-width:520px){.trust.t2{display:none}.gbridge .nbtn{display:none}.gbridge{padding:8px 12px;border-radius:20px;gap:10px;margin-top:10px}.gbridge img{height:52px}.gbridge b{font-size:17px}.gbridge small{font-size:11.5px;line-height:1.3}}
+@media (max-width:520px){.gbridge .nbtn{display:none}.gbridge{padding:6px 10px;border-radius:18px;gap:9px;margin-top:6px}.gbridge img{height:44px}.gbridge b{font-size:17px}.gbridge small{font-size:11.5px;line-height:1.3}}
 .cartb .n.zero{display:none}
 @media (max-width:560px){
  /* hero becomes a simple stacked slide: text, CTA, then the three cards in one row */
@@ -513,11 +513,11 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
  .hsl.on{display:block}
  .hsl.off{display:none}
  .hsl .kk{font-size:12.5px;padding:6px 12px}
- h1.hh{font-size:clamp(25px,7.4vw,31px);line-height:1.14}
- .hsl p{font-size:13.5px;line-height:1.45;margin:4px 0 0}
- .hcta{font-size:14px;padding:8px 18px;margin-top:2px}
+ h1.hh{font-size:clamp(23px,6.8vw,28px);line-height:1.12}
+ .hsl p{display:none}
+ .hcta{font-size:13.5px;padding:7px 16px;margin-top:2px}
  .vis{position:static;height:auto;min-height:0;display:flex;gap:7px;justify-content:center;align-items:flex-start;margin-top:8px;perspective:none}
- .fc{position:static!important;width:31%!important;max-width:100px;transform:none!important;padding:6px 6px 8px;border-radius:16px;gap:4px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
+ .fc{position:static!important;width:30%!important;max-width:92px;transform:none!important;padding:6px 6px 8px;border-radius:16px;gap:4px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
  .fc img{border-radius:11px}
  .fc b{font-size:11.5px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
  .hs-bars{padding:6px 12px 0}
@@ -525,7 +525,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
 }
 
 }
-@media (max-width:560px){.hero2{padding-block:10px 6px}}
+@media (max-width:560px){.hero2{padding-block:8px 4px}.ruler .hint{display:none}.ruler .rail{margin-top:10px!important}}
 html,body{overflow-x:clip}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
@@ -544,6 +544,19 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 
+</div>
+
+<section class="ruler" id="ages"><div class="in">
+ <span class="eyebrow">مسطرة النمو</span><h2>طفلكم عنده كام سنة؟</h2>
+ <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
+ <p class="hint">اختاروا المرحلة، والمتجر يوريكم الألعاب المناسبة ليها بس.</p>
+</div></section>
+
+<section class="newin" style="padding-top:6px"><div class="in">
+ <div class="nwh"><div><span class="eyebrow">طالع جديد في الجنينة</span><h2>وصل جديد</h2></div><div class="nwa"><button type="button" class="sl-b" data-nw="1" aria-label="اللي قبلها">›</button><button type="button" class="sl-b" data-nw="-1" aria-label="اللي بعدها">‹</button></div></div>
+ <div class="row" id="newRow"></div>
+</div></section>
+
 <div class="in"><ul class="trust" aria-label="ليه نبتة">
  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span><b>٣٥ لعبة بصورها الحقيقية</b><small>صور اللعبة نفسها مش رسومات</small></span></li>
  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><span><b>بتنمّي ٩ مهارات</b><small>من الولادة لحد ٦ سنين</small></span></li>
@@ -554,19 +567,7 @@ html,body{overflow-x:clip}
  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span><span><b>شحن لكل المحافظات</b><small>بنأكدلكم التفاصيل في الرسالة</small></span></li>
  <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span><span><b>الاستبدال متاح</b><small>اسألونا على الشروط</small></span></li>
 </ul>
-<a class="gbridge" href="game.html" aria-label="العبوا في جنينة نبتة ببلاش"><img src="img/n_pose_cheer.webp" alt="" width="78" height="80" loading="lazy"><span><b>العبوا في جنينة نبتة</b><small>لعبة ببلاش لطفلكم، من غير تحميل</small></span><i class="nbtn t">يلا نلعب</i></a></div>
-
-<section class="ruler" id="ages"><div class="in">
- <span class="eyebrow">مسطرة النمو</span><h2>طفلكم عنده كام سنة؟</h2>
- <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
- <p class="hint">اختاروا المرحلة، والمتجر يوريكم الألعاب المناسبة ليها بس.</p>
-</div></section>
-
-<section class="newin" style="padding-top:30px"><div class="in">
- <div class="nwh"><div><span class="eyebrow">طالع جديد في الجنينة</span><h2>وصل جديد</h2></div><div class="nwa"><button type="button" class="sl-b" data-nw="1" aria-label="اللي قبلها">›</button><button type="button" class="sl-b" data-nw="-1" aria-label="اللي بعدها">‹</button></div></div>
- <div class="row" id="newRow"></div>
-</div></section>
-
+<a class="gbridge" href="game.html" aria-label="العبوا في جنينة نبتة ببلاش"><img src="img/n_pose_cheer.webp" alt="" width="78" height="80" loading="lazy"><span><b>العبوا في جنينة نبتة</b><small>لعبة ببلاش لطفلكم، من غير تحميل</small></span><i class="nbtn t">يلا نلعب</i></a>
 <section id="gifts" style="padding-top:20px"><div class="in">
  <span class="eyebrow">هدايا جاهزة</span><h2>رايحين عيد ميلاد أو سبوع؟</h2>
  <p class="sub">مجموعات مختارة لكل سن، تتضاف للسلة بلمسة واحدة، وتقدروا تشيلوا أو تزوّدوا أي لعبة بعدها.</p>
