@@ -3496,8 +3496,8 @@ function mzDraw(){const sv=$('#maze');if(!sv)return;const n=MZ.n,W=MZ.W;let h=`<
   const p=MZ.pos;h+=`<image href="${url(nabtaSpr())}" x="${p%n*10+1}" y="${Math.floor(p/n)*10-.5}" width="8" height="10"/>`;
   sv.innerHTML=h}
 function mzMove(dir){if(!MZ||MZ.busy)return;const n=MZ.n,c=MZ.pos,to={t:c-n,r:c+1,b:c+n,l:c-1}[dir];
-  if(MZ.W[c][dir]){SND.nope();const m=$('#maze');m.classList.add('bump');setTimeout(()=>m&&m.classList.remove('bump'),250);return}
-  MZ.pos=to;MZ.moves++;if(!MZ.trail.includes(to))MZ.trail.push(to);SND.tap();mzDraw();
+  if(MZ.W[c][dir]){PG('حيطة! جرّب طريق تاني');SND.nope();const m=$('#maze');m.classList.add('bump');setTimeout(()=>m&&m.classList.remove('bump'),250);return}
+  MZ.pos=to;MZ.moves++;PG('خطوات: '+ar(MZ.moves));if(!MZ.trail.includes(to))MZ.trail.push(to);SND.tap();mzDraw();
   if(to===n*n-1){MZ.busy=true;const r=MZ.best/MZ.moves;MZ.score+=r>=.85?1:r>=.6?.7:.4;SND.harvest();confetti(50);speak(rnd(['وصلنا!','برافو!','تحفة!']));setTimeout(()=>{if(MZ){MZ.busy=false;nextMaze()}},1100)}}
 function mzTap(i){const n=MZ.n,c=MZ.pos,dx=i%n-c%n,dy=Math.floor(i/n)-Math.floor(c/n);if(Math.abs(dx)+Math.abs(dy)!==1)return;mzMove(dx===1?'r':dx===-1?'l':dy===1?'b':'t')}
 addEventListener('keydown',e=>{if(!MZ||view!=='play')return;const m={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'t',ArrowDown:'b'}[e.key];if(m){e.preventDefault();mzMove(m)}});
@@ -3721,7 +3721,7 @@ function fs2Cast(e){
         if(!FS)return;
         f.caught=true;el.classList.remove('bite');el.classList.add('up');
         retract();LVLSTREAK=0;SND.yes();burst(center(el),[f.c,'#fff','#8fd6ff'],16);
-        speak(rnd(['اصطدناها!','برافو!','صياد شاطر!']));
+        PG('صدنا '+ar(Q.n)+' من '+ar(Q.total));speak(rnd(['اصطدناها!','برافو!','صياد شاطر!']));
         setTimeout(()=>{if(FS){FS.busy=false;fs2Next()}},1000);
       },650);
     }else{
