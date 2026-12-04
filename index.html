@@ -101,8 +101,9 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 .newin .row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;margin-top:14px}
 .mini{flex:none;width:160px;scroll-snap-align:start;border:0;background:var(--card);border-radius:22px;padding:8px 8px 10px;box-shadow:var(--shadow);text-align:center;display:grid;gap:6px;transition:transform .2s}
 .mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--c-soft)}
-.mini span{font-size:14px;font-weight:600;line-height:1.35;height:2.7em;overflow:hidden}
+.mini span{font-size:14px;font-weight:600;line-height:1.35;min-height:2.7em;overflow:hidden}
 .mini .mini-sub{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.5}
+@media (max-width:430px){.mini{width:calc((100% - 14px)/2)}}
 .mini:hover{transform:translateY(-3px)}
 
 .beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
@@ -662,8 +663,8 @@ html,body{overflow-x:clip}
   <div>
    <span class="eyebrow" style="color:var(--lime)">هدية من نبتة، ببلاش</span>
    <h2>جنينة نبتة</h2>
-   <p>طفلكم بيزرع ويسقي ويأكّل حيواناته، ويغامر وينقذ أصحابه من الحشرات الملوك، ويتعلم الألوان والحروف والأرقام في ٤٥ لعبة. وكل لعبة في المتجر ليها لعبة شبهها جوه الجنينة. اللعبة الرقمية لسن ٣ لـ ٦ سنين، ولعب البيبي الحقيقية في المتجر من الولادة.</p>
-   <div class="feats"><span>لسن ٣ لـ ٦ سنين</span><span>٤٥ لعبة</span><span>بالصوت المصري</span><span>من غير قراية</span><span>تتثبّت زي التطبيق</span><span>تشتغل من غير نت</span></div>
+   <p>طفلكم بيزرع ويسقي ويأكّل حيواناته، ويغامر وينقذ أصحابه من الحشرات الملوك، ويتعلم الألوان والحروف والأرقام في ٤٥ لعبة. وكل لعبة في المتجر ليها لعبة شبهها جوه الجنينة. اللعبة الرقمية لسن ٣ إلى ٦ سنين، ولعب البيبي الحقيقية في المتجر من الولادة.</p>
+   <div class="feats"><span>لسن ٣ إلى ٦ سنين</span><span>٤٥ لعبة</span><span>بالصوت المصري</span><span>من غير قراية</span><span>تتثبّت زي التطبيق</span><span>تشتغل من غير نت</span></div>
    <button class="btn p" type="button" data-play><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي</button>
   </div>
   <div class="phwrap"><button class="phone" type="button" data-play aria-label="افتحوا لعبة جنينة نبتة"><span class="scs" id="scs"><img class="sc on" src="img/shot_garden.webp" alt="الجنينة"><img class="sc" src="img/shot_adv.webp" alt="المغامرة" loading="lazy"><img class="sc" src="img/shot_toys.webp" alt="ألعابنا" loading="lazy"></span><span class="pl"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="sccap" id="sccap"><b>الجنينة</b><span>يزرع ويسقي ويأكّل حيواناته</span></div></div>
@@ -733,7 +734,7 @@ const vars=k=>`--c:${cc(k)[0]};--c-soft:${cc(k)[1]}`;
 const ageTxt=t=>t.ageL||'سن '+AR(t.age)+'+';
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TOYGAME={"shapebox": [["shapes", "", "الأشكال"], ["opp", "", "العكس"]], "dino": [["color", "", "الألوان"], ["memory", "", "الذاكرة"]], "tablet": [["letter", "", "أول حرف"], ["trace", "", "نرسم سوا"]], "blocks": [["puzzle", "", "البازل"], ["pattern", "", "كمّل النمط"]], "lego": [["maze", "", "المتاهة"], ["build", "", "ابني زي الصورة"]], "magnet": [["sort", "", "من الصغير للكبير"], ["healthy", "", "أكل صحي"]], "cube": [["count", "", "نعد سوا"], ["bubbles", "", "فقاقيع الأرقام"]], "kitchen": [["food", "", "بياكل إيه؟"], ["feed", "", "أكّل الحيوان"]], "fish": [["fishing", "", "صياد السمك"], ["catch", "", "اصطاد الفاكهة"]], "cars30": [["race", "", "سباق نبتة"], ["transport", "", "بتمشي فين؟"]], "pianomat": [["simon", "", "تابع اللحن"]], "rattles": [["feel", "", "مشاعري"]], "spinner": [["whack", "", "اطرد الدود"]], "balls": [["color", "", "الألوان"]], "babyphone": [["count", "", "نعد سوا"]], "sippycup": [["healthy", "", "أكل صحي"]], "bathseat": [["bubbles", "", "فقاقيع الأرقام"]], "foammat": [["letter", "", "أول حرف"]], "octopus": [["fishing", "", "صياد السمك"]], "fruitapple": [["food", "", "بياكل إيه؟"], ["catch", "", "اصطاد الفاكهة"]], "kitchenware": [["healthy", "", "أكل صحي"]], "takeapart": [["build", "", "ابني زي الصورة"]], "animalpuzzle": [["home", "", "بيت مين؟"], ["puzzle", "", "البازل"]], "magboard": [["paint", "", "نلوّن سوا"]], "markers": [["paint", "", "نلوّن سوا"], ["trace", "", "نرسم سوا"]], "watergun": [["balloons", "", "فرقع البلالين"]], "boxing": [["whack", "", "اطرد الدود"]], "trike": [["race", "", "سباق نبتة"]], "goal2in1": [["balloons", "", "فرقع البلالين"]], "gearblocks": [["build", "", "ابني زي الصورة"], ["pattern", "", "كمّل النمط"]], "giraffeboard": [["trace", "", "نرسم سوا"], ["paint", "", "نلوّن سوا"]], "scooter": [["race", "", "سباق نبتة"]], "kitchen37": [["food", "", "بياكل إيه؟"]], "eggs": [["shapes", "", "الأشكال"]]};
-const STAGES=[[0,'بذرة','من الولادة','g_seed',54],[1.5,'نبتة صغيرة','سنة ونص لسنتين','g_sprout',78],[3,'نبتة','٣ سنين','g_grow',104],[6,'وردة','٤ لـ ٦ سنين','g_ready',128]];
+const STAGES=[[0,'بذرة','من الولادة','g_seed',54],[1.5,'نبتة صغيرة','سنة ونص لسنتين','g_sprout',78],[3,'نبتة','٣ سنين','g_grow',104],[6,'وردة','٤ إلى ٦ سنين','g_ready',128]];
 let cat='all',age=null,query='',sortBy='pick',showAll=false;
 let favs={};try{favs=JSON.parse(localStorage.getItem('nabta-fav')||'{}')||{}}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('nabta-fav',JSON.stringify(favs))}catch(e){}};
@@ -779,7 +780,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
 function newRow(){const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);$('#newRow').innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
-function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s} · ${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
+function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s}</small><br><small class="mini-sub">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
 function beds(){$('#bedsGrid').innerHTML=CATS.filter(c=>c[0]!=='all').map(([k,v])=>{const L=TOYS.filter(t=>t.cat===k);if(!L.length)return'';
  const sk=[...new Set(L.flatMap(t=>t.sk))].slice(0,3).join(' · ');return `<button class="bedc" type="button" data-bed="${k}" style="${vars(k)}"><b>${v}</b><small>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</small><span class="sk">${sk}</span><span class="fan">${L.slice(0,3).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span></button>`}).join('')}
 function chips(){$('#fCat').innerHTML=CATS.map(([k,v])=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===cat}">${v}</button>`).join('')}
@@ -816,7 +817,7 @@ function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');con
   <div class="grows"><h4>بتنمّي عند طفلك</h4><ul>${t.sk.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div><h4>عن اللعبة</h4><p class="desc">${t.d||''}</p></div>
   ${t.tip?`<div class="tip"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.7 1.3 1.5 1.5 2.2h4.2c.2-.7.7-1.5 1.5-2.2A6 6 0 0 0 12 3z"/><path d="M10 19h4"/><path d="M10.5 21h3"/></svg></span><span><b>إزاي تلعبوها سوا:</b> ${t.tip}</span></div>`:''}
-  ${G.length?`<div class="tgame"><b>${IC_GAME} ${t.age<3?'لما يكبر: يتمرّن على نفس المهارة في جنينة نبتة':'يتمرّن عليها في جنينة نبتة ببلاش'}</b>${t.age<3?`<small class="agen">اللعبة الحقيقية دي للصغيرين (${ageTxt(t)})، لكن ألعاب جنينة نبتة الرقمية لسن ٣ لـ ٦ سنين، فهي لما يكبر.</small>`:''}<div>${G.map(([g,ic,n])=>`<button type="button" class="tgb" data-pg="${g}">${n}</button>`).join('')}</div></div>`:''}
+  ${G.length?`<div class="tgame"><b>${IC_GAME} ${t.age<3?'لما يكبر: يتمرّن على نفس المهارة في جنينة نبتة':'يتمرّن عليها في جنينة نبتة ببلاش'}</b>${t.age<3?`<small class="agen">اللعبة الحقيقية دي للصغيرين (${ageTxt(t)})، لكن ألعاب جنينة نبتة الرقمية لسن ٣ إلى ٦ سنين، فهي لما يكبر.</small>`:''}<div>${G.map(([g,ic,n])=>`<button type="button" class="tgb" data-pg="${g}">${n}</button>`).join('')}</div></div>`:''}
   ${rel.length?`<div class="rel"><h4>ألعاب في نفس الحوض</h4><div class="row">${rel.map(x=>`<button type="button" class="mini" data-open="${x.id}" style="${vars(x.cat)}"><img src="${th(x)}" alt="" loading="lazy"><span>${x.n}</span></button>`).join('')}</div></div>`:''}</div></div>`;
  $('#prodFoot').innerHTML=`<span class="pr">${priceTxt(t)}</span><span class="acts"><button class="fav ${favs[t.id]?'on':''}" type="button" data-fav="${t.id}" aria-label="مفضلة">${favs[t.id]?IC_HEART:IC_HEART_O}</button>${t.out?'<span>خلصت مؤقتاً</span>':`<button class="btn p" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ أضف للسلة'}</button>`}</span>`;
  pp.dataset.id=t.id;closeDrawers();pp.classList.add('on');pp.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('#prodBody').scrollTop=0;
@@ -951,7 +952,7 @@ const GIFTS=[
  [IC_GIFT,'هدية السبوع وأول سنة','من الولادة','#d6457a','#ffe3ee',['pianomat','rattles','balls','babyphone']],
  [IC_GIFT,'هدية سنة ونص لسنتين','من سنة ونص','#d9661a','#ffe9d6',['spinner','octopus','fruitapple','animalpuzzle']],
  [IC_GIFT,'هدية ٣ سنين','٣ سنين','#0a9496','#dcf3f1',['kitchen','eggs','dino','magboard']],
- [IC_GIFT,'هدية ٤ لـ ٦ سنين','٤ لـ ٦ سنين','#1f8fd6','#e0f1ff',['gearblocks','takeapart','boxing','markers']]];
+ [IC_GIFT,'هدية ٤ إلى ٦ سنين','٤ إلى ٦ سنين','#1f8fd6','#e0f1ff',['gearblocks','takeapart','boxing','markers']]];
 function gifts(){$('#gfg').innerHTML=GIFTS.map(([ic,n,ag,c,cs,ids],k)=>{const L=ids.map(i=>byId[i]).filter(t=>t&&!t.out);if(!L.length)return'';const all=L.every(t=>cart[t.id]);
  return `<article class="gf" style="--c:${c};--c-soft:${cs}"><div class="col">${L.slice(0,4).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}<span class="bow" aria-hidden="true">${ic}</span></div>
  <div class="bd"><span class="ag">${ag} · ${AR(L.length)} ألعاب</span><b>${n}</b><ul>${L.map(t=>`<li><button type="button" class="lk" data-open="${t.id}">${t.n}</button></li>`).join('')}</ul>
