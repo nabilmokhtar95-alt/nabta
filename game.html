@@ -3630,7 +3630,7 @@ function bubDraw(c){
 /* ---------- simon ---------- */
 let SM=null;
 const SMC=[{c:'#ef3b3b',f:262,n:'الأحمر'},{c:'#ffc93c',f:330,n:'الأصفر'},{c:'#43b54a',f:392,n:'الأخضر'},{c:'#2f8ff0',f:523,n:'الأزرق'}];
-function startSimon(){const lv=glv('simon');SM={seq:[],target:[4,5,6,7,8][lv-1],miss:0,inp:0,busy:true};Q={id:'simon',n:0,total:SM.target,miss:0,say:'نسمع اللحن ونعيده'};
+function startSimon(){LVLSTREAK=0;LVLHOLD=false;const lv=glv('simon');SM={seq:[],target:[4,5,6,7,8][lv-1],miss:0,inp:0,busy:true};Q={id:'simon',n:0,total:SM.target,miss:0,say:'نسمع اللحن ونعيده'};
   $('#stageIn').innerHTML=`<div class="qrow"><div class="q" id="smq">نسمع ونتفرج 👀</div>${sayBtn}</div><div class="simon">${SMC.map((s,i)=>`<button class="smb" data-sm="${i}" style="--c:${s.c}" aria-label="${s.n}"><span class="emo">🌸</span></button>`).join('')}</div><div class="how">نبتة هتنوّر الوردات بالترتيب، وبعدين نلمسهم بنفس الترتيب</div>`;
   speak('يلا نسمع اللحن ونعيده');$('#stage .simon').addEventListener('pointerdown',smTap);
   for(let i=0;i<[1,1,2,2,2][lv-1];i++)SM.seq.push(Math.floor(Math.random()*4));
@@ -3643,7 +3643,7 @@ function smTap(e){const b=e.target.closest('[data-sm]');if(!b||!SM||SM.busy)retu
   if(i===SM.seq[SM.inp]){SM.inp++;if(SM.inp===SM.seq.length){SM.busy=true;burst(center(b),['#ffe066','#fff'],12);
       if(SM.seq.length>=SM.target){const st=SM.miss===0?3:SM.miss<=1?2:1,m=SM.miss;SM=null;setTimeout(()=>finishGame('simon',st,12+st*5,m?'غلطنا '+ar(m)+' مرات بس':'ودن موسيقية! 🎵'),600)}
       else{say(rnd(['برافو! 🎵','صح! 🎶','تحفة!']));setTimeout(smNext,900)}}}
-  else{SM.miss++;SND.no();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);
+  else{SM.miss++;if(SM.miss>=2)LVLHOLD=true;SND.nope();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400);say('قربنا! نسمعه تاني 💪');
     if(SM.miss>=3){const len=SM.seq.length-1,st=len>=Math.ceil(SM.target/2)?1:0;SM=null;setTimeout(()=>finishGame('simon',st,6+len*2,'وصلنا للحن فيه '+ar(len)+' نغمات'),500)}
     else{SM.inp=0;SM.busy=true;$('#smq').textContent='نسمعه تاني 👂';setTimeout(smPlay,700)}}}
 let BD=null,FS=null;
@@ -5128,12 +5128,13 @@ const DOTS=[{n:'نجمة',e:'⭐',c:'#ffd23f',p:[[50,6],[61,38],[95,38],[67,58],
  {n:'مركب',e:'⛵',c:'#2f8ff0',p:[[10,65],[90,65],[75,88],[25,88]]},
  {n:'ماسة',e:'💎',c:'#8d5ad8',p:[[50,8],[88,40],[50,92],[12,40]]}];
 let DT=null;
-function startDots(){Q={id:'dots',n:0,total:3,miss:0};DT={};dotsNext()}
+function startDots(){LVLSTREAK=0;LVLHOLD=false;Q={id:'dots',n:0,total:3,miss:0};DT={};dotsNext()}
 function dotsNext(){Q.n++;qprog();const L=glv('dots'),pool=DOTS.filter(d=>d.p.length<=[5,6,8,9,10][L-1]),d=deal('dt',pool.length?pool:DOTS);
  DT={d,i:0,busy:false};Q.say='نوصّل النقط بالترتيب من ١';
  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نوصّل النقط بالترتيب ✏️</div>${sayBtn}</div><svg class="dots" id="dotsv" viewBox="-6 -6 112 112"><polyline id="dline" points="" fill="none" stroke="#0faeb0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${d.p.map((q,i)=>`<g data-dot="${i}" class="dt ${i===0?'nx':''}"><circle cx="${q[0]}" cy="${q[1]}" r="6.2"/><text x="${q[0]}" y="${q[1]+2.4}" text-anchor="middle">${ar(i+1)}</text></g>`).join('')}</svg><div class="how">نلمس رقم ١ وبعده ٢ وبعده ٣… لحد ما الشكل يكمل</div>`;speak(Q.say)}
 function dotTap(g){if(!DT||DT.busy)return;const i=+g.dataset.dot,d=DT.d;
- if(i!==DT.i){Q.miss++;SND.no();g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),400);return}
+ if(i!==DT.i){Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;SND.nope();g.classList.add('bad');setTimeout(()=>g.classList.remove('bad'),400);return}
+ LVLSTREAK=0;
  SND.pop();g.classList.remove('nx');g.classList.add('done');DT.i++;const pts=d.p.slice(0,DT.i);if(DT.i===d.p.length)pts.push(d.p[0]);
  $('#dline').setAttribute('points',pts.map(q=>q.join(',')).join(' '));const nx=document.querySelector(`[data-dot="${DT.i}"]`);if(nx)nx.classList.add('nx');
  if(DT.i===d.p.length){DT.busy=true;const sv=$('#dotsv');sv.insertAdjacentHTML('afterbegin',`<polygon points="${d.p.map(q=>q.join(',')).join(' ')}" fill="${d.c}" opacity=".55" class="dfill"/>`);
@@ -5142,16 +5143,16 @@ function dotTap(g){if(!DT||DT.busy)return;const i=+g.dataset.dot,d=DT.d;
 
 /* ---------- spot the difference ---------- */
 let SP=null;
-function startSpot(){Q={id:'spot',n:0,total:3,miss:0};SP={};spotNext()}
+function startSpot(){LVLSTREAK=0;LVLHOLD=false;Q={id:'spot',n:0,total:3,miss:0};SP={};spotNext()}
 function spotNext(){Q.n++;qprog();const L=glv('spot'),n=[3,3,4,4,4][L-1],k=[1,2,2,3,3][L-1],pool=shuffle(MEMO.slice()),a=Array.from({length:n*n},()=>rnd(pool.slice(0,8)));
  const diff=shuffle([...Array(n*n).keys()]).slice(0,k),b=a.slice();diff.forEach(i=>{let e;do{e=rnd(pool)}while(e===a[i]);b[i]=e});
  SP={diff:new Set(diff),found:new Set(),busy:false};Q.say='فين '+(k>1?ar(k)+' اختلافات':'الاختلاف')+' بين الصورتين؟';
  const grid=(arr,act)=>`<div class="spg" style="--n:${n}">${arr.map((e,i)=>`<${act?'button':'span'} class="spc" ${act?`data-sp="${i}"`:''}>${e}</${act?'button':'span'}>`).join('')}</div>`;
  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div><div class="spw"><div><small>الصورة الأولى</small>${grid(a)}</div><div><small>نلمس الاختلاف هنا 👇</small>${grid(b,true)}</div></div><div class="how" id="spl">لقينا ٠ من ${ar(k)}</div>`;speak(Q.say)}
 function spotTap(c){if(!SP||SP.busy)return;const i=+c.dataset.sp;if(SP.found.has(i))return;
- if(SP.diff.has(i)){SP.found.add(i);c.classList.add('ok');SND.pop();burst(center(c),['#ffe066','#7ad35b'],10);$('#spl').textContent='لقينا '+ar(SP.found.size)+' من '+ar(SP.diff.size);
+ if(SP.diff.has(i)){LVLSTREAK=0;SP.found.add(i);c.classList.add('ok');SND.pop();burst(center(c),['#ffe066','#7ad35b'],10);$('#spl').textContent='لقينا '+ar(SP.found.size)+' من '+ar(SP.diff.size);
   if(SP.found.size===SP.diff.size){SP.busy=true;SND.harvest();speak('عين صقر!');setTimeout(()=>{if(!SP)return;if(Q.n>=Q.total){const st=Q.miss===0?3:Q.miss<=2?2:1;SP=null;finishGame('spot',st,12+st*5,Q.miss?'غلطنا '+ar(Q.miss)+' مرات بس':'عين صقر! 🦅')}else spotNext()},1100)}}
- else{Q.miss++;SND.no();c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400)}}
+ else{Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;SND.nope();c.classList.add('bad');setTimeout(()=>c.classList.remove('bad'),400)}}
 
 /* ---------- I spy ---------- */
 function ispyNext(){const L=glv('ispy'),n=[12,16,20,25,30][L-1],cols=n<=12?4:n<=20?5:6,pool=shuffle(MEMO.slice()),tg=pool[0],others=pool.slice(1,Math.min(pool.length,[5,7,9,12,14][L-1]));
@@ -5160,7 +5161,7 @@ function ispyNext(){const L=glv('ispy'),n=[12,16,20,25,30][L-1],cols=n<=12?4:n<=
 
 /* ---------- tic tac toe ---------- */
 let XO=null;const XL=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function startXO(){Q={id:'xo',n:0,total:3,miss:0,win:0};XO={};xoNext()}
+function startXO(){LVLSTREAK=0;LVLHOLD=false;Q={id:'xo',n:0,total:3,miss:0,win:0};XO={};xoNext()}
 function xoNext(){Q.n++;qprog();XO={b:Array(9).fill(''),busy:false,me:'🌸',ai:'🌱'};Q.say='إحنا الوردة وبنلعب الأول';
  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">إكس أو مع نبتة · دور ${ar(Q.n)} من ${ar(Q.total)}</div>${sayBtn}</div><div class="xo">${XO.b.map((_,i)=>`<button class="xoc" data-xo="${i}" aria-label="خانة ${ar(i+1)}"></button>`).join('')}</div><div class="how" id="xoh">إحنا 🌸 ونبتة 🌱. أول واحد يعمل ٣ ورا بعض يكسب</div>`;speak(Q.say)}
 const xoWin=(b,p)=>XL.some(l=>l.every(i=>b[i]===p));
@@ -5170,7 +5171,7 @@ function xoAI(){const b=XO.b,L=glv('xo'),free=b.map((v,i)=>v?-1:i).filter(i=>i>=
 function xoTap(c){if(!XO||XO.busy)return;const i=+c.dataset.xo;if(XO.b[i])return;audio();
  const put=(j,p)=>{XO.b[j]=p;const el=document.querySelector(`[data-xo="${j}"]`);el.textContent=p;el.classList.add('on')};
  put(i,XO.me);SND.pop();
- const end=r=>{XO.busy=true;if(r==='w'){Q.win++;SND.harvest();burst(center($('.xo')),['#ff9ec0','#ffe066'],24);speak('كسبنا!')}else if(r==='l'){SND.no();speak('نبتة كسبت المرة دي')}else speak('تعادل!');
+ const end=r=>{XO.busy=true;if(r==='w'){Q.win++;SND.harvest();burst(center($('.xo')),['#ff9ec0','#ffe066'],24);speak('كسبنا!')}else if(r==='l'){SND.nope();speak('نبتة كسبت المرة دي')}else speak('تعادل!');
   $('#xoh').textContent=r==='w'?'كسبنا! 🎉':r==='l'?'نبتة كسبت المرة دي 🌱':'تعادل 🤝';
   setTimeout(()=>{if(!XO)return;if(Q.n>=Q.total){const st=Q.win>=2?3:Q.win===1?2:1;XO=null;finishGame('xo',st,10+Q.win*8,'كسبنا '+ar(Q.win)+' من '+ar(Q.total))}else xoNext()},1500)};
  if(xoWin(XO.b,XO.me))return end('w');if(XO.b.every(Boolean))return end('d');
@@ -5178,7 +5179,7 @@ function xoTap(c){if(!XO||XO.busy)return;const i=+c.dataset.xo;if(XO.b[i])return
 
 /* ---------- balloon pop ---------- */
 let BL=null;
-function startBalloons(){Q={id:'balloons',n:1,total:1,miss:0};const L=glv('balloons'),cols=shuffle(CLRS.slice()).slice(0,[3,3,4,5,5][L-1]),tg=cols[0];
+function startBalloons(){LVLSTREAK=0;LVLHOLD=false;Q={id:'balloons',n:1,total:1,miss:0};const L=glv('balloons'),cols=shuffle(CLRS.slice()).slice(0,[3,3,4,5,5][L-1]),tg=cols[0];
  BL={tg,cols,score:0,need:[8,10,12,14,16][L-1],t:30,sp:[.12,.14,.16,.19,.22][L-1],items:[],next:0,last:performance.now()};Q.say='نفرقع البلالين اللي لونها '+tg.name.replace(/^ال/,'');
  $('#stageIn').innerHTML=`<div class="qrow"><div class="q">نفرقع البلالين</div><span class="fsw" style="--c:${tg.hex}"></span>${sayBtn}</div><div class="blhud"><span id="blS">🎈 ٠ من ${ar(BL.need)}</span><span id="blT">⏱ ٣٠</span></div><div class="bsky" id="bsky"></div><div class="how">نلمس البلالين اللي بنفس اللون بس</div>`;speak(Q.say);
  const me=BL;const step=t=>{if(BL!==me||!$('#bsky'))return;const dt=Math.min(.05,(t-me.last)/1000);me.last=t;me.t-=dt;me.next-=dt;const sky=$('#bsky');
@@ -5187,8 +5188,8 @@ function startBalloons(){Q={id:'balloons',n:1,total:1,miss:0};const L=glv('ballo
   $('#blT').textContent='⏱ '+ar(Math.max(0,Math.ceil(me.t)));
   if(me.t<=0||me.score>=me.need){const st=me.score>=me.need?(Q.miss===0?3:Q.miss<=3?2:1):me.score>=me.need/2?1:0;BL=null;finishGame('balloons',st,6+me.score*2,'فرقعنا '+ar(me.score)+' بلونة');return}
   requestAnimationFrame(step)};requestAnimationFrame(step)}
-function blTap(b){if(!BL||b.classList.contains('pop'))return;audio();if(b.dataset.ok==='1'){BL.score++;SND.pop();burst(center(b),[BL.tg.hex,'#fff'],10);b.classList.add('pop');setTimeout(()=>b.remove(),250);$('#blS').textContent='🎈 '+ar(BL.score)+' من '+ar(BL.need)}
- else{Q.miss++;SND.no();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}}
+function blTap(b){if(!BL||b.classList.contains('pop'))return;audio();if(b.dataset.ok==='1'){LVLSTREAK=0;BL.score++;SND.pop();burst(center(b),[BL.tg.hex,'#fff'],10);b.classList.add('pop');setTimeout(()=>b.remove(),250);$('#blS').textContent='🎈 '+ar(BL.score)+' من '+ar(BL.need)}
+ else{Q.miss++;if(++LVLSTREAK>=2)LVLHOLD=true;SND.nope();b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),400)}}
 
 /* =================== ILLUSTRATED SCENES =================== */
 const SCN_SVG={
