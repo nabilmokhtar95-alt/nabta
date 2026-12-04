@@ -1,5 +1,10 @@
 // حواديت نبتة: لإضافة حدوتة جديدة، ارفع الفيديو والصورة في videos/ وضيف سطر هنا.
 window.STORIES=[
+ {title:"نبتة الصغيرة",dur:"دقيقة",video:"videos/toto-1.mp4",poster:"videos/toto-1.webp"},
+ {title:"توتو وزيزو والوردة الحمرا",dur:"دقيقة",video:"videos/toto-2.mp4",poster:"videos/toto-2.webp"},
+ {title:"توتو وزيزو والتفاح والصاحب",dur:"دقيقة",video:"videos/toto-3.mp4",poster:"videos/toto-3.webp"},
+ {title:"توتو الصغير",dur:"دقيقة",video:"videos/toto-4.mp4",poster:"videos/toto-4.webp"},
+ {title:"توتو وزيزو والكشافات الصغيرة",dur:"دقيقة",video:"videos/toto-5.mp4",poster:"videos/toto-5.webp"},
  {title:"توتو وزيزو ولعبة السباق",dur:"دقيقة",video:"videos/toto-6.mp4",poster:"videos/toto-6.webp"},
  {title:"توتو وزيزو وجردل الأشكال",dur:"دقيقة",video:"videos/toto-7.mp4",poster:"videos/toto-7.webp"},
  {title:"توتو وزيزو ومكعبات البناء",dur:"دقيقة",video:"videos/toto-8.mp4",poster:"videos/toto-8.webp"},
