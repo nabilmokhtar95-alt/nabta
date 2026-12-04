@@ -1683,6 +1683,10 @@ body:not(.gpar) #scrim .card.lock[data-seed]{display:none}
 #kgGift{left:auto!important;right:62px!important;top:12px!important;font-size:34px!important}
 .pemo{font-size:30px;line-height:1}.pet .pb .pemo{font-size:30px}.kgtask .pemo{font-size:34px}
 
+
+.btn.nxt{position:relative;overflow:hidden;font-size:30px;padding:12px 36px;min-width:230px}
+.btn.nxt .enbar{position:absolute;left:0;bottom:0;height:6px;width:100%;background:rgba(255,255,255,.75);transform-origin:right;animation:enbar 8s linear forwards}
+@keyframes enbar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 /* ===== R50 organised garden ===== */
 body.ng #kg .yard,body.ng #kg .kgbar,body.ng #kg .zalb{display:none!important}
 #gGame{position:absolute;inset:0}#gGame canvas{display:block}
@@ -2487,7 +2491,7 @@ function say(txt,hold){
   const b=$('#bubble');if(txt===lastSay&&!hold)return;lastSay=txt;
   b.textContent=txt;b.classList.remove('say');void b.offsetWidth;b.classList.add('say');
   sayUntil=Date.now()+(hold||4500);talkUntil=Date.now()+Math.min(1800,txt.length*45);
-  if(view==='garden'&&!overlayOn&&txt&&!$('#scrim').classList.contains('open'))speak(txt);
+  if(txt&&((view==='garden'&&!overlayOn&&!$('#scrim').classList.contains('open'))||(view==='play'&&curGame&&!overlayOn)))speak(txt);
 }
 function center(el){const b=el.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2}}
 function toast(el,txt){const c=center(el),f=document.createElement('div');f.className='float';f.textContent=txt;f.style.left=(c.x-30)+'px';f.style.top=(c.y-30)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1200)}
@@ -2567,7 +2571,7 @@ function tapPlot(i){
   if(i>=plotsFor(S.level)){SND.no();say('الحوض ده بيتفتح في مستوى '+ar(i-2)+' 🔒');return}
   if(fertMode){
     fertMode=false;
-    if(pl&&pl.growth<1&&!pl.fert){pl.fert=true;S.fert--;SND.sun();say('السماد اتحط! 🧪 الـ'+P[pl.type].name+' هتكبر بسرعة');pop(el)}
+    if(pl&&pl.growth<1&&!pl.fert){pl.fert=true;S.fert--;SND.sun();say('السماد اتحط! 🧪 ال'+P[pl.type].name+' هتكبر بسرعة');pop(el)}
     else say('السماد بيتحط على نبتة لسه بتكبر 🌿');
     updateGardenTools();renderPlot(i);return;
   }
@@ -2804,7 +2808,7 @@ function petsTick(dt){
     const n=plotsFor(S.level),pl=S.plots.slice(0,n);
     if(p.d.id==='dog'){S.coins+=2;toast(p.el,'+٢ 🪙');SND.coin();p.cd=40;updateTop();say('🐶 كلبوب لقى عملتين في الجنينة!')}
     else if(p.d.id==='cat'){const i=pl.findIndex(x=>x&&x.bug);if(i>=0){S.plots[i].bug=false;S.stats.bugs++;quest('bug');renderPlot(i);toast(plotEls[i].el,'🐱');SND.bug();say('🐱 قطقوطة طردت الدودة!');p.cd=25}else p.cd=5}
-    else if(p.d.id==='bunny'){const i=pl.findIndex(x=>x&&x.growth<1&&x.water<=.2);if(i>=0){waterPlot(i,true);toast(plotEls[i].el,'🐰💧');say('🐰 أرنوب سقى الـ'+P[S.plots[i].type].name+'!');p.cd=30}else p.cd=5}
+    else if(p.d.id==='bunny'){const i=pl.findIndex(x=>x&&x.growth<1&&x.water<=.2);if(i>=0){waterPlot(i,true);toast(plotEls[i].el,'🐰💧');say('🐰 أرنوب سقى ال'+P[S.plots[i].type].name+'!');p.cd=30}else p.cd=5}
   }
 }
 $('#decor').addEventListener('click',e=>{const b=e.target.closest('[data-pet]');if(!b)return;audio();const p=PETS.find(x=>x.el===b);if(!p)return;
@@ -2926,10 +2930,10 @@ function sim(dt,live){
     if(pl.water>0){
       pl.growth=Math.min(1,pl.growth+dt/P[pl.type].time*boost*(pl.fert?2:1));
       pl.water=Math.max(0,pl.water-dt/wDur);
-      if(pl.growth>=1){pl.water=0;if(live&&view==='garden'){SND.ready();say('الـ'+P[pl.type].name+' جاهزة للحصاد! 🧺');if(plotEls[i].el.offsetParent)burst(center(plotEls[i].el),['#fff3a0','#ffffff'],12)}}
-      else if(live&&pl.water===0)say('الـ'+P[pl.type].name+' عطشانة! 💧');
+      if(pl.growth>=1){pl.water=0;if(live&&view==='garden'){SND.ready();say('ال'+P[pl.type].name+' جاهزة للحصاد! 🧺');if(plotEls[i].el.offsetParent)burst(center(plotEls[i].el),['#fff3a0','#ffffff'],12)}}
+      else if(live&&pl.water===0)say('ال'+P[pl.type].name+' عطشانة! 💧');
     }
-    if(live&&pl.growth>.1&&pl.growth<1&&Math.random()<dt/bugRate){pl.bug=true;say('يا خبر! دودة على الـ'+P[pl.type].name+' 🐛 لمسة عليها تمشيها')}
+    if(live&&pl.growth>.1&&pl.growth<1&&Math.random()<dt/bugRate){pl.bug=true;say('يا خبر! دودة على ال'+P[pl.type].name+' 🐛 لمسة عليها تمشيها')}
   }
 }
 function catchUp(){
@@ -2965,7 +2969,7 @@ try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 const VNORM=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[«»"'…!?؟،,.:\-–()]/g,' ').replace(/\s+/g,' ').trim();
 const VP={map:null,cur:null};
 try{fetch('voice/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){VP.map={};for(const k in j)VP.map[VNORM(k)]=j[k]}}).catch(()=>{})}catch(e){}
-let SPK={t:'',at:0};
+let SPK={t:'',at:0},ENX=0;
 function speak(t,force){if(S.voice===false||!t)return;const nw=Date.now();if(!force&&t===SPK.t&&nw-SPK.at<2500)return;SPK.t=t;SPK.at=nw;try{window.__spoken&&window.__spoken.push(t)}catch(e){}
   const f=VP.map&&VP.map[VNORM(t)];
   if(f){try{speechSynthesis.cancel()}catch(e){}try{if(VP.cur){VP.cur.pause();VP.cur=null}const au=new Audio('voice/'+f);au.volume=1;VP.cur=au;au.play().catch(()=>{VP.cur=null;speakTTS(t)})}catch(e){speakTTS(t)}return}
@@ -3123,8 +3127,9 @@ function renderHub(){
   <div class="hrib" style="--c:${cc[3]}">${cc[1]} ألعاب ${cc[2]}</div><div class="hub kgrid" style="--c:${cc[3]}">${GAMES.filter(g=>g.cat===cur).map((g,ix)=>`<button class="gcard ${g.id===dg&&dgOn?'daily':''}" data-game="${g.id}" style="--bg:${g.bg};--gc:${cc[3]}" aria-label="${g.name}">${g.id===dg&&dgOn?'<span class="dly">🎯 ×٢</span>':S.gst[g.id]==null?'<span class="new"></span>':''}${sceneCard(g,ix)}<span class="lbl"><span class="nm">${g.name}</span><span class="gs">${starRow(S.gst[g.id]||0)}</span></span></button>`).join('')}</div>`;
   updateTop();
 }
+function stopVoice(){try{if(VP.cur){VP.cur.pause();VP.cur=null}}catch(e){}try{speechSynthesis.cancel()}catch(e){}SPK.t=''}
 function openGame(id,skip){
-  stopArcade();const g=GAMES.find(x=>x.id===id);curGame=g;Q=null;try{$('#v-play').scrollTop=0}catch(e){}
+  clearTimeout(ENX);stopVoice();stopArcade();const g=GAMES.find(x=>x.id===id);curGame=g;Q=null;try{$('#v-play').scrollTop=0}catch(e){}
   $('#playWrap').innerHTML=`<div class="gtop" style="--c:${gcol(g)}"><button class="round" data-back aria-label="رجوع للألعاب">→</button><div class="gt"><h3>${g.icon} ${g.name}</h3><small>${g.skill}</small></div><div class="qprog" id="qprog"></div><button class="round tutb" data-tut aria-label="إزاي نلعب">؟</button></div><div class="stage scn" id="stage" style="--scn:${SCN[g.cat]||SCN.learn};--c:${gcol(g)}"><canvas id="scnCv"></canvas><div id="stageIn"></div></div>`;
   LK=null;PZ=null;SM=null;BD=null;FS=null;TR=null;FD=null;MZ=null;PT=null;DT=SP=XO=BL=null;document.body.classList.add('ingame');startScene();if(!skip&&HOWTO[id]&&!(S.tut||{})[id]){showTut(g);return}launchGame(g);
 }
@@ -3135,7 +3140,7 @@ $('#v-play').addEventListener('click',e=>{
   if(t.closest('[data-tutx]')){audio();SND.pop();tutOvClose();return}
   if(t.closest('[data-tut]')){audio();SND.pop();if($('#stage .tut.k')&&!$('#tutOv'))return;showTutOv(curGame);return}
   if(t.closest('[data-plangift]')){audio();planGift();return}
-  if(t.closest('[data-back]')){audio();SND.tap();LK=null;PZ=null;BD=null;FS=null;DT=SP=XO=BL=null;renderHub();return}
+  if(t.closest('[data-back]')){clearTimeout(ENX);stopVoice();audio();SND.tap();LK=null;PZ=null;BD=null;FS=null;DT=SP=XO=BL=null;renderHub();return}
   const hc=t.closest('[data-hcat]');if(hc){audio();SND.tap();S.hcat=hc.dataset.hcat;save();renderHub();return}
   const gm=t.closest('[data-game]');if(gm){audio();SND.pop();const gg=GAMES.find(x=>x.id===gm.dataset.game);if(gg&&gg.cat!==S.hcat){S.hcat=gg.cat}openGame(gm.dataset.game);return}
   const sz=t.closest('[data-sz]');if(sz){audio();sortTap(sz);return}
@@ -3171,10 +3176,10 @@ function finishGame(id,stars,coins,extra){
    <div class="bigstars">${[1,2,3].map(n=>`<span class="${n<=stars?'':'off'}" style="animation-delay:${n*.2}s">⭐</span>`).join('')}</div>
    ${(()=>{const fr=(S.zoo||[]).filter(z=>ZI(z.e));if(!fr.length)return"";const f=rnd(fr);return `<div class="efr"><img src="${ZI(f.e,stars?'happy':'hungry')}" alt=""><b>${stars?f.n+' فرحان بيك!':f.n+' بيقولك: نحاول تاني!'}</b></div>`})()}
    <div class="ecoin">🪙 +${ar(coins)}</div>
-   <div class="gbtns kbt"><button class="btn big again" data-game="${id}">🔁 تاني</button><button class="btn big ghost home" data-back>🎮 الألعاب</button></div>
-   ${dmsg||lvMsg||unl.length?`<ul class="endl">${dmsg}${lvMsg}${unl.map(n=>`<li>🎁 اتفتح في الدولاب: ${n}</li>`).join('')}</ul>`:''}
-   ${stars>=2&&Math.random()<.6?toyPromo(id):''}`;
+   <div class="gbtns kbt"><button class="btn big red again nxt" data-game="${id}">${stars>=1?'▶ المستوى الجاي':'🔁 نجرّب تاني'}<i class="enbar"></i></button><button class="btn big ghost home" data-back>🎮 الألعاب</button></div>
+   ${dmsg||lvMsg||unl.length?`<ul class="endl">${dmsg}${lvMsg}${unl.map(n=>`<li>🎁 اتفتح في الدولاب: ${n}</li>`).join('')}</ul>`:''}`;
   if(stars)SND.level();else SND.no();confetti(stars*40);updateTop();save();
+  clearTimeout(ENX);ENX=setTimeout(()=>{ENX=0;const bt=document.querySelector('#stage .again');if(view==='play'&&curGame&&curGame.id===id&&bt&&!overlayOn)bt.click()},8000);
   say(stars===3?'٣ نجوم! إحنا أبطال 🏆':stars?'برافو! نقدر نجيب نجوم أكتر 💪':'مش مشكلة، نجرب تاني 🌱');
 }
 /* quizzes */
@@ -3251,9 +3256,9 @@ const QGEN={
  },
  ispy(){ispyNext()},
  home(){const no=pickL([2,3,3,4,4]),p=deal('hm',HOMES),o=shuffle(HOMES.filter(x=>x[3]!==p[3])).slice(0,no-1);
-  QB('الـ'+p[1]+' بيعيش فين؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[3],'mid')+`<small>${x[2]}</small>`,ok:x===p,c:'opb'})))},
+  QB('ال'+p[1]+' '+GF(p[1],'بيعيش','بتعيش')+' فين؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[3],'mid')+`<small>${x[2]}</small>`,ok:x===p,c:'opb'})))},
  food(){const no=pickL([2,3,3,4,4]),p=deal('fd',FOODS),o=shuffle(FOODS.filter(x=>x[2]!==p[2])).slice(0,no-1);
-  QB('الـ'+p[1]+' بياكل إيه؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[2],'mid'),ok:x===p})))},
+  QB('ال'+p[1]+' بياكل إيه؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[2],'mid'),ok:x===p})))},
  jobs(){const no=pickL([2,3,3,4,4]),p=deal('jb',JOBS),o=shuffle(JOBS.filter(x=>x!==p)).slice(0,no-1);
   QB(p[1]+' بيستخدم إيه؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[2],'mid'),ok:x===p})))},
  weather(){const no=pickL([2,2,3,3,4]),p=deal('wt',WEATH),o=shuffle(WEATH.filter(x=>x!==p)).slice(0,no-1);
@@ -3268,7 +3273,7 @@ const QGEN={
  daynight(){const p=deal('dn',DAYNIGHT);
   QB('ده بيحصل امتى؟',emo(p[0],'big')+`<div class="cap2">${p[1]}</div>`,[{k:'نهار',h:emo('☀️','mid')+'<small>بالنهار</small>',ok:p[2]==='d',c:'opb'},{k:'ليل',h:emo('🌙','mid')+'<small>بالليل</small>',ok:p[2]==='n',c:'opb'}])},
  transport(){const no=pickL([2,3,3,3,4]),p=deal('tr',TRANS),o=shuffle(TRANS.filter(x=>x[3]!==p[3])).filter((x,i,a)=>a.findIndex(y=>y[3]===x[3])===i).slice(0,no-1);
-  QB('الـ'+p[1]+' بتمشي فين؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[3],'mid')+`<small>${x[2]}</small>`,ok:x===p,c:'opb'})))},
+  QB('ال'+p[1]+' '+GF(p[1],'بيمشي','بتمشي')+' فين؟',emo(p[0],'big'),[p,...o].map(x=>({k:x[2],h:emo(x[3],'mid')+`<small>${x[2]}</small>`,ok:x===p,c:'opb'})))},
  nextnum(){const L=glv('nextnum'),step=L>=5?2:1,len=L<=2?4:5,max=[6,9,12,15,20][L-1],a=1+Math.floor(Math.random()*Math.max(1,max-len*step)),seq=Array.from({length:len},(_,i)=>a+i*step),hole=L<=1?len-1:Math.floor(Math.random()*len),ans=seq[hole];
   const opts=[...new Set([ans,ans+step,ans-step,ans+1,ans+2,ans-1].filter(x=>x>0))].slice(0,pickL([3,3,3,4,4]));
   Q.say='إيه الرقم الناقص؟';
@@ -3278,7 +3283,7 @@ const QGEN={
   Q.say='فين حرف '+L0+'؟ زي '+w.w;
   $('#stageIn').innerHTML=`<div class="qrow"><div class="q">فين حرف «${L0}»؟</div>${sayBtn}</div><div class="bigart">${emo(w.e,'big')}<div class="cap2"><b>${L0}</b>${w.w.slice(1)}</div></div><div class="answers">${shuffle(opts).map(l=>`<button class="ans letter" data-a="${l}" data-ok="${l===L0?1:0}">${l}</button>`).join('')}</div>`},
  shapesreal(){const no=pickL([2,3,3,4,4]),p=deal('sr',SREAL),o=shuffle(SHAPES.filter(s=>s.id!==p[2])).slice(0,no-1),sh=SHAPES.find(s=>s.id===p[2]),col=rnd(CLRS).hex;
-  QB('الـ'+p[1]+' شكلها إيه؟',emo(p[0],'big'),[sh,...o].map(x=>({k:x.n,h:shapeSVG(x.id,col),ok:x===sh,c:'shp'})))},
+  QB('ال'+p[1]+' '+GF(p[1],'شكله','شكلها')+' إيه؟',emo(p[0],'big'),[sh,...o].map(x=>({k:x.n,h:shapeSVG(x.id,col),ok:x===sh,c:'shp'})))},
  colormix(){const no=pickL([2,3,3,4,4]),p=deal('cm',CMIX),res=clr(p[2]),o=shuffle(CLRS.filter(c=>c.id!==p[2]&&c.id!==p[0]&&c.id!==p[1])).slice(0,no-1);
   Q.say=clr(p[0]).name+' مع '+clr(p[1]).name+' يطلعوا أنهي لون؟';
   $('#stageIn').innerHTML=`<div class="qrow"><div class="q">لو خلطنا اللونين… يطلع إيه؟</div>${sayBtn}</div><div class="mixrow"><span class="splat" style="--c:${clr(p[0]).hex}"></span><b>+</b><span class="splat" style="--c:${clr(p[1]).hex}"></span><b>=</b><span class="splat q">؟</span></div><div class="answers">${shuffle([res,...o]).map(c=>`<button class="ans bal" data-a="${c.id}" data-ok="${c===res?1:0}" aria-label="${c.name}"><span class="splat sm" style="--c:${c.hex}"></span></button>`).join('')}</div>`},
@@ -4140,7 +4145,7 @@ const TOYS=[
  {id:'rattles',isNew:1,n:'شخاليل سوفت بأشكال حيوانات',en:'Soft Animal Rattles',img:'rattles',age:'من الولادة',sk:['السمع','الحواس','مسكة الإيد'],d:'شخاليل قماش طرية بأشكال حيوانات، بتعمل صوت زمارة، وفي منها فيها سلوفان بيعمل صوت زي الكيس. بتلفت انتباه البيبي.'},
  {id:'spinner',isNew:1,n:'سبينر نحلة ودعسوقة وفراشة',en:'Spin Fun · 3 pcs',img:'spinner',age:'من سنة ونص',sk:['تآزر العين واليد','الألوان'],d:'٣ قطع سبينر حجم كبير: نحلة 🐝 ودعسوقة 🐞 وفراشة 🦋. الطفل يلفّها بإيده ويتابعها وهي بتلف.'},
  {id:'kitchen',isNew:1,n:'المطبخ التفاعلي ٣٥ قطعة',en:'Home Kitchen Playset',img:'kitchen',age:'من سنتين',sk:['الخيال','التقليد','الكلام'],d:'بوتاجاز بنور وأصوات طبخ، حنفية بتنزّل مية حقيقية، فرن، تلاجة، أطباق، أواني، خضار وحلويات 🎂. ارتفاع ٣٦ سم وعرض ٣١ سم.'},
- {id:'cars30',isNew:1,n:'بوكس الـ٣٠ عربية معدن',en:'Pull-back Metal Cars · 30 pcs',img:'cars30',age:'٣+',sk:['الحركة','الألوان','العدّ'],d:'٣٠ عربية معدن بسحب خلفي بألوان وموديلات متنوعة. كل عربية بتجري بسرعة أول ما تسحبها لورا وتسيبها.'},
+ {id:'cars30',isNew:1,n:'بوكس ال٣٠ عربية معدن',en:'Pull-back Metal Cars · 30 pcs',img:'cars30',age:'٣+',sk:['الحركة','الألوان','العدّ'],d:'٣٠ عربية معدن بسحب خلفي بألوان وموديلات متنوعة. كل عربية بتجري بسرعة أول ما تسحبها لورا وتسيبها.'},
  {id:'eggs',isNew:1,n:'بيض تطابق الأشكال',en:'Shape Puzzle Eggs · 6 pcs',img:'eggs',age:'٣+',sk:['الأشكال','الألوان','تآزر العين واليد'],d:'٦ بيضات، كل بيضة نصين: نص فيه شكل هندسي والنص التاني مفرّغ، والطفل يطابقهم. بيتعلم الأشكال والألوان.'},
  {id:"balls",isNew:1,n:"كور سيليكون حسية ٦ قطع",en:"Sensory Silicone Balls · 6 pcs",img:"balls",age:"من الولادة",sk:["اللمس والإدراك", "تمييز الألوان", "عضلات الإيد"],d:"علبة ٦ كور سيليكون طرية وآمنة حتى لو الطفل حطها في بقه، ألوانها جذابة وفيها زمارة. تنفع في البانيو والشنطة والبيت، وبتستخدم كعضاضة."},
  {id:"babyphone",isNew:1,n:"موبايل وعضاضة البيبي (الفجلة)",en:"Baby Radish Phone & Teether",img:"babyphone",age:"من ٦ شهور",sk:["السمع", "الأرقام", "الحواس"],d:"موبايل على شكل فجلة بأزرار ملونة وأصوات، والأرنوب اللي فيه بينوّر، ومعاه العلاقة بتاعته. بيتستخدم كمان كعضاضة."},
@@ -4213,7 +4218,7 @@ function nabtaPhoto(){
   if(bi){const im=new Image();im.onload=()=>{const w=150,h=w*im.height/im.width;c.fillStyle='rgba(255,255,255,.9)';rr(c,W-w-40,18,w+24,h+16,20);c.fill();c.drawImage(im,W-w-28,26,w,h);done()};im.onerror=done;im.src=bi[1]}else done();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-toy]');if(!b)return;audio();openToy(b.dataset.toy)});
-const toyPromo=gid=>{const t=TOYM[GAME2TOY[gid]];return t?`<button class="toypromo" data-toy="${t.id}">${toyArt(t,'tp')}<span>بتحبوا اللعبة دي؟ جرّبوا كمان <b>${t.n}</b> من نبتة 🧸</span></button>`:''};
+const toyPromo=gid=>{const t=TOYM[GAME2TOY[gid]];return t?``:''};
 /* =================== PROFILE · DAILY GIFT · BADGES =================== */
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const today=()=>dkey(Date.now()),yday=()=>dkey(Date.now()-864e5);
@@ -4249,7 +4254,7 @@ const BADGES=[
  {id:'star',i:'⭐',n:'أول نجمة',d:'أول نجمة في المغامرة',t:()=>totalStars()>=1},
  {id:'boss',i:'💪',n:'بطل الوحوش',d:'هزمنا أول وحش كبير',t:()=>(S.lv[bossIdx(0)]||0)>0},
  {id:'world',i:'🗺️',n:'بطل العوالم',d:'خلصنا أول ٦ عوالم',t:()=>(S.lv[bossIdx(5)]||0)>0},
- {id:'world10',i:'💎',n:'أسطورة نبتة',d:'خلصنا الـ١٠ عوالم كلها',t:()=>(S.lv[bossIdx(9)]||0)>0},
+ {id:'world10',i:'💎',n:'أسطورة نبتة',d:'خلصنا ال١٠ عوالم كلها',t:()=>(S.lv[bossIdx(9)]||0)>0},
  {id:'ord10',i:'📦',n:'تاجر شاطر',d:'سلّمنا ١٠ طلبات للزباين',t:()=>(S.stats.orders||0)>=10},
  {id:'g10',i:'🎮',n:'حبيب الألعاب',d:'لعبنا ١٠ ألعاب',t:()=>(S.games||0)>=10},
  {id:'g3',i:'🌟',n:'نجوم الألعاب',d:'٣ نجوم في كل الألعاب',t:()=>GAMES.every(g=>(S.gst[g.id]||0)>=3)},
@@ -4932,7 +4937,7 @@ function claimWch(wi,need,btn){S.wch=S.wch||{};const key=wi+':'+need,lv=LEVELS.m
 /* =================== GARDEN: life cycle + bee =================== */
 const LIFE=[['🌰','بذرة','البذرة تحت التراب بتشرب مية وبتصحى'],['🌱','نبتة صغيرة','طلع لها جذر تحت وورقتين فوق'],['🌿','بتكبر','الورق بياخد نور الشمس ويعمل أكل للنبتة'],['🌸','وردة','الوردة بتجيب النحل، والنحل بيساعدها تعمل ثمرة'],['🍅','ثمرة','الثمرة فيها بذور جديدة نزرعها تاني!']];
 const lifeIdx=pl=>pl.growth>=1?4:pl.growth<.15?0:pl.growth<.45?1:pl.growth<.8?2:3;
-function lifeSay(pl){const k=lifeIdx(pl),l=LIFE[k],pct=Math.round(Math.min(1,pl.growth)*100);say(`${l[0]} الـ${P[pl.type].name} دلوقتي «${l[1]}» (${ar(pct)}٪): ${l[2]}`,6500)}
+function lifeSay(pl){const k=lifeIdx(pl),l=LIFE[k],pct=Math.round(Math.min(1,pl.growth)*100);say(`${l[0]} ال${P[pl.type].name} دلوقتي «${l[1]}» (${ar(pct)}٪): ${l[2]}`,6500)}
 function openLife(){SND.pop();openSheet('إزاي النبتة بتكبر؟ 🌱','دورة حياة النبتة من البذرة للثمرة',`<div class="life">${LIFE.map((l,k)=>`<div class="lifec"><span class="le">${l[0]}</span><b>${ar(k+1)}. ${l[1]}</b><small>${l[2]}</small></div>`).join('<span class="lar">⬅</span>')}</div><div class="fact">💧 المية + ☀️ الشمس + 🟫 التربة = نبتة سعيدة</div><div class="how">نلمس أي نبتة في الجنينة عشان نعرف هي في أنهي مرحلة.</div>`,()=>{})}
 let nextBee=50+Math.random()*40;
 function beeTick(d){if((nextBee-=d)>0)return;nextBee=70+Math.random()*60;
@@ -5010,15 +5015,15 @@ function computeNext(){
   const n=plotsFor(S.level),ids=[...Array(n).keys()],pl=S.plots;
   if(S.quests.some(q=>q.p>=q.n))return{i:'🎁',t:'جايزة المهام مستنيانا!',s:'خلّصنا مهمة من مهام النهارده',b:'نستلم',fn:openQuests};
   const oi=S.orders.findIndex(o=>canDeliver(o));if(oi>=0){const o=S.orders[oi];return{i:o.cu.e,t:'نسلّم طلب '+o.cu.n,s:'كل الحاجات جاهزة في المخزن · +'+ar(o.coins)+' 🪙',b:'نسلّم 📦',fn:()=>deliver(oi)}}
-  const bi=ids.find(i=>pl[i]&&pl[i].bug);if(bi!=null)return{i:'🐛',t:'دودة على الـ'+P[pl[bi].type].name+'!',s:'نطردها قبل ما تاكل الزرع',b:'نطردها',hl:bi,fn:()=>tapPlot(bi)};
+  const bi=ids.find(i=>pl[i]&&pl[i].bug);if(bi!=null)return{i:'🐛',t:'دودة على ال'+P[pl[bi].type].name+'!',s:'نطردها قبل ما تاكل الزرع',b:'نطردها',hl:bi,fn:()=>tapPlot(bi)};
   const rd=ids.filter(i=>pl[i]&&pl[i].growth>=1);
   if(rd.length>1)return{i:'🧺',t:'نحصد '+ar(rd.length)+' زرعات جاهزة',s:'المحصول بيروح المخزن',b:'نحصد',hl:rd[0],fn:()=>$('#hvAll').click()};
-  if(rd.length)return{i:'🧺',t:'الـ'+P[pl[rd[0]].type].name+' جاهزة للحصاد!',s:'نلمسها عشان نحصدها',b:'نحصد',hl:rd[0],fn:()=>tapPlot(rd[0])};
+  if(rd.length)return{i:'🧺',t:'ال'+P[pl[rd[0]].type].name+' جاهزة للحصاد!',s:'نلمسها عشان نحصدها',b:'نحصد',hl:rd[0],fn:()=>tapPlot(rd[0])};
   if(S.kitchen&&Date.now()>=S.kitchen.end){const r=PRODM[S.kitchen.id];return{i:r.e,t:r.name+' جاهز في المطبخ!',s:'نستلمه ونبيعه أو نسلّمه',b:'نستلم',fn:openKitchen}}
   const tr=TREES.find(t=>S.trees&&S.trees[t.id]&&Date.now()>=S.trees[t.id].t+t.time*1000);if(tr)return{i:tr.e,t:'نقطف '+tr.name+' من '+tr.tree,s:'٣ حبات جاهزة',b:'نقطف',fn:()=>{const b=document.querySelector(`[data-tr="${tr.id}"]`);b&&b.click()}};
   const fa=FARM.find(a=>S.farm&&S.farm[a.id]&&S.farm[a.id].t&&Date.now()>=S.farm[a.id].t+a.time*1000);if(fa)return{i:fa.e,t:'نجمع ال'+fa.name+' من '+fa.an,s:fa.ae+' خلّصت شغلها',b:'نجمع',fn:()=>{const b=document.querySelector(`[data-fa="${fa.id}"]`);b&&b.click()}};
   const th=ids.filter(i=>pl[i]&&pl[i].growth<1&&pl[i].water<=.15).sort((a,b)=>pl[a].water-pl[b].water)[0];
-  if(th!=null)return{i:'💧',t:'الـ'+P[pl[th].type].name+' عطشانة!',s:'من غير مية مش هتكبر',b:'نسقي',hl:th,fn:()=>tapPlot(th)};
+  if(th!=null)return{i:'💧',t:'ال'+P[pl[th].type].name+' عطشانة!',s:'من غير مية مش هتكبر',b:'نسقي',hl:th,fn:()=>tapPlot(th)};
   const ei=ids.find(i=>!pl[i]);
   if(ei!=null){const need=S.orders.filter(o=>!o.wait).flatMap(o=>o.items.filter(it=>P[it.id]&&P[it.id].lvl<=S.level&&(S.barn[it.id]||0)<it.n).map(it=>({id:it.id,cu:o.cu})))[0];
     if(need&&S.coins>=P[need.id].cost)return{i:'🌱',t:'نزرع '+P[need.id].name,s:need.cu.e+' '+need.cu.n+' '+(need.cu.f?'عايزة':'عايز')+' '+P[need.id].name+' · البذرة بـ'+ar(P[need.id].cost)+' 🪙',b:'نزرع',hl:ei,fn:()=>plant(ei,need.id)};
@@ -5027,7 +5032,7 @@ function computeNext(){
   const hu=FARM.find(a=>S.farm&&S.farm[a.id]&&!S.farm[a.id].t&&(S.barn[a.feed]||0)>0);if(hu)return{i:hu.ae,t:hu.an+' جعانة',s:'نأكّلها '+INFO(hu.feed).name+' وهي تدّينا '+hu.name,b:'نأكّلها',fn:()=>{const b=document.querySelector(`[data-fa="${hu.id}"]`);b&&b.click()}};
   if(!S.kitchen){const r=PRODUCTS.find(r=>r.lvl<=S.level&&(!r.tree||srcOwn(r.tree))&&Object.entries(r.need).every(([id,q])=>(S.barn[id]||0)>=q));if(r)return{i:r.e,t:'نطبخ '+r.name,s:'عندنا المكونات! بيتباع بـ'+ar(r.coins)+' 🪙',b:'للمطبخ',fn:openKitchen}}
   const gr=ids.filter(i=>pl[i]&&pl[i].growth<1&&pl[i].water>0).sort((a,b)=>growLeft(pl[a])-growLeft(pl[b]))[0];
-  if(gr!=null)return{i:'⏳',t:'الـ'+P[pl[gr].type].name+' بتكبر… '+fmtT(growLeft(pl[gr])),s:'وإحنا مستنيين، نلعب لعبة أو نكمّل المغامرة 🎮',b:'نلعب',wait:true,fn:()=>setTab('play')};
+  if(gr!=null)return{i:'⏳',t:'ال'+P[pl[gr].type].name+' بتكبر… '+fmtT(growLeft(pl[gr])),s:'وإحنا مستنيين، نلعب لعبة أو نكمّل المغامرة 🎮',b:'نلعب',wait:true,fn:()=>setTab('play')};
   return{i:'🗺️',t:'نجمع عملات من المغامرة',s:'كل مرحلة بتدّينا عملات نشتري بيها بذور',b:'المغامرة',wait:true,fn:()=>setTab('map')};
 }
 function renderNext(){const x=computeNext();NEXT=x;const k=[x.i,x.t,x.s,x.b,x.hl].join('|');
@@ -5082,7 +5087,7 @@ function makePlan(){const age=S.age||5,ok=g=>g.age<=Math.max(age,3)&&g.id!=='mix
   const ids=[];for(const c of['learn','think',rnd(['fast','learn'])]){const g=pick(c,ids);if(g)ids.push(g.id)}
   S.plan={d:today(),ids,done:{},got:false}}
 function planCard(){if(!S.plan||S.plan.d!==today())makePlan();const P_=S.plan,n=P_.ids.filter(i=>P_.done[i]).length,all=n===P_.ids.length;
-  return `<div class="plan ${all&&!P_.got?'ready':''}"><div class="plh"><b>📅 خطة النهارده</b><small>${P_.got?'✅ خلّصنا خطة النهارده! بكرة خطة جديدة':all?'خلّصنا الـ٣ ألعاب! 🎁 نفتح الصندوق':'٣ ألعاب مختارة عشان '+(S.name?clean(S.name):'بطلنا')+' · '+ar(n)+' من '+ar(P_.ids.length)}</small></div>
+  return `<div class="plan ${all&&!P_.got?'ready':''}"><div class="plh"><b>📅 خطة النهارده</b><small>${P_.got?'✅ خلّصنا خطة النهارده! بكرة خطة جديدة':all?'خلّصنا ال٣ ألعاب! 🎁 نفتح الصندوق':'٣ ألعاب مختارة عشان '+(S.name?clean(S.name):'بطلنا')+' · '+ar(n)+' من '+ar(P_.ids.length)}</small></div>
    <div class="plg">${P_.ids.map(i=>{const g=GAMES.find(x=>x.id===i);return `<button class="plc ${P_.done[i]?'done':''}" data-game="${i}" style="--bg:${g.bg}"><span class="ic">${P_.done[i]?'✅':g.icon}</span><b>${g.name}</b><small>${g.skill}</small></button>`}).join('')}</div>
    ${all&&!P_.got?'<button class="btn big red" data-plangift>🎁 نفتح صندوق الخطة</button>':''}<div class="plbar"><i style="width:${n/P_.ids.length*100}%"></i></div></div>`}
 function planGift(){if(!S.plan||S.plan.got)return;S.plan.got=true;S.planN=(S.planN||0)+1;const c=60+Math.min(60,S.planN*5);S.coins+=c;S.fert=(S.fert||0)+1;save();updateTop();SND.level();confetti(120);
@@ -5098,6 +5103,7 @@ function fallbackMap(){const isOpen=i=>i===0||S.lv[i-1]>0||S.lv[i]>0;
 addEventListener('error',e=>{try{console.warn('[nabta] error',e.message)}catch(_){}});
 
 /* =================== NEW GAMES DATA =================== */
+const GF=(n,m,f)=>/[ةه]$/.test(String(n).trim())?f:m;
 function QB(say,art,opts,how){Q.say=say;$('#stageIn').innerHTML=`<div class="qrow"><div class="q">${say}</div>${sayBtn}</div>${art?`<div class="bigart">${art}</div>`:''}<div class="answers">${shuffle(opts).map(o=>`<button class="ans ${o.c||''}" data-a="${o.k}" data-ok="${o.ok?1:0}" aria-label="${o.k}">${o.h}</button>`).join('')}</div>${how?`<div class="how">${how}</div>`:''}`}
 const HOMES=[['🐟','سمكة','البحر','🌊'],['🐦','عصفورة','العش','🪺'],['🐝','نحلة','الخلية','🍯'],['🐄','بقرة','المزرعة','🏡'],['🐫','جمل','الصحرا','🏜️'],['🐧','بطريق','التلج','🧊'],['🐒','قرد','الشجر','🌳'],['🐸','ضفدع','البركة','🪷'],['🕷️','عنكبوت','الشبكة','🕸️'],['🦁','أسد','الغابة','🌴']];
 const FOODS=[['🐰','أرنب','🥕'],['🐒','قرد','🍌'],['🐼','باندا','🎋'],['🐭','فار','🧀'],['🐶','كلب','🦴'],['🐱','قطة','🐟'],['🐝','نحلة','🌸'],['🐿️','سنجاب','🌰'],['🐄','بقرة','🌾'],['🐔','فرخة','🌽']];
