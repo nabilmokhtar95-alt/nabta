@@ -342,12 +342,6 @@ footer .brand img{height:44px}
 .tag{display:flex!important;flex-direction:column;align-items:flex-start;text-align:right!important}.tag>*{text-align:right}.tag b{font-size:15px}
 
 
-/* mobile tab bar: clear the system gesture area and let the last cards scroll clear of it */
-@media (max-width:760px){
- .tabbar{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
- .tabbar a,.tabbar button{padding-bottom:7px}
- body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-}
 /* campaign slider */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .hero2{padding-block:18px 8px}
@@ -466,6 +460,9 @@ h1.hh{font-size:clamp(38px,4.8vw,66px)}h1.hh em::after{display:none}
  .tabbar .tn{position:absolute;top:0;inset-inline-start:calc(50% + 4px);min-width:20px;height:20px;border-radius:10px;background:var(--berry);color:#fff;font-size:12px;display:grid;place-items:center;padding-inline:5px;transition:transform .25s}
  .tabbar .tn[data-z="1"]{display:none}
  .tabbar .tn.bump{transform:scale(1.5)}
+ .tabbar{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+ .tabbar a,.tabbar button{padding-bottom:7px}
+ body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
  #toast{top:auto;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
  .gfg,.beds,.skg{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*var(--gut-r)) calc(-1*var(--gut-l));padding:6px var(--gut-r) 14px var(--gut-l);scroll-padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
  .gfg::-webkit-scrollbar,.beds::-webkit-scrollbar,.skg::-webkit-scrollbar{display:none}
