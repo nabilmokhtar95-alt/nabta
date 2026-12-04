@@ -2489,6 +2489,7 @@ const nabtaSpr=()=>sprite('n:'+lookKey(),90,108,45,100,c=>drawNabta(c,0,0,1.2,{t
 /* =================== UI SHELL =================== */
 let view='garden',overlayOn='title';
 function setTab(id){
+  if(view==='play'&&id!=='play'){clearTimeout(ENX);stopVoice()}
   document.querySelectorAll('.bee').forEach(b=>b.remove());
   view=id;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
   ['garden','map','play','closet','toys'].forEach(v=>$('#v-'+v).hidden=v!==id);
@@ -5125,7 +5126,7 @@ function fallbackMap(){const isOpen=i=>i===0||S.lv[i-1]>0||S.lv[i]>0;
 addEventListener('error',e=>{try{console.warn('[nabta] error',e.message)}catch(_){}});
 
 /* =================== NEW GAMES DATA =================== */
-const GF=(n,m,f)=>/[ةه]$/.test(String(n).trim())?f:m;
+const GF=(n,m,f)=>/[ةه]$/.test(String(n).trim().split(/\s+/)[0])?f:m;
 function QB(say,art,opts,how){Q.say=say;$('#stageIn').innerHTML=`<div class="qrow"><div class="q">${say}</div>${sayBtn}</div>${art?`<div class="bigart">${art}</div>`:''}<div class="answers">${shuffle(opts).map(o=>`<button class="ans ${o.c||''}" data-a="${o.k}" data-ok="${o.ok?1:0}" aria-label="${o.k}">${o.h}</button>`).join('')}</div>${how?`<div class="how">${how}</div>`:''}`}
 const HOMES=[['🐟','سمكة','البحر','🌊'],['🐦','عصفورة','العش','🪺'],['🐝','نحلة','الخلية','🍯'],['🐄','بقرة','المزرعة','🏡'],['🐫','جمل','الصحرا','🏜️'],['🐧','بطريق','التلج','🧊'],['🐒','قرد','الشجر','🌳'],['🐸','ضفدع','البركة','🪷'],['🕷️','عنكبوت','الشبكة','🕸️'],['🦁','أسد','الغابة','🌴']];
 const FOODS=[['🐰','أرنب','🥕'],['🐒','قرد','🍌'],['🐼','باندا','🎋'],['🐭','فار','🧀'],['🐶','كلب','🦴'],['🐱','قطة','🐟'],['🐝','نحلة','🌸'],['🐿️','سنجاب','🌰'],['🐄','بقرة','🌾'],['🐔','فرخة','🌽']];
@@ -5191,12 +5192,12 @@ function xoAI(){const b=XO.b,L=glv('xo'),free=b.map((v,i)=>v?-1:i).filter(i=>i>=
  let m;if(L>=2)m=find(XO.ai);if(m==null&&L>=3)m=find(XO.me);if(m==null&&L>=4&&!b[4])m=4;if(m==null)m=rnd(free);return m}
 function xoTap(c){if(!XO||XO.busy)return;const i=+c.dataset.xo;if(XO.b[i])return;audio();
  const put=(j,p)=>{XO.b[j]=p;const el=document.querySelector(`[data-xo="${j}"]`);el.textContent=p;el.classList.add('on')};
- put(i,XO.me);SND.pop();
+ put(i,XO.me);SND.pop();if($('#xoh'))$('#xoh').textContent='دور نبتة';
  const end=r=>{XO.busy=true;if(r==='w'){Q.win++;SND.harvest();burst(center($('.xo')),['#ff9ec0','#ffe066'],24);speak('كسبنا!')}else if(r==='l'){SND.nope();speak('نبتة كسبت المرة دي')}else speak('تعادل!');
   $('#xoh').textContent=r==='w'?'كسبنا! 🎉':r==='l'?'نبتة كسبت المرة دي 🌱':'تعادل 🤝';
   setTimeout(()=>{if(!XO)return;if(Q.n>=Q.total){const st=Q.win>=2?3:Q.win===1?2:1;XO=null;finishGame('xo',st,10+Q.win*8,'كسبنا '+ar(Q.win)+' من '+ar(Q.total))}else xoNext()},1500)};
  if(xoWin(XO.b,XO.me))return end('w');if(XO.b.every(Boolean))return end('d');
- XO.busy=true;setTimeout(()=>{if(!XO)return;put(xoAI(),XO.ai);XO.busy=false;if(xoWin(XO.b,XO.ai))end('l');else if(XO.b.every(Boolean))end('d')},500)}
+ XO.busy=true;setTimeout(()=>{if(!XO)return;put(xoAI(),XO.ai);XO.busy=false;if($('#xoh'))$('#xoh').textContent='دورك';if(xoWin(XO.b,XO.ai))end('l');else if(XO.b.every(Boolean))end('d')},500)}
 
 /* ---------- balloon pop ---------- */
 let BL=null;
