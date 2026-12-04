@@ -6431,7 +6431,10 @@ FX.fly=(from,to,txt)=>{if(!from||!to||!FX.on)return;const a=center(from),b=cente
 FX.good=btn=>{FX.a(btn,[{scale:'1'},{scale:'1.35 .75'},{scale:'.85 1.2'},{scale:'1.12 .95'},{scale:'1'}],{duration:600,easing:'ease-out'});FX.ring(btn);
   btn.parentElement&&[...btn.parentElement.children].forEach(o=>{if(o!==btn)FX.a(o,[{opacity:1,scale:'1'},{opacity:.25,scale:'.8'}],{duration:350,fill:'forwards'})});
   FX.fly(btn,document.querySelector('#qprog i.cur'));
-  setTimeout(()=>{const st=$('#stage');if(!st||!Q)return;[...st.children].forEach((el,k)=>FX.a(el,[{translate:'0 0',opacity:1},{translate:'-60px 0',opacity:0}],{duration:240,delay:k*40,easing:'ease-in',fill:'forwards'}))},740)};
+  const qq=Q&&Q.n,q0=Q;setTimeout(()=>{const st=$('#stage');if(!st||!Q||Q!==q0||Q.n!==qq)return;[...st.children].forEach((el,k)=>FX.a(el,[{translate:'0 0',opacity:1},{translate:'-60px 0',opacity:0}],{duration:240,delay:k*40,easing:'ease-in',fill:'forwards'}))},740)};
+/* the exit fade of FX.good holds opacity 0 (fill:forwards) on the children of #stage; any new render must clear it, or the next question and the result screen stay invisible */
+FX.stageReset=()=>{const st=document.getElementById('stage');if(!st)return;[...st.children].forEach(el=>{try{el.getAnimations().forEach(an=>{const f=an.effect&&an.effect.getTiming().fill;if(f==='forwards'||f==='both')an.cancel()})}catch(e){}})};
+{const pv=document.getElementById('v-play');if(pv)new MutationObserver(FX.stageReset).observe(pv,{childList:true,subtree:true})}
 FX.bad=btn=>{FX.a(btn,[{translate:'0 0',rotate:'0deg'},{translate:'-10px 0',rotate:'-6deg'},{translate:'9px 0',rotate:'5deg'},{translate:'-6px 0',rotate:'-3deg'},{translate:'3px 0'},{translate:'0 0',rotate:'0deg'}],{duration:450});
   const x=document.createElement('i');x.className='fxx';x.textContent='✖';const c=center(btn);x.style.cssText=`left:${c.x}px;top:${c.y}px`;document.body.appendChild(x);setTimeout(()=>x.remove(),650)};
 /* mascot */
