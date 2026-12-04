@@ -102,6 +102,7 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 .mini{flex:none;width:160px;scroll-snap-align:start;border:0;background:var(--card);border-radius:22px;padding:8px 8px 10px;box-shadow:var(--shadow);text-align:center;display:grid;gap:6px;transition:transform .2s}
 .mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--c-soft)}
 .mini span{font-size:14px;font-weight:600;line-height:1.35;height:2.7em;overflow:hidden}
+.mini .mini-sub{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.5}
 .mini:hover{transform:translateY(-3px)}
 
 .beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
@@ -525,6 +526,17 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
 .gbridge{color:#103230}
 .gbridge small{color:#4a6b64}
 .gbridge.st img{height:66px;width:auto;border-radius:14px}
+.btn svg,.sbt svg{vertical-align:-3px}
+.gm svg,.pg svg,.tgame b svg{vertical-align:-2px;margin-inline-end:4px}
+.pk .hf svg,.fav svg{display:block;margin:auto}
+.fav{color:#8fa5ab}
+.fav.on{color:var(--berry)}
+.skc .ic{color:var(--k)}
+.gf .bow{color:#fff}
+.gf .bd svg{width:16px;height:16px;vertical-align:-3px}
+.phn3 span svg{width:24px;height:24px;margin-inline-start:3px}
+.pl svg{width:10px;height:10px;margin-inline-start:1px}
+.hcta svg{width:12px;height:12px;vertical-align:-1px}
 .cartb .n.zero{display:none}
 @media (max-width:560px){
  /* hero becomes a simple stacked slide: text, CTA, then the three cards in one row */
@@ -541,7 +553,10 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
  .fc{position:static!important;width:30%!important;max-width:92px;transform:none!important;padding:6px 6px 8px;border-radius:16px;gap:4px;box-shadow:0 10px 18px -10px rgba(0,0,0,.45)}
  .fc img{border-radius:11px}
  .fc b{font-size:10.5px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
- .hs-bars{padding:6px 12px 0}
+ .hs{display:flex;flex-direction:column}
+ .hs-bars{position:static;top:auto;left:auto;right:auto;order:2;margin:0;padding:4px 14px 12px}
+ .bar1{height:4px;background:rgba(255,255,255,.4)}
+ .bar1 i{background:#fff}
  .hs-a{width:34px;height:34px}
 }
 
@@ -569,19 +584,10 @@ html,body{overflow-x:clip}
  <div class="nwh"><div><span class="eyebrow">طالع جديد في الجنينة</span><h2>وصل جديد</h2></div></div>
  <div class="row" id="newRow"></div>
 </div></section>
-<div class="in"><ul class="trust" aria-label="ليه نبتة">
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span><b>٣٥ لعبة بصورها الحقيقية</b><small>صور اللعبة نفسها مش رسومات</small></span></li>
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><span><b>بتنمّي ٩ مهارات</b><small>من الولادة لحد ٦ سنين</small></span></li>
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span><b>لعبة جنينة نبتة ببلاش</b><small>٤٥ لعبة بالصوت المصري</small></span></li>
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg></span><span><b>اطلبوا بسهولة</b><small>واتساب أو ماسنجر، وبنرد عليكم</small></span></li>
-</ul>
-<ul class="trust t2" aria-label="الشحن والاستبدال">
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg></span><span><b>شحن لكل المحافظات</b><small>بنأكدلكم التفاصيل في الرسالة</small></span></li>
- <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3"/><path d="M20 16H7l3 3"/></svg></span><span><b>الاستبدال متاح</b><small>اسألونا على الشروط</small></span></li>
-</ul>
-<a class="gbridge" href="#garden" aria-label="العبوا في جنينة نبتة ببلاش"><img src="img/n_pose_cheer.webp" alt="" width="78" height="80" loading="lazy"><span><b>العبوا في جنينة نبتة</b><small>لعبة ببلاش لطفلكم، من غير تحميل</small></span><i class="nbtn t">يلا نلعب</i></a>
-<a class="gbridge st" href="#stories" aria-label="اتفرجوا على حواديت نبتة"><img src="videos/toto-1.webp" alt="" width="78" height="80" loading="lazy"><span><b>حواديت نبتة</b><small>كرتون قصير بصوت مصري، وبنضيف حدوتة جديدة كل شوية</small></span><i class="nbtn t">اتفرجوا</i></a>
-</div>
+<section class="newin" style="padding-top:6px"><div class="in">
+ <div class="nwh"><div><span class="eyebrow">على حسب سن طفلك</span><h2>ألعاب حسب السن</h2></div></div>
+ <div class="row" id="ageRow"></div>
+</div></section>
 <section id="how"><div class="in">
  <span class="eyebrow">من الرف لحد البيت</span><h2>إزاي نطلب؟</h2>
  <div class="steps">
@@ -590,16 +596,7 @@ html,body{overflow-x:clip}
   <div class="step"><img src="img/g_ready.webp" alt=""><b>٣. نرد بالسعر والشحن</b><span>ولما توافقوا بناخد العنوان ونجهّز الطلب.</span></div>
  </div>
 </div></section>
-<section id="faq" style="padding-top:10px"><div class="in faq">
- <div><span class="eyebrow">أسئلة بتتكرر</span><h2>عندكم سؤال؟</h2><p class="sub">لو سؤالكم مش هنا، ابعتولنا على واتساب أو ماسنجر صفحة نبتة.</p><div class="cta2"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener">🟢 كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener">💬 كلّمونا على الماسنجر</a></div></div>
- <div>
-  <details open><summary>إزاي أطلب؟</summary><p>ضيفوا الألعاب للسلة، واختاروا محافظتكم، واضغطوا «اسألوا عن السعر». هننسخلكم رسالة فيها الألعاب تبعتوها لنا على واتساب أو ماسنجر صفحة نبتة، ونردّ بالسعر والتوفر والشحن. العنوان بناخده بس لما توافقوا.</p></details>
-  <details><summary>الأسعار والدفع والتوصيل؟</summary><p>بنشحن لكل المحافظات، والاستبدال متاح (اسألونا على الشروط). بنأكد السعر النهائي وطريقة الدفع والتوصيل لمحافظتكم في رسالة الماسنجر قبل ما نجهز الطلب.</p></details>
-  <details><summary>إزاي أعرف اللعبة مناسبة لسن طفلي؟</summary><p>كل لعبة مكتوب عليها السن. استخدموا «مسطرة النمو» فوق، أو «نبتة تختارلكم»، أو اسألونا على الماسنجر.</p></details>
-  <details><summary>الصور دي حقيقية؟</summary><p>أيوه، كل الصور لألعاب حقيقية من عندنا.</p></details>
-  <details><summary>لعبة جنينة نبتة بفلوس؟</summary><p>لا، ببلاش، وبتشتغل من المتصفح على الموبايل من غير تحميل.</p></details>
- </div>
-</div></section>
+<section id="contact" style="padding-block:14px 34px"><div class="in"><div class="cta2" style="justify-content:center"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على الماسنجر</a></div></div></section>
 </div>
 <div class="page" id="pg-toys">
 <section class="ruler" id="ages"><div class="in">
@@ -612,7 +609,7 @@ html,body{overflow-x:clip}
  <div class="tools">
   <label class="srch" for="q"><span aria-hidden="true" style="display:grid;color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="search" placeholder="دوّروا باسم اللعبة أو المهارة، مثلاً: ألوان" autocomplete="off"><button type="button" class="mic" id="mic" hidden aria-label="بحث بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></label>
   <div class="chips" id="fCat" role="group" aria-label="القسم"></div>
-  <label class="sort" for="sortSel">ترتيب<select id="sortSel"><option value="pick">اختيار نبتة</option><option value="new">الجديد الأول</option><option value="young">الأصغر سناً الأول</option><option value="fav">المفضلة ❤️</option></select></label>
+  <label class="sort" for="sortSel">ترتيب<select id="sortSel"><option value="pick">اختيار نبتة</option><option value="new">الجديد الأول</option><option value="young">الأصغر سناً الأول</option><option value="fav">المفضلة</option></select></label>
  </div>
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
@@ -646,6 +643,16 @@ html,body{overflow-x:clip}
  <div class="skg" id="skg"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
+<section id="faq" style="padding-top:10px"><div class="in faq">
+ <div><span class="eyebrow">أسئلة بتتكرر</span><h2>عندكم سؤال؟</h2><p class="sub">لو سؤالكم مش هنا، ابعتولنا على واتساب أو ماسنجر صفحة نبتة.</p><div class="cta2"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على الماسنجر</a></div></div>
+ <div>
+  <details open><summary>إزاي أطلب؟</summary><p>ضيفوا الألعاب للسلة، واختاروا محافظتكم، واضغطوا «اسألوا عن السعر». هننسخلكم رسالة فيها الألعاب تبعتوها لنا على واتساب أو ماسنجر صفحة نبتة، ونردّ بالسعر والتوفر والشحن. العنوان بناخده بس لما توافقوا.</p></details>
+  <details><summary>الأسعار والدفع والتوصيل؟</summary><p>بنشحن لكل المحافظات، والاستبدال متاح (اسألونا على الشروط). بنأكد السعر النهائي وطريقة الدفع والتوصيل لمحافظتكم في رسالة الماسنجر قبل ما نجهز الطلب.</p></details>
+  <details><summary>إزاي أعرف اللعبة مناسبة لسن طفلي؟</summary><p>كل لعبة مكتوب عليها السن. استخدموا «مسطرة النمو» فوق، أو «نبتة تختارلكم»، أو اسألونا على الماسنجر.</p></details>
+  <details><summary>الصور دي حقيقية؟</summary><p>أيوه، كل الصور لألعاب حقيقية من عندنا.</p></details>
+  <details><summary>لعبة جنينة نبتة بفلوس؟</summary><p>لا، ببلاش، وبتشتغل من المتصفح على الموبايل من غير تحميل.</p></details>
+ </div>
+</div></section>
 </div>
 <div class="page" id="pg-stories">
 <section id="stories" style="padding-top:10px"><div class="in">
@@ -662,9 +669,9 @@ html,body{overflow-x:clip}
    <h2>جنينة نبتة</h2>
    <p>طفلكم بيزرع ويسقي ويأكّل حيواناته، ويغامر وينقذ أصحابه من الحشرات الملوك، ويتعلم الألوان والحروف والأرقام في ٤٥ لعبة. وكل لعبة في المتجر ليها لعبة شبهها جوه الجنينة. اللعبة الرقمية لسن ٣ لـ ٦ سنين، ولعب البيبي الحقيقية في المتجر من الولادة.</p>
    <div class="feats"><span>لسن ٣ لـ ٦ سنين</span><span>٤٥ لعبة</span><span>بالصوت المصري</span><span>من غير قراية</span><span>تتثبّت زي التطبيق</span><span>تشتغل من غير نت</span></div>
-   <button class="btn p" type="button" data-play>▶ العبوها دلوقتي</button>
+   <button class="btn p" type="button" data-play><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي</button>
   </div>
-  <div class="phwrap"><button class="phone" type="button" data-play aria-label="افتحوا لعبة جنينة نبتة"><span class="scs" id="scs"><img class="sc on" src="img/shot_garden.webp" alt="الجنينة"><img class="sc" src="img/shot_adv.webp" alt="المغامرة" loading="lazy"><img class="sc" src="img/shot_toys.webp" alt="ألعابنا" loading="lazy"></span><span class="pl">▶</span></button><div class="sccap" id="sccap"><b>الجنينة</b><span>يزرع ويسقي ويأكّل حيواناته</span></div></div>
+  <div class="phwrap"><button class="phone" type="button" data-play aria-label="افتحوا لعبة جنينة نبتة"><span class="scs" id="scs"><img class="sc on" src="img/shot_garden.webp" alt="الجنينة"><img class="sc" src="img/shot_adv.webp" alt="المغامرة" loading="lazy"><img class="sc" src="img/shot_toys.webp" alt="ألعابنا" loading="lazy"></span><span class="pl"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button><div class="sccap" id="sccap"><b>الجنينة</b><span>يزرع ويسقي ويأكّل حيواناته</span></div></div>
  </div>
 </div></section>
 </div>
@@ -672,23 +679,18 @@ html,body{overflow-x:clip}
 <div class="hdm" id="hdm" hidden><button type="button" class="hdx" aria-label="إغلاق">✕</button><video id="hdv" controls playsinline preload="none"></video></div>
 <script src="stories.js"></script>
 <script>(function(){const g=document.getElementById('hdw'),m=document.getElementById('hdm'),v=document.getElementById('hdv');if(!g||!window.STORIES)return;
-g.innerHTML=STORIES.map((s,i)=>`<button class="hdc" type="button" data-i="${i}" aria-label="${s.title}"><span class="hdi"><img src="${s.poster}" alt="${s.title}" loading="lazy"><span class="pl">▶</span><span class="tm">${s.dur}</span></span><b>${s.title}</b><small>${s.note||''}</small></button>`).join('');
+g.innerHTML=STORIES.map((s,i)=>`<button class="hdc" type="button" data-i="${i}" aria-label="${s.title}"><span class="hdi"><img src="${s.poster}" alt="${s.title}" loading="lazy"><span class="pl"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span><span class="tm">${s.dur}</span></span><b>${s.title}</b><small>${s.note||''}</small></button>`).join('');
 g.addEventListener('click',e=>{const c=e.target.closest('.hdc');if(!c)return;e.stopPropagation();v.src=STORIES[+c.dataset.i].video;m.hidden=false;v.play().catch(()=>{})});
 function close(){v.pause();v.removeAttribute('src');v.load();m.hidden=true}
 m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});})();</script>
 
-<section id="share" style="padding-block:10px 30px"><div class="in"><div class="shr">
- <div><span class="eyebrow">شاركوا نبتة</span><h2 style="font-size:clamp(26px,3.6vw,38px)">ابعتوا المتجر واللعبة لصحابكم</h2><p class="sub">كل أم تعرفوها ممكن طفلها يلعب «جنينة نبتة» ببلاش.</p></div>
- <div class="shb"><a class="sbt wa" id="shWa" href="#" target="_blank" rel="noopener">واتساب</a><a class="sbt fbk" id="shFb" href="#" target="_blank" rel="noopener">فيسبوك</a><button class="sbt cp" type="button" id="shCp">🔗 انسخ اللينك</button></div>
- <code class="shu" id="shU"></code>
-</div></div></section>
 <footer><div class="in">
  <a class="brand" href="#top" aria-label="نبتة"><img src="img/logo.webp" alt="نبتة"></a>
  <span>صفحتنا: <a href="https://www.facebook.com/Nabta2022" target="_blank" rel="noopener">facebook.com/Nabta2022</a></span>
 </div></footer>
 
 <div id="scrim"></div>
-<div class="pp" id="prod" aria-hidden="true" role="dialog" aria-label="صفحة اللعبة"><div class="pph"><button class="x" type="button" data-close aria-label="رجوع للمتجر">→</button><b id="ppCrumb"></b><button class="x" type="button" data-share aria-label="انسخ لينك اللعبة">🔗</button></div><div class="ppb" id="prodBody"></div><div class="ppf" id="prodFoot"></div></div>
+<div class="pp" id="prod" aria-hidden="true" role="dialog" aria-label="صفحة اللعبة"><div class="pph"><button class="x" type="button" data-close aria-label="رجوع للمتجر">→</button><b id="ppCrumb"></b><button class="x" type="button" data-share aria-label="انسخ لينك اللعبة"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></svg></button></div><div class="ppb" id="prodBody"></div><div class="ppf" id="prodFoot"></div></div>
 <aside class="drawer" id="cart" aria-hidden="true" aria-label="السلة"><div class="dh"><b>السلة</b><button class="x" type="button" data-close aria-label="إغلاق">✕</button></div><div class="db" id="cartBody"></div></aside>
 <nav class="tabbar" id="tabbar" aria-label="تنقّل سريع">
  <a href="#home" data-page="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
@@ -712,6 +714,22 @@ const byId=Object.fromEntries(TOYS.map(t=>[t.id,t]));
 const img=t=>(t.imgs&&t.imgs[0])||'toys/'+t.id+'.webp';
 const th=t=>img(t).replace(/^toys\/([^/]+)$/,'toys/s/$1'); // small card image; falls back to the full photo if missing
 addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&/\/toys\/s\//.test(i.src)){i.src=i.src.replace('/toys/s/','/toys/')}},true);
+const IC_WA='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg>';
+const IC_CHAT='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg>';
+const IC_GAME='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="18.5" cy="14" r="1" fill="currentColor" stroke="none"/></svg>';
+const IC_HEART='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.4z"/></svg>';
+const IC_HEART_O='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.3.9 4.4 2.4C13.1 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.4z"/></svg>';
+const IC_LEAF='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>';
+const IC_NUM='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>';
+const IC_DROP='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4.5 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 3-6.5 6-11z"/></svg>';
+const IC_A='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 12 5l7 14"/><path d="M8.2 14h7.6"/></svg>';
+const IC_REP='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a7 7 0 0 1 12-2l2 2"/><path d="M20 15a7 7 0 0 1-12 2l-2-2"/><path d="M18 3v4h-4"/><path d="M6 21v-4h4"/></svg>';
+const IC_BULB='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.7 1.3 1.5 1.5 2.2h4.2c.2-.7.7-1.5 1.5-2.2A6 6 0 0 0 12 3z"/><path d="M10 19h4"/><path d="M10.5 21h3"/></svg>';
+const IC_TGT='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>';
+const IC_LEAF26='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 11c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 14c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>';
+const IC_BLDS='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="7" height="7" rx="1.5"/><rect x="13" y="12" width="7" height="7" rx="1.5"/><rect x="8.5" y="5" width="7" height="7" rx="1.5"/></svg>';
+const IC_FLASK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M10 3v5l-5.3 9.3A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.7L14 8V3"/><path d="M7.5 15h9"/></svg>';
+const IC_GIFT='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-5-7-4-5-1 1 1 3 1 5 1zm0 0c2-5 7-4 5-1-1 1-3 1-5 1z"/></svg>';
 const priceTxt=t=>t.price?AR(t.price)+' ج.م':'اسألوا عن السعر';
 const CC={baby:['#d6457a','#ffe3ee'],pretend:['#d9661a','#ffe9d6'],move:['#1f8fd6','#e0f1ff'],build:['#0a9496','#dcf3f1'],match:['#c2177a','#ffe3f0'],write:['#a87400','#fff3cc'],sense:['#7a4fd0','#efe7ff']};
 const cc=k=>CC[k]||['#7a9a10','#eef7cf'];
@@ -719,7 +737,7 @@ const catName=k=>(CATS.find(c=>c[0]===k)||['',''])[1];
 const vars=k=>`--c:${cc(k)[0]};--c-soft:${cc(k)[1]}`;
 const ageTxt=t=>t.ageL||'سن '+AR(t.age)+'+';
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const TOYGAME={"shapebox": [["shapes", "🔺", "الأشكال"], ["opp", "🔄", "العكس"]], "dino": [["color", "🎨", "الألوان"], ["memory", "🧠", "الذاكرة"]], "tablet": [["letter", "🔤", "أول حرف"], ["trace", "✍️", "نرسم سوا"]], "blocks": [["puzzle", "🧩", "البازل"], ["pattern", "🔁", "كمّل النمط"]], "lego": [["maze", "🌀", "المتاهة"], ["build", "🧱", "ابني زي الصورة"]], "magnet": [["sort", "📏", "من الصغير للكبير"], ["healthy", "🥦", "أكل صحي"]], "cube": [["count", "🔢", "نعد سوا"], ["bubbles", "🫧", "فقاقيع الأرقام"]], "kitchen": [["food", "🥕", "بياكل إيه؟"], ["feed", "🥕", "أكّل الحيوان"]], "fish": [["fishing", "🎣", "صياد السمك"], ["catch", "🧺", "اصطاد الفاكهة"]], "cars30": [["race", "🚗", "سباق نبتة"], ["transport", "✈️", "بتمشي فين؟"]], "pianomat": [["simon", "🎵", "تابع اللحن"]], "rattles": [["feel", "😊", "مشاعري"]], "spinner": [["whack", "🐛", "اطرد الدود"]], "balls": [["color", "🎨", "الألوان"]], "babyphone": [["count", "🔢", "نعد سوا"]], "sippycup": [["healthy", "🥦", "أكل صحي"]], "bathseat": [["bubbles", "🫧", "فقاقيع الأرقام"]], "foammat": [["letter", "🔤", "أول حرف"]], "octopus": [["fishing", "🎣", "صياد السمك"]], "fruitapple": [["food", "🥕", "بياكل إيه؟"], ["catch", "🧺", "اصطاد الفاكهة"]], "kitchenware": [["healthy", "🥦", "أكل صحي"]], "takeapart": [["build", "🧱", "ابني زي الصورة"]], "animalpuzzle": [["home", "🏡", "بيت مين؟"], ["puzzle", "🧩", "البازل"]], "magboard": [["paint", "🎨", "نلوّن سوا"]], "markers": [["paint", "🎨", "نلوّن سوا"], ["trace", "✍️", "نرسم سوا"]], "watergun": [["balloons", "🎈", "فرقع البلالين"]], "boxing": [["whack", "🐛", "اطرد الدود"]], "trike": [["race", "🚗", "سباق نبتة"]], "goal2in1": [["balloons", "🎈", "فرقع البلالين"]], "gearblocks": [["build", "🧱", "ابني زي الصورة"], ["pattern", "🔁", "كمّل النمط"]], "giraffeboard": [["trace", "✍️", "نرسم سوا"], ["paint", "🎨", "نلوّن سوا"]], "scooter": [["race", "🚗", "سباق نبتة"]], "kitchen37": [["food", "🥕", "بياكل إيه؟"]], "eggs": [["shapes", "🔺", "الأشكال"]]};
+const TOYGAME={"shapebox": [["shapes", "", "الأشكال"], ["opp", "", "العكس"]], "dino": [["color", "", "الألوان"], ["memory", "", "الذاكرة"]], "tablet": [["letter", "", "أول حرف"], ["trace", "", "نرسم سوا"]], "blocks": [["puzzle", "", "البازل"], ["pattern", "", "كمّل النمط"]], "lego": [["maze", "", "المتاهة"], ["build", "", "ابني زي الصورة"]], "magnet": [["sort", "", "من الصغير للكبير"], ["healthy", "", "أكل صحي"]], "cube": [["count", "", "نعد سوا"], ["bubbles", "", "فقاقيع الأرقام"]], "kitchen": [["food", "", "بياكل إيه؟"], ["feed", "", "أكّل الحيوان"]], "fish": [["fishing", "", "صياد السمك"], ["catch", "", "اصطاد الفاكهة"]], "cars30": [["race", "", "سباق نبتة"], ["transport", "", "بتمشي فين؟"]], "pianomat": [["simon", "", "تابع اللحن"]], "rattles": [["feel", "", "مشاعري"]], "spinner": [["whack", "", "اطرد الدود"]], "balls": [["color", "", "الألوان"]], "babyphone": [["count", "", "نعد سوا"]], "sippycup": [["healthy", "", "أكل صحي"]], "bathseat": [["bubbles", "", "فقاقيع الأرقام"]], "foammat": [["letter", "", "أول حرف"]], "octopus": [["fishing", "", "صياد السمك"]], "fruitapple": [["food", "", "بياكل إيه؟"], ["catch", "", "اصطاد الفاكهة"]], "kitchenware": [["healthy", "", "أكل صحي"]], "takeapart": [["build", "", "ابني زي الصورة"]], "animalpuzzle": [["home", "", "بيت مين؟"], ["puzzle", "", "البازل"]], "magboard": [["paint", "", "نلوّن سوا"]], "markers": [["paint", "", "نلوّن سوا"], ["trace", "", "نرسم سوا"]], "watergun": [["balloons", "", "فرقع البلالين"]], "boxing": [["whack", "", "اطرد الدود"]], "trike": [["race", "", "سباق نبتة"]], "goal2in1": [["balloons", "", "فرقع البلالين"]], "gearblocks": [["build", "", "ابني زي الصورة"], ["pattern", "", "كمّل النمط"]], "giraffeboard": [["trace", "", "نرسم سوا"], ["paint", "", "نلوّن سوا"]], "scooter": [["race", "", "سباق نبتة"]], "kitchen37": [["food", "", "بياكل إيه؟"]], "eggs": [["shapes", "", "الأشكال"]]};
 const STAGES=[[0,'بذرة','من الولادة','g_seed',54],[1.5,'نبتة صغيرة','سنة ونص لسنتين','g_sprout',78],[3,'نبتة','٣ سنين','g_grow',104],[6,'وردة','٤ لـ ٦ سنين','g_ready',128]];
 let cat='all',age=null,query='',sortBy='pick',showAll=false;
 let favs={};try{favs=JSON.parse(localStorage.getItem('nabta-fav')||'{}')||{}}catch(e){}
@@ -738,21 +756,20 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
   {k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
   {k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
   {k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
-  {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية.',c:['#5b2bd1','#33d6c6','#22105e'],ids:[],game:1,cta:['▶ العبوها دلوقتي','play']}
+  {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية.',c:['#5b2bd1','#33d6c6','#22105e'],ids:[],game:1,cta:['<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي','play']}
  ];
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
  const shapes='<i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i>';
  tr.innerHTML=SL.map((x,k)=>`<article class="hsl ${k?'':'on'}" style="--a:${x.c[0]};--b:${x.c[1]};--d:${x.c[2]}" aria-hidden="${!!k}">
   <div class="aur"></div>${shapes}
   <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p><a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a></div>
-  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span>▶</span></div>`:x.ids.map((id,n)=>{const t=byId[id];return t?`<button type="button" class="fc f${n}" data-open="${id}" aria-label="${esc(t.n)}"><img src="${th(t)}" alt="" ${k?'loading="lazy"':''}><b>${t.n}</b></button>`:''}).join('')}</div>
+  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:x.ids.map((id,n)=>{const t=byId[id];return t?`<button type="button" class="fc f${n}" data-open="${id}" aria-label="${esc(t.n)}"><img src="${th(t)}" alt="" ${k?'loading="lazy"':''}><b>${t.n}</b></button>`:''}).join('')}</div>
  </article>`).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
  const go=n=>{n=(n+SL.length)%SL.length;if(n===i)return;sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');sl[i].classList.add('off');const o=i;setTimeout(()=>sl[o].classList.remove('off'),900);
-  i=n;sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');t0=performance.now();bars.querySelectorAll('.bar1').forEach((b,k)=>b.style.setProperty('--p',k<i?1:0))};
- const tick=now=>{if(paused||still)t0=now-(parseFloat(bars.children[i].style.getPropertyValue('--p'))||0)*DUR;else{const p=Math.min(1,(now-t0)/DUR);bars.children[i].style.setProperty('--p',p);if(p>=1)go(i+1)}requestAnimationFrame(tick)};
- requestAnimationFrame(tick);
+  i=n;sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');bars.querySelectorAll('.bar1').forEach((b,k)=>b.style.setProperty('--p',k===i?1:0))};
+ bars.children[0].style.setProperty('--p',1);
  $('#hsNext').onclick=()=>go(i+1);$('#hsPrev').onclick=()=>go(i-1);
  bars.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b)go(+b.dataset.hs)});
  tr.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(!a)return;e.preventDefault();const v=a.dataset.cta;
@@ -768,12 +785,13 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
 function newRow(){const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);$('#newRow').innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
+function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s} · ${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
 function beds(){$('#bedsGrid').innerHTML=CATS.filter(c=>c[0]!=='all').map(([k,v])=>{const L=TOYS.filter(t=>t.cat===k);if(!L.length)return'';
  const sk=[...new Set(L.flatMap(t=>t.sk))].slice(0,3).join(' · ');return `<button class="bedc" type="button" data-bed="${k}" style="${vars(k)}"><b>${v}</b><small>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</small><span class="sk">${sk}</span><span class="fan">${L.slice(0,3).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span></button>`}).join('')}
 function chips(){$('#fCat').innerHTML=CATS.map(([k,v])=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===cat}">${v}</button>`).join('')}
 function card(t){const g=(TOYGAME[t.id]||[]).length;return `<article class="pk" style="${vars(t.cat)}"><div class="top"><span>${catName(t.cat)}</span><span class="age">${ageTxt(t)}</span></div>
  <button class="ph" type="button" data-open="${t.id}" aria-label="تفاصيل ${esc(t.n)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy" data-pimg="${t.id}"></button>
- ${g?`<span class="gm">${t.age<3?'🎮 لعبة من ٣ سنين':'🎮 ليها لعبة'}</span>`:''}${t.badge?`<span class="new">${t.badge}</span>`:''}<button class="hf" type="button" data-fav="${t.id}" aria-label="مفضلة" aria-pressed="${!!favs[t.id]}">${favs[t.id]?'❤️':'🤍'}</button>
+ ${g?`<span class="gm">${IC_GAME} ${t.age<3?'لعبة من ٣ سنين':'ليها لعبة'}</span>`:''}${t.badge?`<span class="new">${t.badge}</span>`:''}<button class="hf" type="button" data-fav="${t.id}" aria-label="مفضلة" aria-pressed="${!!favs[t.id]}">${favs[t.id]?IC_HEART:IC_HEART_O}</button>
  <div class="bd"><h3><button type="button" data-open="${t.id}">${t.n}</button></h3>${t.hook?`<p class="hook">${t.hook}</p>`:''}<div class="leaves">${t.sk.slice(0,2).map(s=>`<i>${s}</i>`).join('')}</div>
  <div class="foot"><span class="pr">${t.out?'خلصت مؤقتاً':priceTxt(t)}</span>${t.out?'':`<button class="add ${cart[t.id]?'on':''}" type="button" data-add="${t.id}" aria-label="أضف ${esc(t.n)} للسلة">${cart[t.id]?'✓':'＋'}</button>`}</div></div></article>`}
 function grid(){const qq=query.trim().toLowerCase();let L=TOYS.filter(t=>(sortBy!=='fav'||favs[t.id])&&(cat==='all'||t.cat===cat)&&fits(t,age)&&(!qq||(t.n+' '+(t.en||'')+' '+t.sk.join(' ')+' '+(t.d||'')).toLowerCase().includes(qq)));
@@ -782,7 +800,7 @@ function grid(){const qq=query.trim().toLowerCase();let L=TOYS.filter(t=>(sortBy
  $('#count').textContent=(st?'مرحلة «'+st[1]+'» · ':'')+AR(L.length)+' من '+AR(TOYS.length)+' لعبة';
  if(st){const clra=document.createElement('button');clra.type='button';clra.className='chip';clra.textContent='✕ كل الأعمار';clra.onclick=()=>{age=null;rail();grid()};$('#count').appendChild(clra)}
  const cut=!showAll&&cat==='all'&&age==null&&!qq&&sortBy==='pick'&&L.length>12,LL=cut?L.slice(0,12):L;
- $('#grid').innerHTML=L.length?LL.map(card).join('')+(cut?`<div class="more"><button type="button" class="btn s" data-more>اعرض الـ${AR(L.length)} لعبة كلها ↓</button></div>`:''):(sortBy==='fav'?'<p class="empty">لسه مفيش مفضلة. دوسوا 🤍 على أي لعبة عجبتكم.</p>':'<p class="empty">مفيش ألعاب بالاختيار ده. جرّبوا قسم أو مرحلة تانية، أو امسحوا البحث.</p>')}
+ $('#grid').innerHTML=L.length?LL.map(card).join('')+(cut?`<div class="more"><button type="button" class="btn s" data-more>اعرض الـ${AR(L.length)} لعبة كلها ↓</button></div>`:''):(sortBy==='fav'?'<p class="empty">لسه مفيش مفضلة. دوسوا على القلب في أي لعبة عجبتكم.</p>':'<p class="empty">مفيش ألعاب بالاختيار ده. جرّبوا قسم أو مرحلة تانية، أو امسحوا البحث.</p>')}
 
 let qAge=3,qGoal=GOALS[0][0];
 function quiz(){
@@ -803,10 +821,10 @@ function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');con
   <div class="facts"><div class="fact"><small>السن</small><b>${ageTxt(t)}</b></div><div class="fact"><small>القسم</small><b>${catName(t.cat)}</b></div><div class="fact"><small>السعر</small><b>${priceTxt(t)}</b></div></div>
   <div class="grows"><h4>بتنمّي عند طفلك</h4><ul>${t.sk.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div><h4>عن اللعبة</h4><p class="desc">${t.d||''}</p></div>
-  ${t.tip?`<div class="tip"><span aria-hidden="true">💡</span><span><b>إزاي تلعبوها سوا:</b> ${t.tip}</span></div>`:''}
-  ${G.length?`<div class="tgame"><b>🎮 ${t.age<3?'لما يكبر: يتمرّن على نفس المهارة في جنينة نبتة':'يتمرّن عليها في جنينة نبتة ببلاش'}</b>${t.age<3?`<small class="agen">اللعبة الحقيقية دي للصغيرين (${ageTxt(t)})، لكن ألعاب جنينة نبتة الرقمية لسن ٣ لـ ٦ سنين، فهي لما يكبر.</small>`:''}<div>${G.map(([g,ic,n])=>`<button type="button" class="tgb" data-pg="${g}">${ic} ${n}</button>`).join('')}</div></div>`:''}
+  ${t.tip?`<div class="tip"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.7 1.3 1.5 1.5 2.2h4.2c.2-.7.7-1.5 1.5-2.2A6 6 0 0 0 12 3z"/><path d="M10 19h4"/><path d="M10.5 21h3"/></svg></span><span><b>إزاي تلعبوها سوا:</b> ${t.tip}</span></div>`:''}
+  ${G.length?`<div class="tgame"><b>${IC_GAME} ${t.age<3?'لما يكبر: يتمرّن على نفس المهارة في جنينة نبتة':'يتمرّن عليها في جنينة نبتة ببلاش'}</b>${t.age<3?`<small class="agen">اللعبة الحقيقية دي للصغيرين (${ageTxt(t)})، لكن ألعاب جنينة نبتة الرقمية لسن ٣ لـ ٦ سنين، فهي لما يكبر.</small>`:''}<div>${G.map(([g,ic,n])=>`<button type="button" class="tgb" data-pg="${g}">${n}</button>`).join('')}</div></div>`:''}
   ${rel.length?`<div class="rel"><h4>ألعاب في نفس الحوض</h4><div class="row">${rel.map(x=>`<button type="button" class="mini" data-open="${x.id}" style="${vars(x.cat)}"><img src="${th(x)}" alt="" loading="lazy"><span>${x.n}</span></button>`).join('')}</div></div>`:''}</div></div>`;
- $('#prodFoot').innerHTML=`<span class="pr">${priceTxt(t)}</span><span class="acts"><button class="fav ${favs[t.id]?'on':''}" type="button" data-fav="${t.id}" aria-label="مفضلة">${favs[t.id]?'❤️':'🤍'}</button>${t.out?'<span>خلصت مؤقتاً</span>':`<button class="btn p" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ أضف للسلة'}</button>`}</span>`;
+ $('#prodFoot').innerHTML=`<span class="pr">${priceTxt(t)}</span><span class="acts"><button class="fav ${favs[t.id]?'on':''}" type="button" data-fav="${t.id}" aria-label="مفضلة">${favs[t.id]?IC_HEART:IC_HEART_O}</button>${t.out?'<span>خلصت مؤقتاً</span>':`<button class="btn p" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ أضف للسلة'}</button>`}</span>`;
  pp.dataset.id=t.id;closeDrawers();pp.classList.add('on');pp.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('#prodBody').scrollTop=0;
  const z=$('#zoom');z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')});
  z.addEventListener('click',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');z.classList.toggle('z')});
@@ -830,14 +848,14 @@ function renderCart(){const L=cartLines();
   <label for="oAddr">العنوان<textarea id="oAddr" rows="2" autocomplete="street-address" required>${esc(draft.addr)}</textarea></label>
   <label for="oNote">ملاحظات (اختياري)<input id="oNote" value="${esc(draft.note)}" placeholder="مثلاً: هدية لعيد ميلاد"></label>
   <span class="err" id="oErr" role="alert" hidden></span>
-  <button class="btn p" type="submit">💬 جهّز رسالة الطلب</button>`
+  <button class="btn p" type="submit">${IC_CHAT} جهّز رسالة الطلب</button>`
  :`<form class="order" id="orderF" novalidate><h4>نسأل عن السعر والتوفر</h4>
   <p class="onote">مش محتاجين عنوانكم دلوقتي. نردّ عليكم بالسعر والتوفر ومصاريف الشحن لمحافظتكم، ولما توافقوا ناخد العنوان.</p>
   <label for="oGov">المحافظة (عشان نحسب الشحن)<select id="oGov" required><option value="">اختاروا المحافظة</option>${GOV.map(g=>`<option ${draft.gov===g?'selected':''}>${g}</option>`).join('')}</select></label>
   <label for="oName">الاسم (اختياري)<input id="oName" autocomplete="name" value="${esc(draft.name)}"></label>
   <label for="oNote">ملاحظات (اختياري)<input id="oNote" value="${esc(draft.note)}" placeholder="مثلاً: هدية لعيد ميلاد بنتي ٣ سنين"></label>
   <span class="err" id="oErr" role="alert" hidden></span>
-  <button class="btn p" type="submit">💬 اسألوا عن السعر</button>`}
+  <button class="btn p" type="submit">${IC_CHAT} اسألوا عن السعر</button>`}
  </form><div id="oDone"></div>`;
  $('#orderF').addEventListener('input',()=>{const v=id=>$('#'+id)?$('#'+id).value:(draft[id.slice(1).toLowerCase()]||'');draft={name:v('oName'),phone:v('oPhone'),gov:v('oGov'),addr:v('oAddr'),note:v('oNote')};try{localStorage.setItem('nabta-draft',JSON.stringify(draft))}catch(e){}});
  $('#orderF').addEventListener('submit',submitOrder)}
@@ -847,7 +865,7 @@ function submitAsk(){const f={name:$('#oName').value.trim(),gov:$('#oGov').value
  $('#oGov').setAttribute('aria-invalid',!f.gov);if(!f.gov){$('#oErr').textContent='اختاروا المحافظة عشان نقولكم مصاريف الشحن.';$('#oErr').hidden=false;$('#oGov').focus();return}$('#oErr').hidden=true;
  const L=cartLines();
  const msg=`أهلاً نبتة 🌱 ممكن أعرف السعر والتوفر ومصاريف الشحن لـ:\n\n${L.map(({t,q})=>`• ${t.n} × ${q}`).join('\n')}\n\nالمحافظة: ${f.gov}${f.name?'\nالاسم: '+f.name:''}${f.note?'\nملاحظات: '+f.note:''}`;
- const box=$('#oDone');box.innerHTML=`<div class="okmsg">رسالة السؤال جاهزة واتنسخت. ابعتوها لنا على واتساب أو الماسنجر، ونردّ بالسعر والتوفر والشحن. لو وافقتوا بناخد العنوان ونجهّز الطلب.</div><div class="msg" id="oMsg"></div><div class="ctas" style="margin-top:10px"><button class="btn s" type="button" id="oCopy">انسخ الرسالة</button>${WA?`<a class="btn p wab" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">🟢 ابعتوها واتساب</a>`:''}<a class="btn ${WA?'s':'p'}" href="${PAGE}" target="_blank" rel="noopener">💬 افتح ماسنجر نبتة</a></div>`;
+ const box=$('#oDone');box.innerHTML=`<div class="okmsg">رسالة السؤال جاهزة واتنسخت. ابعتوها لنا على واتساب أو الماسنجر، ونردّ بالسعر والتوفر والشحن. لو وافقتوا بناخد العنوان ونجهّز الطلب.</div><div class="msg" id="oMsg"></div><div class="ctas" style="margin-top:10px"><button class="btn s" type="button" id="oCopy">انسخ الرسالة</button>${WA?`<a class="btn p wab" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${IC_WA} ابعتوها واتساب</a>`:''}<a class="btn ${WA?'s':'p'}" href="${PAGE}" target="_blank" rel="noopener">${IC_CHAT} افتح ماسنجر نبتة</a></div>`;
  $('#oMsg').textContent=msg;
  const copy=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#oMsg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#oCopy').textContent='اتحددت، انسخوها'};
   try{navigator.clipboard.writeText(msg).then(()=>{$('#oCopy').textContent='اتنسخت ✓'},sel)}catch(_){sel()}};
@@ -857,14 +875,14 @@ function submitOrder(e){e.preventDefault();if(!$('#oPhone'))return submitAsk();c
  const bad=miss.find(x=>x[1]);if(bad){$('#oErr').textContent=f.phone&&!okPhone(f.phone)&&bad[0]==='oPhone'?'رقم الموبايل لازم يكون ١١ رقم ويبدأ بـ 01، مثلاً 01012345678':'كمّلوا الاسم ورقم الموبايل والمحافظة والعنوان.';$('#oErr').hidden=false;$('#'+bad[0]).focus();return}$('#oErr').hidden=true;f.phone=toEn(f.phone).replace(/[\s\-()]/g,'');
  const L=cartLines(),known=L.every(x=>x.t.price),sum=L.reduce((a,x)=>a+(x.t.price||0)*x.q,0);
  const msg=`طلب جديد من موقع نبتة 🌱\n\n${L.map(({t,q})=>`• ${t.n} × ${q}${t.price?' ('+t.price*q+' ج.م)':''}`).join('\n')}\n${known?'\nالإجمالي: '+sum+' ج.م\n':''}\nالاسم: ${f.name}\nالموبايل: ${f.phone}\nالمحافظة: ${f.gov}\nالعنوان: ${f.addr}${f.note?'\nملاحظات: '+f.note:''}`;
- const box=$('#oDone');box.innerHTML=`<div class="okmsg">الرسالة جاهزة. ابعتوها لنا على واتساب أو الماسنجر، وهنرد عليكم ونأكد التفاصيل.</div><div class="msg" id="oMsg"></div><div class="ctas" style="margin-top:10px"><button class="btn s" type="button" id="oCopy">انسخ الرسالة</button>${WA?`<a class="btn p wab" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">🟢 ابعتوها واتساب</a>`:''}<a class="btn ${WA?'s':'p'}" href="${PAGE}" target="_blank" rel="noopener">💬 افتح ماسنجر نبتة</a></div>`;
+ const box=$('#oDone');box.innerHTML=`<div class="okmsg">الرسالة جاهزة. ابعتوها لنا على واتساب أو الماسنجر، وهنرد عليكم ونأكد التفاصيل.</div><div class="msg" id="oMsg"></div><div class="ctas" style="margin-top:10px"><button class="btn s" type="button" id="oCopy">انسخ الرسالة</button>${WA?`<a class="btn p wab" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${IC_WA} ابعتوها واتساب</a>`:''}<a class="btn ${WA?'s':'p'}" href="${PAGE}" target="_blank" rel="noopener">${IC_CHAT} افتح ماسنجر نبتة</a></div>`;
  $('#oMsg').textContent=msg;
  const copy=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#oMsg'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('#oCopy').textContent='اتحددت، انسخوها'};
   try{navigator.clipboard.writeText(msg).then(()=>{$('#oCopy').textContent='اتنسخت ✓'},sel)}catch(_){sel()}};
  copy();$('#oCopy').addEventListener('click',copy);box.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const el=$('#cartN');el.textContent=AR(n);el.classList.toggle('zero',!n);el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),250)}
 function addCart(id){cart[id]=(cart[id]||0)+1;saveCart();badge();grid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
-function toggleFav(id){favs[id]?delete favs[id]:favs[id]=1;saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.textContent=favs[id]?'❤️':'🤍';b.classList.toggle('on',!!favs[id]);b.setAttribute('aria-pressed',!!favs[id])});toast(favs[id]?'اتضافت للمفضلة ❤️':'اتشالت من المفضلة');if(sortBy==='fav')grid()}
+function toggleFav(id){favs[id]?delete favs[id]:favs[id]=1;saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.innerHTML=favs[id]?IC_HEART:IC_HEART_O;b.classList.toggle('on',!!favs[id]);b.setAttribute('aria-pressed',!!favs[id])});toast(favs[id]?'اتضافت للمفضلة':'اتشالت من المفضلة');if(sortBy==='fav')grid()}
 
 const ov=$('#gameOv');let fr=null;
 function openGame(g){const src='game.html'+(g?'#g='+g:'');if(fr&&g){try{fr.contentWindow.location.hash='g='+g}catch(_){fr.src=src}}
@@ -882,7 +900,7 @@ document.addEventListener('click',e=>{const T=e.target;
  if(T.closest('[data-more]')){showAll=true;grid();return}
  const nw=T.closest('[data-nw]');if(nw){const r=$('#newRow');r.scrollBy({left:(+nw.dataset.nw)*r.clientWidth*.8,behavior:'smooth'});return}
  const fv=T.closest('[data-fav]');if(fv){e.preventDefault();toggleFav(fv.dataset.fav);return}
- if(T.closest('[data-share]')){const id=$('#prod').dataset.id,u=location.href.split('#')[0]+'#p-'+id;try{navigator.clipboard.writeText(u).then(()=>toast('اتنسخ لينك اللعبة 🔗'),()=>toast(u))}catch(_){toast(u)}return}
+ if(T.closest('[data-share]')){const id=$('#prod').dataset.id,u=location.href.split('#')[0]+'#p-'+id;try{navigator.clipboard.writeText(u).then(()=>toast('اتنسخ لينك اللعبة'),()=>toast(u))}catch(_){toast(u)}return}
  const op=T.closest('[data-open]');if(op){e.preventDefault();openProd(op.dataset.open,op.closest('.pk')||op);return}
  if(T.closest('#cartBtn')){closeAll();renderCart();show('cart');return}
  if(T.closest('#prod [data-close]')){closeProd();return}
@@ -897,19 +915,19 @@ $('#sortSel').addEventListener('change',e=>{sortBy=e.target.value;grid()});
 
 /* parents' corner: the same 9 skills the game builds, each with real toys + a matching game */
 const SKILLS=[
- ['🔢','العد والجمع','بنعد الثمار ونجمع مجموعتين صغيرين',['العد','العدّ','الأرقام'],'count','#0a9fa1'],
- ['🎨','الألوان','بنميّز الألوان من الخضار والفاكهة',['الألوان','تمييز الألوان'],'color','#e8127c'],
- ['🔤','الحروف','بنعرف أول حرف في اسم كل نبتة',['الحروف','الكتابة'],'letter','#a87400'],
- ['🔁','المنطق','بنكمّل النمط ونفكر إيه اللي جاي',['التفكير','حل المشكلات','التصنيف'],'pattern','#7a4fd0'],
- ['🧠','الذاكرة والتركيز','بنفتكر مكان الكروت ونلاقي الشبيه',['التركيز'],'memory','#1f8fd6'],
- ['🕹️','التنسيق والسرعة','بنحرّك نبتة ونخطط مين نسقيه الأول',['تآزر العين واليد','التتبع بالعين','الحركة'],'catch','#d9661a'],
- ['🌱','الصبر والمسؤولية','النبتة محتاجة مية ورعاية عشان تكبر',['الاعتماد على النفس','الاستقلالية'],null,'#6f9a10'],
- ['🏗️','البناء والتخطيط','بنخطط ونبني ونجرّب أشكال جديدة',['البناء','التركيب'],'build','#0a9496'],
- ['🔬','علوم وطبيعة','معلومات بسيطة عن النباتات والطبيعة',['STEM'],'weather','#2c8a4b']];
+ [IC_NUM,'العد والجمع','بنعد الثمار ونجمع مجموعتين صغيرين',['العد','العدّ','الأرقام'],'count','#0a9fa1'],
+ [IC_DROP,'الألوان','بنميّز الألوان من الخضار والفاكهة',['الألوان','تمييز الألوان'],'color','#e8127c'],
+ [IC_A,'الحروف','بنعرف أول حرف في اسم كل نبتة',['الحروف','الكتابة'],'letter','#a87400'],
+ [IC_REP,'المنطق','بنكمّل النمط ونفكر إيه اللي جاي',['التفكير','حل المشكلات','التصنيف'],'pattern','#7a4fd0'],
+ [IC_BULB,'الذاكرة والتركيز','بنفتكر مكان الكروت ونلاقي الشبيه',['التركيز'],'memory','#1f8fd6'],
+ [IC_TGT,'التنسيق والسرعة','بنحرّك نبتة ونخطط مين نسقيه الأول',['تآزر العين واليد','التتبع بالعين','الحركة'],'catch','#d9661a'],
+ [IC_LEAF26,'الصبر والمسؤولية','النبتة محتاجة مية ورعاية عشان تكبر',['الاعتماد على النفس','الاستقلالية'],null,'#6f9a10'],
+ [IC_BLDS,'البناء والتخطيط','بنخطط ونبني ونجرّب أشكال جديدة',['البناء','التركيب'],'build','#0a9496'],
+ [IC_FLASK,'علوم وطبيعة','معلومات بسيطة عن النباتات والطبيعة',['STEM'],'weather','#2c8a4b']];
 const skToys=k=>TOYS.filter(t=>t.sk.some(x=>k[3].includes(x)));
 $('#skg').innerHTML=SKILLS.map((k,i)=>{const L=skToys(k);return `<button type="button" class="skc" data-skill="${i}" style="--k:${k[5]}"><span class="ic">${k[0]}</span><b>${k[1]}</b><p>${k[2]}</p>
  <span class="tt">${L.slice(0,4).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span>
- <span class="acts"><span>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</span>${k[4]?`<span class="pg" data-pg="${k[4]}">🎮 جرّبوها في الجنينة</span>`:`<span class="pg" data-play>🌱 نزرع في الجنينة</span>`}</span></button>`}).join('');
+ <span class="acts"><span>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</span>${k[4]?`<span class="pg" data-pg="${k[4]}">${IC_GAME} جرّبوها في الجنينة</span>`:`<span class="pg" data-play>${IC_LEAF} نزرع في الجنينة</span>`}</span></button>`}).join('');
 document.addEventListener('click',e=>{if(e.target.closest('[data-pg],[data-play]'))return;const b=e.target.closest('[data-skill]');if(!b)return;const k=SKILLS[+b.dataset.skill];
  cat='all';age=null;rail();chips();query='';$('#q').value='';const ids=new Set(skToys(k).map(t=>t.id));
  $('#grid').innerHTML=TOYS.filter(t=>ids.has(t.id)).map(card).join('');$('#count').textContent='مهارة «'+k[1]+'» · '+AR(ids.size)+(ids.size>2&&ids.size<11?' ألعاب':' لعبة')+' · ';
@@ -931,22 +949,22 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!d.nab
 {const STORE_LINK='https://nabilmokhtar95-alt.github.io/nabta/';
  const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);
  const U=real?location.origin+location.pathname:STORE_LINK,T='جنينة نبتة 🌱 ألعاب تعليمية حقيقية للأطفال، ولعبة ببلاش على الموبايل: ';
- $('#shU').textContent=U;$('#shWa').href='https://wa.me/?text='+encodeURIComponent(T+U);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U);
- $('#shCp').onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#shU'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('اتحدد اللينك، انسخوه')};try{navigator.clipboard.writeText(U).then(()=>toast('اتنسخ اللينك 🔗'),sel)}catch(_){sel()}}}
+ if($('#shU')){$('#shU').textContent=U;$('#shWa').href='https://wa.me/?text='+encodeURIComponent(T+U);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U);
+ $('#shCp').onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#shU'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('اتحدد اللينك، انسخوه')};try{navigator.clipboard.writeText(U).then(()=>toast('اتنسخ اللينك'),sel)}catch(_){sel()}}}}
 
 /* ready-made gift sets per age: one tap adds the whole set to the cart */
 const GIFTS=[
- ['🍼','هدية السبوع وأول سنة','من الولادة','#d6457a','#ffe3ee',['pianomat','rattles','balls','babyphone']],
- ['🧸','هدية سنة ونص لسنتين','من سنة ونص','#d9661a','#ffe9d6',['spinner','octopus','fruitapple','animalpuzzle']],
- ['🎨','هدية ٣ سنين','٣ سنين','#0a9496','#dcf3f1',['kitchen','eggs','dino','magboard']],
- ['🚀','هدية ٤ لـ ٦ سنين','٤ لـ ٦ سنين','#1f8fd6','#e0f1ff',['gearblocks','takeapart','boxing','markers']]];
+ [IC_GIFT,'هدية السبوع وأول سنة','من الولادة','#d6457a','#ffe3ee',['pianomat','rattles','balls','babyphone']],
+ [IC_GIFT,'هدية سنة ونص لسنتين','من سنة ونص','#d9661a','#ffe9d6',['spinner','octopus','fruitapple','animalpuzzle']],
+ [IC_GIFT,'هدية ٣ سنين','٣ سنين','#0a9496','#dcf3f1',['kitchen','eggs','dino','magboard']],
+ [IC_GIFT,'هدية ٤ لـ ٦ سنين','٤ لـ ٦ سنين','#1f8fd6','#e0f1ff',['gearblocks','takeapart','boxing','markers']]];
 function gifts(){$('#gfg').innerHTML=GIFTS.map(([ic,n,ag,c,cs,ids],k)=>{const L=ids.map(i=>byId[i]).filter(t=>t&&!t.out);if(!L.length)return'';const all=L.every(t=>cart[t.id]);
  return `<article class="gf" style="--c:${c};--c-soft:${cs}"><div class="col">${L.slice(0,4).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}<span class="bow" aria-hidden="true">${ic}</span></div>
  <div class="bd"><span class="ag">${ag} · ${AR(L.length)} ألعاب</span><b>${n}</b><ul>${L.map(t=>`<li><button type="button" class="lk" data-open="${t.id}">${t.n}</button></li>`).join('')}</ul>
- <button type="button" class="btn ${all?'on':''}" data-gift="${k}">${all?'✓ الهدية في السلة':'🎁 ضيف الهدية كلها للسلة'}</button></div></article>`}).join('')}
+ <button type="button" class="btn ${all?'on':''}" data-gift="${k}">${all?'✓ الهدية في السلة':IC_GIFT+' ضيف الهدية كلها للسلة'}</button></div></article>`}).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gift]');if(!b)return;const ids=GIFTS[+b.dataset.gift][5].filter(i=>byId[i]&&!byId[i].out);
- ids.forEach(i=>{if(!cart[i])cart[i]=1});saveCart();badge();grid();quiz();gifts();toast('الهدية اتضافت للسلة 🎁 ('+AR(ids.length)+' ألعاب)')});
-rail();newRow();beds();chips();grid();badge();quiz();gifts();
+ ids.forEach(i=>{if(!cart[i])cart[i]=1});saveCart();badge();grid();quiz();gifts();toast('الهدية اتضافت للسلة ('+AR(ids.length)+' ألعاب)')});
+rail();newRow();ageRow();beds();chips();grid();badge();quiz();gifts();
 
 /* ===== app layer ===== */
 {const still=matchMedia('(prefers-reduced-motion: reduce)').matches,tn=$('#tabN');
@@ -972,7 +990,7 @@ rail();newRow();beds();chips();grid();badge();quiz();gifts();
    r.onresult=ev=>{const t=[...ev.results].map(x=>x[0].transcript).join(' ').replace(/[.،؟!]/g,'').trim();$('#q').value=t;$('#q').dispatchEvent(new Event('input',{bubbles:true}))};
    r.onerror=ev=>{if(ev.error==='not-allowed'||ev.error==='service-not-allowed')toast('اسمحوا للميكروفون عشان البحث بالصوت')};
    r.onend=()=>{r=null;mic.classList.remove('on');mic.setAttribute('aria-label','بحث بالصوت');if($('#q').value)$('#grid').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
-   try{r.start();toast('قولوا اسم اللعبة أو المهارة 🎙️')}catch(_){r=null;mic.classList.remove('on')}})}
+   try{r.start();toast('قولوا اسم اللعبة أو المهارة')}catch(_){r=null;mic.classList.remove('on')}})}
 }
 if(location.hash==='#play')setTimeout(()=>openGame(),300);
 {const m=location.hash.match(/^#p-([\w-]+)$/);if(m&&byId[m[1]])setTimeout(()=>openProd(m[1]),200)}
@@ -980,7 +998,7 @@ if(location.hash==='#play')setTimeout(()=>openGame(),300);
 <script>
 (function(){
  const PAGES=['home','toys','stories','garden'];
- const SEL2PAGE={'#ages':'toys','#shop':'toys','#gifts':'toys','#beds':'toys','#skills':'toys','#finder':'toys','#toys':'toys','#stories':'stories','#garden':'garden','#game':'garden','#how':'home','#faq':'home','#top':'home','#home':'home'};
+ const SEL2PAGE={'#ages':'toys','#shop':'toys','#gifts':'toys','#beds':'toys','#skills':'toys','#finder':'toys','#toys':'toys','#stories':'stories','#garden':'garden','#game':'garden','#how':'home','#contact':'home','#faq':'toys','#top':'home','#home':'home'};
  const ROOTS=['#top','#home','#toys','#stories','#garden'];
  function show(name,sel){
   if(PAGES.indexOf(name)<0)name='home';
