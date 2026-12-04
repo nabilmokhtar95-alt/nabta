@@ -370,7 +370,7 @@ button:disabled{cursor:default}
 .pztray{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:420px;padding:10px 12px 14px;background:linear-gradient(180deg,#f8e6bd,#e6cb95 60%,#d9b87c);border-radius:18px 18px 24px 24px;box-shadow:0 6px 0 #b8934f,inset 0 0 0 3px #fffaf0,0 10px 16px rgba(60,40,10,.18);min-height:60px;touch-action:none}
 .pzp{border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.22),0 0 0 2px #fff;cursor:grab;touch-action:none;flex:none;transition:transform .15s}
 .pzp.sel{box-shadow:0 0 0 4px var(--leaf),0 6px 10px rgba(0,0,0,.25);transform:scale(1.08)}
-.pzp.drag{pointer-events:none;box-shadow:0 12px 24px rgba(0,0,0,.3),0 0 0 3px var(--leaf);transition:none}
+.pzp.drag{animation:none;margin:0;pointer-events:none;box-shadow:0 12px 24px rgba(0,0,0,.3),0 0 0 3px var(--leaf);transition:none}
 .pzp.done{cursor:default}
 .pzph{flex:none;border-radius:8px;background:rgba(10,128,131,.08);outline:2px dashed rgba(10,128,131,.25)}
 .pzp.bad{animation:shake .35s;box-shadow:0 0 0 3px var(--berry)}
@@ -1722,6 +1722,10 @@ body.ng .pcacts{grid-template-columns:repeat(4,1fr)!important}
 .bathw .bbar b{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#8fd6ff,#3fb4ef);transition:width .1s}
 body.ng:not(.gpar) .stars i,body.ng:not(.gpar) .amb,body.ng:not(.gpar) .cloud,body.ng:not(.gpar) #gwrap *{animation-play-state:paused!important}
 body.ng:not(.gpar) .amb{display:none}
+#v-garden{transition:opacity .45s ease}
+body.ngwait:not(.gpar) #v-garden{opacity:0;pointer-events:none}
+#v-garden{transition:opacity .45s ease}
+body.ngwait:not(.gpar) #v-garden{opacity:0;pointer-events:none}
 .dayx .stars{display:none}
 /* inside a game the play area gets the whole height; the game header has its own back arrow */
 body.ingame .tabs{display:none}
@@ -2462,8 +2466,8 @@ const SPR={};
 function sprite(key,w,h,ox,oy,fn){if(SPR[key])return SPR[key];const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const x=cv.getContext('2d');x.scale(2,2);x.translate(ox,oy);fn(x);SPR[key]=cv;return cv}
 // hand-made 3D plant art (seed → sprout → growing → ready, thirsty, and the picked fruit); drawn art is the fallback
 const PART={"carrot": {"seed": "ga/924bec873c5e.webp", "sprout": "ga/54aba484ed0b.webp", "grow": "ga/8d0dd9e0ef91.webp", "ready": "ga/8d0dd9e0ef91.webp", "wilt": "ga/cc7c4e012a75.webp", "item": "ga/11493fb1be1d.webp"}, "tulip": {"seed": "ga/32d4e889520b.webp", "sprout": "ga/c6be318c7310.webp", "grow": "ga/982fe358dca1.webp", "ready": "ga/3c7c7446d740.webp", "wilt": "ga/94d87ed6cd72.webp", "item": "ga/8a08c4da6399.webp"}, "strawberry": {"seed": "ga/ac4ee6ac04c9.webp", "sprout": "ga/cc8d828a8876.webp", "grow": "ga/d0ecf8e30f0d.webp", "ready": "ga/1b8a69095d83.webp", "wilt": "ga/7afa316951aa.webp", "item": "ga/ec85e5b5ef48.webp"}, "sunflower": {"seed": "ga/4b53b963d6c2.webp", "sprout": "ga/cf00e795dc68.webp", "grow": "ga/d7b69f9617bb.webp", "ready": "ga/c4f9657222c1.webp", "wilt": "ga/530ce3dbfdb0.webp", "item": "ga/37fd048a54f8.webp"}, "tomato": {"seed": "ga/8f87bdf5e762.webp", "sprout": "ga/277aa9909790.webp", "grow": "ga/252a6a158b6d.webp", "ready": "ga/c0c9b8c89241.webp", "wilt": "ga/d002c74b731c.webp", "item": "ga/e9c3ed11f519.webp"}, "corn": {"seed": "ga/2d2edbbed5fb.webp", "sprout": "ga/2cdb498a553c.webp", "grow": "ga/6db3c3026d3a.webp", "ready": "ga/b5acc7b7c823.webp", "wilt": "ga/5f43b98ba003.webp", "item": "ga/54b1d74d6942.webp"}, "watermelon": {"seed": "ga/b824062fb143.webp", "sprout": "ga/248d1a8348f4.webp", "grow": "ga/bb92a2a67ad6.webp", "ready": "ga/05808cf96f35.webp", "wilt": "ga/c9fc54d4eda7.webp", "item": "ga/a0d1b6fb3538.webp"}, "rose": {"seed": "ga/f5b023bcc68e.webp", "sprout": "ga/5ccb0badc8b7.webp", "grow": "ga/64104b292047.webp", "ready": "ga/16a458480c19.webp", "wilt": "ga/c1286cb82e20.webp", "item": "ga/934c9473b524.webp"}, "pumpkin": {"seed": "ga/d9444b3aab36.webp", "sprout": "ga/c44e3f889285.webp", "grow": "ga/b38936fa762b.webp", "ready": "ga/68e1f8504b2a.webp", "wilt": "ga/23d6687e4157.webp", "item": "ga/86319bd231db.webp"}, "blossom": {"seed": "ga/d68dd00eb116.webp", "sprout": "ga/d0e1fc9847fa.webp", "grow": "ga/52831710ce0a.webp", "ready": "ga/47de96104632.webp", "wilt": "ga/65a07fb75f99.webp", "item": "ga/41cc042fac3e.webp"}, "clover": {"seed": "ga/c5429d2ec30e.webp", "sprout": "ga/1f4aa49c2ea6.webp", "grow": "ga/3f1fae69fdcf.webp", "ready": "ga/207298a5e787.webp", "wilt": "ga/12f37aec56c2.webp", "item": "ga/6768ad386f56.webp"}, "pepper": {"seed": "ga/2fa5a57d4d1c.webp", "sprout": "ga/97eb629dfbe9.webp", "grow": "ga/36da4d7771e5.webp", "ready": "ga/db2ae980c675.webp", "wilt": "ga/ef6be70b8d2c.webp", "item": "ga/39336f2bae18.webp"}, "eggplant": {"seed": "ga/3b036aae7814.webp", "sprout": "ga/a44eb33aa29e.webp", "grow": "ga/8b71bb746134.webp", "ready": "ga/701cb14b7746.webp", "wilt": "ga/91a7f5a69b95.webp", "item": "ga/20412c676b63.webp"}, "grapes": {"seed": "ga/0716215f58fd.webp", "sprout": "ga/d9ca906eca6f.webp", "grow": "ga/479a563292ae.webp", "ready": "ga/7ec588b775c7.webp", "wilt": "ga/478f6c68c228.webp", "item": "ga/a0c95434d227.webp"}},PIMG={};let PARTN=0;
-for(const id in PART)for(const k in PART[id]){const i=new Image();i.onload=()=>{PARTN++};i.src=PART[id][k];(PIMG[id]=PIMG[id]||{})[k]=i}
-const partReady=id=>PIMG[id]&&Object.values(PIMG[id]).every(i=>i.complete&&i.naturalWidth);
+function partLoad(id){if(PIMG[id]||!PART[id])return;PIMG[id]={};for(const k in PART[id]){const im=new Image();im.decoding='async';im.onload=()=>{PARTN++};im.src=PART[id][k];PIMG[id][k]=im}}
+const partReady=id=>{partLoad(id);return !!PIMG[id]&&Object.values(PIMG[id]).every(i=>i.complete&&i.naturalWidth)};
 const PASPR={};
 function plantArtSpr(p,st,wilt){const k=p.id+':'+st+':'+(wilt?1:0);if(PASPR[k])return PASPR[k];const set=PIMG[p.id],im=wilt&&st<3?set.wilt:[set.seed,set.sprout,set.grow,set.ready][st];
   const cv=document.createElement('canvas');cv.width=240;cv.height=300;const x=cv.getContext('2d');const hf=wilt&&st<3?.8:[.4,.56,.8,1][st],mh=270*hf,mw=230;const sc=Math.min(mw/im.naturalWidth,mh/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;
@@ -4070,7 +4074,7 @@ function nextPuzzle2(){
   $('#stageIn').innerHTML=`<div class="qrow"><div class="q">${Q.say}</div>${sayBtn}</div>
    <div class="pzb" id="pzb" dir="ltr" style="width:${BW}px;height:${BH}px;grid-template-columns:repeat(${cols},${pw}px);grid-template-rows:repeat(${rows},${ph}px)"><div class="pzghost" style="background-image:url(${img});background-size:${BW}px ${BH}px;${L>=4?'opacity:.22':''}"></div>${Array.from({length:n},(_,i)=>`<div class="pzs" data-s="${i}"></div>`).join('')}</div>
    <div class="pztray" id="pzt"></div>
-   ${one?'<div class="how">لمس القطعة وهي تركّب لوحدها</div>':'<div class="how">نسحب كل حتة لمكانها، أو نلمس الحتة وبعدين نلمس مكانها</div>'}`;
+   ${one?'<div class="how">نسحب القطعة لمكانها</div>':'<div class="how">نسحب كل حتة لمكانها، أو نلمس الحتة وبعدين نلمس مكانها</div>'}`;
   try{$('#stage').scrollIntoView({block:'start'})}catch(e){}
   if(one)pz2Next();
   else{
@@ -4088,8 +4092,7 @@ function pz2Next(){
   const el=document.createElement('div');el.className='pzp pzBig';el.dataset.p=i;t.appendChild(el);
   pzStyle(el,true);
   document.querySelectorAll('#pzb .pzs').forEach(sl=>sl.classList.toggle('pzPulse',+sl.dataset.s===i&&!sl.firstChild));
-  el.addEventListener('click',()=>pz2Place(el,i));
-  $('#pzb').onclick=e=>{const sl=e.target.closest('.pzs');if(sl&&+sl.dataset.s===i)pz2Place(el,i)};
+  if(!t._pzd){t._pzd=1;t.addEventListener('pointerdown',pzDown)}
 }
 function pz2Place(el,i){
   if(!PZ||el._fly||el.classList.contains('done'))return;el._fly=1;
@@ -4112,9 +4115,11 @@ function pz2Place(el,i){
 }
 function pzTry2(el,slot){
   if(!PZ)return;document.querySelectorAll('.pzp.sel').forEach(x=>x.classList.remove('sel'));PZ.sel=null;
-  if(+slot.dataset.s===+el.dataset.p&&!slot.firstChild){if(el._ph){el._ph.remove();el._ph=null}el.classList.remove('drag');Object.assign(el.style,{position:'',left:'',top:'',zIndex:''});pzStyle(el,true);el.classList.add('done');slot.appendChild(el);LVLSTREAK=0;SND.place();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
-    if(!--PZ.left){SND.win();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1400)}}
-  else{PZ.miss++;SND.no();pzReset(el);el.classList.add('bad');slot.classList.add('bad');setTimeout(()=>{el.classList.remove('bad');slot.classList.remove('bad')},450);
+  if(+slot.dataset.s===+el.dataset.p&&!slot.firstChild){if(el._ph){el._ph.remove();el._ph=null}el.classList.remove('drag');Object.assign(el.style,{position:'',left:'',top:'',zIndex:''});pzStyle(el,true);el.classList.add('done');el.classList.remove('pzBig');slot.appendChild(el);LVLSTREAK=0;SND.place();burst(center(slot),['#ffe066','#7ad35b','#fff'],10);
+    document.querySelectorAll('#pzb .pzs').forEach(sl=>sl.classList.remove('pzPulse'));
+    if(!--PZ.left){SND.win();confetti(60);speak('برافو'+nm()+'! الصورة كملت');setTimeout(()=>{if(PZ)nextPuzzle2()},1400)}
+    else if(PZ.one){PZ.cur++;speak(rnd(['جميل!','كده صح!','تحفة!']));setTimeout(()=>{if(PZ&&PZ.one)pz2Next()},650)}}
+  else{PZ.miss++;SND.nope();pzReset(el);el.classList.add('bad');slot.classList.add('bad');setTimeout(()=>{el.classList.remove('bad');slot.classList.remove('bad')},450);
     const home=document.querySelector(`#pzb .pzs[data-s="${el.dataset.p}"]`);
     if(home&&!home.firstChild){home.classList.add('pzPulse');setTimeout(()=>home.classList.remove('pzPulse'),1800)}
     speak('مش هنا... بص النور فين')}
@@ -4126,6 +4131,7 @@ function pzDown(ev){
     if(!moved){moved=true;document.querySelectorAll('.pzp.sel').forEach(x=>x.classList.remove('sel'));PZ.sel=null;const ph=document.createElement('div');ph.className='pzph';ph.style.width=el.style.width;ph.style.height=el.style.height;el._ph=ph;el.before(ph);document.body.appendChild(el);pzStyle(el,true);el.classList.add('drag');el.style.position='fixed';el.style.zIndex=90}
     el.style.left=(e.clientX-PZ.pw/2)+'px';el.style.top=(e.clientY-PZ.ph/2)+'px'};
   const up=e=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);if(!PZ)return;
+    if(!moved&&PZ.one){const home=document.querySelector(`#pzb .pzs[data-s="${el.dataset.p}"]`);if(home){home.classList.add('pzPulse');setTimeout(()=>home.classList.remove('pzPulse'),1600)}speak('نسحبها لمكانها');return}
     if(!moved){const was=el.classList.contains('sel');document.querySelectorAll('.pzp.sel').forEach(x=>x.classList.remove('sel'));if(!was){el.classList.add('sel');PZ.sel=el}else PZ.sel=null;return}
     const t=document.elementFromPoint(e.clientX,e.clientY),slot=t&&t.closest('.pzs');
     if(slot)pzTry2(el,slot);else pzReset(el)};
@@ -5401,7 +5407,6 @@ function rebuildScenes(){
   if(st&&typeof curGame!=='undefined'&&curGame){const u=gameScene(curGame.id,0,480,600);if(u)st.style.setProperty('--scn',`url('${u}')`)}
   if(document.querySelector('.hub.kgrid')){document.querySelectorAll('.hub.kgrid .gcard[data-game] .thumb').forEach(t=>{delete t.dataset.p});try{fillThumbs()}catch(e){}}
 }
-for(const id in GSCN){for(const p of (GSCN[id].props||[]))propArt(p[0]);if(GSCN[id].shelf)['📕','📗','🧸','🪀','📘'].forEach(propArt);if(GSCN[id].frames)propArt('🌻')}
 function gameScene(id,ped,W,H){const key=id+(ped?'p':'')+W;if(GSC_CACHE[key])return GSC_CACHE[key];const g=GAMES.find(x=>x.id===id),sp=GSCN[id];if(!sp)return null;
   const cv=paintEnv({...sp,seed:id.length*31+id.charCodeAt(0),ped,edge:(HCATS.find(c=>c[0]===(g&&g.cat))||HCATS[0])[3]},W||400,H||300);
   const c=cv.getContext('2d'),k=(W||400)/480;
@@ -6005,10 +6010,12 @@ function ngMount(){const kg=$('#kg');if(!kg||$('#gGame'))return;const sc=$('#kgS
   const pb=document.createElement('button');pb.className='gparb ngpar';pb.textContent='👨‍👩‍👧';pb.setAttribute('aria-label','ركن الأهالي');pb.onclick=()=>{audio();SND.tap();document.body.classList.add('gpar');renderPlots(true)};sc.appendChild(pb)}
 const ngScene=()=>NG.game&&NG.game.scene&&NG.game.scene.getScene('garden');
 // the garden canvas follows its box (desktop window resize, phone rotation)
-function ngRestart(){if(!NG.game||NG.starting)return;try{NG.game.destroy(true)}catch(e){}NG.game=null;ngStart()}
+function ngRestart(){if(!NG.game||NG.starting)return;ngWaitOn();try{NG.game.destroy(true)}catch(e){}NG.game=null;ngStart()}
 {let rt=0;const chk=()=>{const h=$('#gGame');if(!h||!NG.game||NG.starting||view!=='garden'||document.body.classList.contains('gpar'))return;const w=Math.round(h.clientWidth*NG.D),hh=Math.round(h.clientHeight*NG.D);if(w<40||hh<40)return;if(Math.abs(w-NG.game.scale.width)>8||Math.abs(hh-NG.game.scale.height)>8)ngRestart()};
   addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(chk,300)});setInterval(chk,1500)}
-async function ngStart(){if(NG.game||NG.starting)return;NG.starting=true;try{await loadPhaser()}catch(e){NG.starting=false;return}
+function ngWaitOn(){document.body.classList.add('ngwait');clearTimeout(ngWaitOn.t);ngWaitOn.t=setTimeout(ngWaitOff,20000)}
+function ngWaitOff(){clearTimeout(ngWaitOn.t);document.body.classList.remove('ngwait')}
+async function ngStart(){if(NG.game||NG.starting)return;ngWaitOn();NG.starting=true;try{await loadPhaser()}catch(e){NG.starting=false;ngWaitOff();return}
   ngMount();document.body.classList.add('ng');ngBar();
   const urls=new Set();['pose_walk','pose_run','pose_water','pose_harvest','pose_cheer','pose_wave','face_sleep','face_think'].forEach(k=>urls.add(NP(k)));
   (S.zoo||[]).forEach(z=>['idle','happy','hungry','eat','sleep','dirty'].forEach(st=>{const u=ZI(z.e,st);if(u)urls.add(u)}));
@@ -6016,7 +6023,12 @@ async function ngStart(){if(NG.game||NG.starting)return;NG.starting=true;try{awa
   ['👆','❤️','😋','💤','🧼','🌱',...Object.values(PEMO)].forEach(em=>{const c=[...em].map(x=>x.codePointAt(0).toString(16)).filter(h=>h!=='fe0f');if(c.length)urls.add('tw/'+c.join('-')+'.svg')});
   NG.img={};await Promise.all([...urls].map(u=>new Promise(r=>{const i=new Image();i.onload=()=>{NG.img[u]=i;r()};i.onerror=r;i.src=u})));
   const host=$('#gGame');if(!host||view!=='garden'){NG.starting=false;return}NG.D=Math.min(2,devicePixelRatio||1);
-  NG.game=new Phaser.Game({type:Phaser.AUTO,parent:'gGame',transparent:false,backgroundColor:'#bfe9ff',scale:{mode:Phaser.Scale.NONE,width:Math.round(host.clientWidth*NG.D),height:Math.round(host.clientHeight*NG.D),zoom:1/NG.D},audio:{noAudio:true},scene:ngSceneClass()});NG.starting=false}
+  NG.game=new Phaser.Game({type:Phaser.AUTO,parent:'gGame',transparent:false,backgroundColor:'#bfe9ff',scale:{mode:Phaser.Scale.NONE,width:Math.round(host.clientWidth*NG.D),height:Math.round(host.clientHeight*NG.D),zoom:1/NG.D},audio:{noAudio:true},scene:ngSceneClass()});NG.starting=false;
+  {let n=0,stable=0;const tok=NG.wtok=(NG.wtok||0)+1;const w=()=>{if(tok!==NG.wtok)return;n++;const sc=ngScene(),h=$('#gGame');
+    if(sc&&sc.sys&&sc.sys.isActive()&&NG.game&&h){const ww=Math.round(h.clientWidth*NG.D),hh=Math.round(h.clientHeight*NG.D);
+      if(Math.abs(ww-NG.game.scale.width)>8||Math.abs(hh-NG.game.scale.height)>8){stable=0;ngRestart();return}
+      if(++stable>=5){requestAnimationFrame(()=>requestAnimationFrame(ngWaitOff));return}}
+    if(n<120)setTimeout(w,300);else ngWaitOff()};setTimeout(w,300)}}
 function ngStop(){if(NG.game){try{NG.game.destroy(true)}catch(e){}NG.game=null}document.body.classList.remove('ng')}
 function ngPlant(id,btn){const g=ngScene();if(!g)return;const n=Math.min(3,plotsFor(S.level));let k=-1;for(let j=0;j<n;j++)if(!S.plots[j]){k=j;break}
   if(k<0){SND.no();g.flashBeds();speak('الأحواض مليانة! نسقي ونحصد الأول');return}
@@ -6230,8 +6242,8 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
          b.tag.cont.setVisible(!!tt);b.tag.cont.y=this.bedY-this.U*(p?.4:.05)}}
       const bk=p&&p.growth<1?Math.round(p.growth*60):-1;if(b.bk!==bk){b.bk=bk;b.bar.clear();if(p&&p.growth<1){const w=this.U*.18;b.bar.fillStyle(0xffffff,.8).fillRoundedRect(b.x-w/2,this.bedY+this.U*.045,w,8*NG.D,4*NG.D);b.bar.fillStyle(0x3fa33a,1).fillRoundedRect(b.x-w/2,this.bedY+this.U*.045,Math.max(2,w*p.growth),8*NG.D,4*NG.D)}}})}
 }}
-{const o=setTab;setTab=function(id){o(id);if(id==='garden'&&!document.body.classList.contains('gpar'))setTimeout(ngStart,30);else if(id!=='garden')ngStop()}}
-{const o=closeTitle;closeTitle=function(tab){o(tab);if(tab==='garden')setTimeout(ngStart,60)}}
+{const o=setTab;setTab=function(id){if(id==='garden'&&!document.body.classList.contains('gpar')&&!NG.game)ngWaitOn();o(id);if(id==='garden'&&!document.body.classList.contains('gpar'))setTimeout(ngStart,30);else if(id!=='garden')ngStop()}}
+{const o=closeTitle;closeTitle=function(tab){if(tab==='garden'&&!NG.game)ngWaitOn();o(tab);if(tab==='garden')setTimeout(ngStart,60)}}
 setInterval(()=>{if(NG.game&&view==='garden')ngBar()},1500);
 
 /* perf: pause animations of game cards that are scrolled off screen */
@@ -6575,6 +6587,7 @@ function start(seed){
     if(S.hat==='glasses')S.look.face='sun';else if(S.hat&&S.hat!=='none'&&itemOf('head',S.hat).id===S.hat)S.look.head=S.hat;delete S.hats;delete S.hat}
   S.album=S.album||{};S.badges=S.badges||{};checkBadges(true);S.decor=S.decor||{};S.barn=S.barn||{};fillOrders();fillQuests();buildPlots();initStars();renderDecor();renderTrees();catchUp();renderPlots(true);updateQuestBar();updateTop();updateGardenTools();renderOrders();setMusic();
   openTitle();document.documentElement.classList.remove('boot');
+  ngWaitOn();setTimeout(()=>{try{loadPhaser().catch(()=>{})}catch(e){}},400);
   // deep links from the store: #g=<game id> opens that game, #toys opens our toys
   const deep=()=>{const h=location.hash,m=h.match(/g=(\w+)/),id=m&&m[1];const go=t=>{$('#title').hidden=true;document.body.classList.remove('ontitle');overlayOn=null;setTab(t)};
     if(id&&GAMES.some(g=>g.id===id)){go('play');setTimeout(()=>openGame(id),120)}else if(/play/.test(h))go('garden');else if(/toys/.test(h))go('toys')};
