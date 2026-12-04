@@ -7,12 +7,13 @@
 <meta name="theme-color" content="#0a9fa1">
 <meta property="og:title" content="متجر نبتة · ألعاب تعليمية + جنينة نبتة ببلاش">
 <meta property="og:description" content="ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، ولعبة جنينة نبتة ببلاش على الموبايل: ٤٥ لعبة بالصوت المصري.">
-<meta property="og:image" content="https://nabilmokhtar95-alt.github.io/nabta/img/og.png"><meta property="og:url" content="https://nabilmokhtar95-alt.github.io/nabta/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nabta-for-kids.pages.dev/img/og.png"><meta property="og:url" content="https://nabta-for-kids.pages.dev/"><meta property="og:type" content="website"><link rel="canonical" href="https://nabta-for-kids.pages.dev/"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&display=swap">
 <style>
+@font-face{font-family:"Nabta Digits";src:url(fonts/nabta-digits.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0660-0669,U+06F0-06F9;}
 /* layout: "seed shelf" — a garden-bed hero where Nabta waters the toy of the moment; a growth ruler (seed→sprout→plant→flower) is the age picker;
    toys are seed packets on a shelf; Nabta's gift finder; a night-garden band for the free game; 3-step order; FAQ; drawers slide from the start edge */
 :root{
@@ -20,7 +21,7 @@
  --teal:#0a9fa1;--teal-d:#06686a;--teal-soft:#dcf3ef;
  --lime:#b6d814;--lime-soft:#eef7cf;--berry:#e8127c;--berry-soft:#ffe2f0;--sun:#ffc928;--sun-soft:#fff4cf;
  --soil:#7a4b2a;--soil-soft:#f3e6da;--night:#0b3b3c;--night-ink:#e9fbf6;
- --display:"Lalezar","Readex Pro",system-ui,sans-serif;--ui:"Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;
+ --display:"Nabta Digits","Lalezar","Readex Pro",system-ui,sans-serif;--ui:"Nabta Digits","Readex Pro",system-ui,"Segoe UI",Tahoma,sans-serif;
  --gut-l:max(16px,env(safe-area-inset-left,0px));--gut-r:max(16px,env(safe-area-inset-right,0px));
  --shadow:0 1px 0 rgba(16,50,48,.04),0 14px 30px -16px rgba(16,60,56,.35);
 }
@@ -100,7 +101,7 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 
 .newin .row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;margin-top:14px}
 .mini{flex:none;width:160px;scroll-snap-align:start;border:0;background:var(--card);border-radius:22px;padding:8px 8px 10px;box-shadow:var(--shadow);text-align:center;display:grid;gap:6px;transition:transform .2s}
-.mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--c-soft)}
+.mini img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:var(--c-soft)}
 .mini span{font-size:14px;font-weight:600;line-height:1.35;min-height:2.7em;overflow:hidden}
 .mini .mini-sub{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.5}
 @media (max-width:430px){.mini{width:calc((100% - 14px)/2)}}
@@ -345,7 +346,8 @@ footer .brand img{height:44px}
 .hero2{padding-block:18px 8px}
 }
 
-.hs{position:relative;border-radius:36px;overflow:hidden;min-height:clamp(440px,52vw,560px);box-shadow:0 30px 60px -30px rgba(10,40,40,.5);isolation:isolate;outline:none;touch-action:pan-y}
+.hs{position:relative;border-radius:36px;overflow:hidden;min-height:clamp(440px,52vw,560px);box-shadow:0 30px 60px -30px rgba(10,40,40,.5);isolation:isolate;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hs img{-webkit-user-drag:none;user-drag:none}
 .hs:focus-visible{outline:3px solid var(--berry);outline-offset:4px}
 .hs-track{position:absolute;inset:0}
 .hsl{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;padding:70px clamp(22px,5vw,64px) 54px;color:#fff;background:var(--d);opacity:0;visibility:hidden;clip-path:circle(0% at 15% 50%);transition:clip-path .9s cubic-bezier(.7,0,.25,1),opacity 0s .9s,visibility 0s .9s}
@@ -772,9 +774,20 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  const hold=v=>{paused=v};
  hs.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hold(true)});hs.addEventListener('pointerleave',()=>{hold(false);hs.style.setProperty('--mx',0);hs.style.setProperty('--my',0)});
  hs.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=hs.getBoundingClientRect();hs.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));hs.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
- let sx=null,sy=0;tr.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;hold(true)});
- tr.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;if(e.pointerType!=='mouse')hold(false);if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){tr.dataset.sw=1;setTimeout(()=>delete tr.dataset.sw,60);go(dx>0?i+1:i-1)}});
- tr.addEventListener('click',e=>{if(tr.dataset.sw){e.stopPropagation();e.preventDefault()}},true);
+ /* drag / swipe: mouse uses pointer events, phones use touch events.
+    A phone hands the gesture to the scroller right away and fires pointercancel, so touch state is kept separate and pointercancel never clears it. */
+ let mx=null,my=0,mlx=0,mly=0,tx=null,ty=0,tlx=0,tly=0;
+ const swipeBy=(dx,dy)=>{if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){hs.dataset.sw=1;setTimeout(()=>delete hs.dataset.sw,450);go(dx>0?i+1:i-1)}};
+ hs.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;mx=mlx=e.clientX;my=mly=e.clientY;hold(true)});
+ hs.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||mx==null)return;mlx=e.clientX;mly=e.clientY});
+ hs.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'||mx==null)return;const dx=e.clientX-mx,dy=e.clientY-my;mx=null;hold(false);swipeBy(dx,dy)});
+ hs.addEventListener('pointercancel',e=>{if(e.pointerType!=='mouse')return;mx=null;hold(false)});
+ hs.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;tx=tlx=e.touches[0].clientX;ty=tly=e.touches[0].clientY;hold(true)},{passive:true});
+ hs.addEventListener('touchmove',e=>{if(tx==null||e.touches.length!==1)return;tlx=e.touches[0].clientX;tly=e.touches[0].clientY},{passive:true});
+ hs.addEventListener('touchend',e=>{if(tx==null)return;const t=e.changedTouches[0];if(t){tlx=t.clientX;tly=t.clientY}const dx=tlx-tx,dy=tly-ty;tx=null;hold(false);swipeBy(dx,dy)},{passive:true});
+ hs.addEventListener('touchcancel',()=>{tx=null;hold(false)},{passive:true});
+ hs.addEventListener('click',e=>{if(hs.dataset.sw){e.stopPropagation();e.preventDefault()}},true);
+ hs.addEventListener('dragstart',e=>e.preventDefault());
  hs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
 })();
 
@@ -919,7 +932,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!d.nab
  else if(d.nabta==='shop'){shut();goSel('#shop')}});
 
 /* share: on a real website the page's own address; inside claude.ai the public artifact link */
-{const STORE_LINK='https://nabilmokhtar95-alt.github.io/nabta/';
+{const STORE_LINK='https://nabta-for-kids.pages.dev/';
  const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);
  const U=real?location.origin+location.pathname:STORE_LINK,T='جنينة نبتة 🌱 ألعاب تعليمية حقيقية للأطفال، ولعبة ببلاش على الموبايل: ';
  if($('#shU')){$('#shU').textContent=U;$('#shWa').href='https://wa.me/?text='+encodeURIComponent(T+U);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U);

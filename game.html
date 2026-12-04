@@ -3,8 +3,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="جنينة نبتة: لعبة تعليمية للأطفال من نبتة - Fun Learning Activities">
 <meta name="theme-color" content="#0faeb0">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<style>
+@font-face{font-family:"Nabta Digits";src:url(fonts/nabta-digits.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0660-0669,U+06F0-06F9;}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 <title>جنينة نبتة</title>
+<link rel="canonical" href="https://nabta-for-kids.pages.dev/game.html">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,8 +23,8 @@
   --sun:#ffc93c; --sun-d:#d9930f; --berry:#ff178c; --berry-d:#c4086a; --lime:#bfe016; --lime-d:#8aa80c;
   --leaf:#0faeb0; --leaf-d:#0a8083; --water:#3aa7e8; --water-d:#1f78b4; --plum:#8d6be0; --plum-d:#6447b8;
   --night:#14204a;
-  --display:"Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
-  --ui:"Baloo Bhaijaan 2","Segoe UI",Tahoma,system-ui,sans-serif;
+  --display:"Nabta Digits","Lalezar","Baloo Bhaijaan 2",system-ui,sans-serif;
+  --ui:"Nabta Digits","Baloo Bhaijaan 2","Segoe UI",Tahoma,system-ui,sans-serif;
   --gut-l:max(16px,env(safe-area-inset-left,0px));
   --gut-r:max(16px,env(safe-area-inset-right,0px));
   color-scheme:light;
@@ -2758,7 +2760,7 @@ function openBook(){
   });
 }
 let resetArm=false;
-const GAME_LINK=()=>{const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);return real?location.origin+location.pathname:'https://nabilmokhtar95-alt.github.io/nabta/game.html'};
+const GAME_LINK=()=>{const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);return real?location.origin+location.pathname:'https://nabta-for-kids.pages.dev/game.html'};
 function openSettings(){
   SND.pop();resetArm=false;
   const h=`<div class="setrow"><span>🔊 الأصوات</span><button class="toggle ${S.sfx?'on':''}" data-set="sfx" aria-label="الأصوات"></button></div>
@@ -6548,7 +6550,7 @@ const STORIES=[
   q:'بنشوف قوس قزح بـ إيه؟',ops:['👂','👀','👃'],ok:1},
  {id:'bee',n:'نبتة والنحلة التايهة',soon:'🐝'}
 ];
-const STORY_HOME='https://nabilmokhtar95-alt.github.io/nabta/';
+const STORY_HOME='https://nabta-for-kids.pages.dev/';
 function storyCard(){return '';const n=STORIES.filter(x=>!x.soon&&!(S.story||{})[x.id]).length;
   return `<button class="stc" data-stories><i>🎬</i><span><b>حكايات نبتة</b><small>نتفرج على حكاية ونجاوب سؤال</small></span>${n?'<em>جديد</em>':''}</button>`}
 function openStories(){S.story=S.story||{};

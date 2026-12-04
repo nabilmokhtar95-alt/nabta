@@ -1,0 +1,6 @@
+# the dev working copy is not part of the public shop
+/dev / 302
+/dev/* / 302
+
+# old GitHub Pages paths pasted onto the new address
+/nabta/* /:splat 301

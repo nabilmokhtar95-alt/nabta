@@ -2742,7 +2742,7 @@ function openBook(){
   });
 }
 let resetArm=false;
-const GAME_LINK=()=>{const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);return real?location.origin+location.pathname:'https://nabilmokhtar95-alt.github.io/nabta/game.html'};
+const GAME_LINK=()=>{const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);return real?location.origin+location.pathname:'https://nabta-for-kids.pages.dev/game.html'};
 function openSettings(){
   SND.pop();resetArm=false;
   const h=`<div class="setrow"><span>🔊 الأصوات</span><button class="toggle ${S.sfx?'on':''}" data-set="sfx" aria-label="الأصوات"></button></div>
@@ -6532,7 +6532,7 @@ const STORIES=[
   q:'بنشوف قوس قزح بـ إيه؟',ops:['👂','👀','👃'],ok:1},
  {id:'bee',n:'نبتة والنحلة التايهة',soon:'🐝'}
 ];
-const STORY_HOME='https://nabilmokhtar95-alt.github.io/nabta/';
+const STORY_HOME='https://nabta-for-kids.pages.dev/';
 function storyCard(){return '';const n=STORIES.filter(x=>!x.soon&&!(S.story||{})[x.id]).length;
   return `<button class="stc" data-stories><i>🎬</i><span><b>حكايات نبتة</b><small>نتفرج على حكاية ونجاوب سؤال</small></span>${n?'<em>جديد</em>':''}</button>`}
 function openStories(){S.story=S.story||{};
