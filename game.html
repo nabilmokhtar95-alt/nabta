@@ -4098,6 +4098,7 @@ function nextPuzzle2(){
     $('#pzt').addEventListener('pointerdown',pzDown);
     $('#pzb').addEventListener('click',e=>{const sl=e.target.closest('.pzs');if(sl&&PZ&&PZ.sel){pzTry2(PZ.sel,sl)}});
   }
+  {const t=$('#pzt');if(t){t.style.minHeight='';const h=t.offsetHeight;if(h)t.style.minHeight=h+'px'}}
   speak(Q.say);
 }
 function pz2Next(){
@@ -6047,7 +6048,7 @@ async function ngStart(){if(NG.game||NG.starting)return;ngWaitOn();NG.starting=t
       if(++stable>=5){requestAnimationFrame(()=>requestAnimationFrame(ngWaitOff));return}}
     if(n<120)setTimeout(w,300);else ngWaitOff()};setTimeout(w,300)}}
 function ngStop(){if(NG.game){try{NG.game.destroy(true)}catch(e){}NG.game=null}document.body.classList.remove('ng')}
-function ngPlant(id,btn){const g=ngScene();if(!g)return;const n=Math.min(3,plotsFor(S.level));let k=-1;for(let j=0;j<n;j++)if(!S.plots[j]){k=j;break}
+function ngPlant(id,btn,bed){const g=ngScene();if(!g)return;const n=Math.min(3,plotsFor(S.level));let k=-1;if(bed!=null&&bed<n&&!S.plots[bed])k=bed;else for(let j=0;j<n;j++)if(!S.plots[j]){k=j;break}
   if(k<0){SND.no();g.flashBeds();speak('الأحواض مليانة! نسقي ونحصد الأول');return}
   // a hungry friend's food is never blocked by coins: it's planted free
   const hungryFor=(S.zoo||[]).some(z=>z.food===id&&z.full<.45);
@@ -6097,7 +6098,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
       for(let s=0;s<16;s++){const a=s*2.399,t=Math.sqrt((s+.5)/16),px=x+Math.cos(a)*t*U*.115,py=this.bedY+Math.sin(a)*t*U*.035;
         b.fillStyle(s%3?0x4a2c16:0x9c6a3e,1);b.fillEllipse(px,py,U*(.018+(s%4)*.006),U*(.011+(s%3)*.005));}
       b.fillStyle(0x9ad870,1);for(let s=0;s<7;s++){const px=x-U*.13+s*U*.043;b.fillEllipse(px,this.bedY+U*.028,3.2*NG.D,7*NG.D);}
-      const zone=this.add.zone(x,this.bedY-U*.12,U*.27,U*.32).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
+      const zone=this.add.zone(x,this.bedY-U*.1,U*.27,U*.5).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
       const im=this.add.image(x,this.bedY+2,'__DEFAULT').setOrigin(.5,1).setVisible(false);
       const tag=this.add.text(0,2,'',{fontSize:Math.round(U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const tc=this.add.container(x,this.bedY-U*.36,[this.add.circle(0,0,U*.06,0xffffff).setStrokeStyle(4*NG.D,0x7cc35a),tag]).setDepth(15);tag.cont=tc;tc.setVisible(false);this.tweens.add({targets:tc,scale:1.08,yoyo:true,repeat:-1,duration:600});
       const bar=this.add.graphics(),fr=this.add.image(x+U*.1,this.bedY-U*.02,'__DEFAULT').setVisible(false);
@@ -6195,7 +6196,11 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
   flyTo(em,x0,y0,x1,y1,cb){const t=this.add.text(x0,y0,em,{fontSize:Math.round(this.U*.09)+'px',fontFamily:EFF}).setOrigin(.5).setDepth(40);this.tweens.add({targets:t,x:x1,y:y1,duration:520,ease:'Quad.easeInOut',onComplete:()=>{t.destroy();cb&&cb()}});this.tweens.add({targets:t,scale:1.4,yoyo:true,duration:260})}
   flashBeds(){this.beds.forEach(b=>this.tweens.add({targets:b.im,alpha:.4,yoyo:true,repeat:2,duration:120}))}
   tapBed(i){if(this.busy)return;audio();const b=this.beds[i],pl=S.plots[i];
-    if(!pl){SND.tap();const bar=$('#ngBar .ngseeds');if(bar){bar.classList.remove('flash');void bar.offsetWidth;bar.classList.add('flash')}speak('نختار بذرة من تحت 👇');return}
+    if(!pl){SND.tap();
+      const ids=[...document.querySelectorAll('#ngBar [data-ngs]')].map(x=>x.dataset.ngs),hungry=ids.find(id=>(S.zoo||[]).some(z=>z.food===id&&z.full<.45)),ok=ids.find(id=>S.coins>=P[id].cost);
+      const pick=hungry||ok;
+      if(pick){ngPlant(pick,null,i);return}
+      const bar=$('#ngBar .ngseeds');if(bar){bar.classList.remove('flash');void bar.offsetWidth;bar.classList.add('flash')}speak('محتاجين عملات! نروح المغامرة ونجمع');return}
     this.walkTo(b.x+(b.x>this.W/2?-this.U*.16:this.U*.16),this.bedY-this.U*.06,()=>{const p=S.plots[i];if(!p){this.busy=false;return}this.nab.setFlipX(b.x<this.nab.x);
       if(p.bug){p.bug=false;S.stats.bugs++;S.coins++;SND.bug();quest('bug');this.pop(b.x,this.bedY-60,'💨',6);this.pose('pose_cheer');speak('الدودة مشيت!');updateTop();save()}
       else if(p.growth>=1){this.pose('pose_harvest',1000);const id=p.type,pp=P[id];S.barn[id]=(S.barn[id]||0)+1;S.collection[id]=(S.collection[id]||0)+1;S.stats.harvested++;S.plots[i]=null;SND.harvest();quest('harvest');quest('harvestType',id);addXp(pp.xp);
