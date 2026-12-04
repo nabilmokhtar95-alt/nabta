@@ -566,6 +566,32 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
 }
 @media (max-width:560px){.hero2{padding-block:8px 4px}.ruler .hint{display:none}.ruler .rail{margin-top:10px!important}}
 html,body{overflow-x:clip}
+
+/* product card: clean photo, meta line under it */
+.pk .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 2px;font-size:12.5px;font-weight:600}
+.pk .meta span{background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--ink);border-radius:999px;padding:2px 9px}
+.pk .hf{position:static;inset:auto;flex:none;margin:0;box-shadow:none;background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.pk .foot{gap:8px}
+.pk .foot .pr{margin-inline-end:auto;font-weight:700}
+/* hero slider: one big cut-out */
+.hs .vis{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;min-height:240px}
+.hart{width:min(84%,440px);height:auto;display:block;margin-inline:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.42))}
+.hart.ghost{aspect-ratio:1;visibility:hidden;filter:none}
+@media (max-width:600px){
+ .hart{width:min(58%,230px)}
+ .hs .vis{min-height:0;align-self:center;padding:0;margin:6px 0 2px}
+ .hsl{padding:10px 12px 8px;gap:4px}
+ .hs-bars{padding:2px 14px 10px}
+}
+
+.pk .meta{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden}
+.pk .meta span{background:none;color:var(--muted);padding:0;border-radius:0}
+.pk .meta span+span::before{content:'·';margin-inline-end:6px;opacity:.7}
+@media (max-width:400px){.pk .meta span:first-child{display:none}.pk .meta span+span::before{content:none}}
+.pk .hook{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pk .foot{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pk .foot .pr{font-size:14px;margin-inline-end:auto}
+.pk .leaves i{font-size:11.5px;padding:2px 8px}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
@@ -708,7 +734,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 (function(){
  const SL=[
-  {k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
+  {art:'hero/dev/cube.png',k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
   {k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
   {k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
   {k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
@@ -717,9 +743,9 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
  const shapes='<i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i>';
  tr.innerHTML=SL.map((x,k)=>`<article class="hsl ${k?'':'on'}" style="--a:${x.c[0]};--b:${x.c[1]};--d:${x.c[2]}" aria-hidden="${!!k}">
-  <div class="aur"></div>${shapes}
+  <div class="aur"></div>${x.art?'':shapes}
   <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p><a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a></div>
-  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:''}</div>
+  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:(x.art?`<img class="hart" src="${x.art}" alt="">`:`<div class="hart ghost" aria-hidden="true"></div>`)}</div>
  </article>`).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
@@ -756,11 +782,16 @@ function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n
 function beds(){$('#bedsGrid').innerHTML=CATS.filter(c=>c[0]!=='all').map(([k,v])=>{const L=TOYS.filter(t=>t.cat===k);if(!L.length)return'';
  const sk=[...new Set(L.flatMap(t=>t.sk))].slice(0,3).join(' · ');return `<button class="bedc" type="button" data-bed="${k}" style="${vars(k)}"><b>${v}</b><small>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</small><span class="sk">${sk}</span><span class="fan">${L.slice(0,3).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span></button>`}).join('')}
 function chips(){$('#fCat').innerHTML=CATS.map(([k,v])=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${k===cat}">${v}</button>`).join('')}
-function card(t){const g=(TOYGAME[t.id]||[]).length;return `<article class="pk" style="${vars(t.cat)}"><div class="top"><span>${catName(t.cat)}</span><span class="age">${ageTxt(t)}</span></div>
+function hookCut(h){return h.length>46?(h.slice(0,46).replace(/\s+\S*$/,'')+'…'):h}
+function card(t){return `<article class="pk" style="${vars(t.cat)}">
  <button class="ph" type="button" data-open="${t.id}" aria-label="تفاصيل ${esc(t.n)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy" data-pimg="${t.id}"></button>
- ${g?`<span class="gm">${IC_GAME} ${t.age<3?'لعبة من ٣ سنين':'ليها لعبة'}</span>`:''}${t.badge?`<span class="new">${t.badge}</span>`:''}<button class="hf" type="button" data-fav="${t.id}" aria-label="مفضلة" aria-pressed="${!!favs[t.id]}">${favs[t.id]?IC_HEART:IC_HEART_O}</button>
- <div class="bd"><h3><button type="button" data-open="${t.id}">${t.n}</button></h3>${t.hook?`<p class="hook">${t.hook}</p>`:''}<div class="leaves">${t.sk.slice(0,2).map(s=>`<i>${s}</i>`).join('')}</div>
- <div class="foot"><span class="pr">${t.out?'خلصت مؤقتاً':priceTxt(t)}</span>${t.out?'':`<button class="add ${cart[t.id]?'on':''}" type="button" data-add="${t.id}" aria-label="أضف ${esc(t.n)} للسلة">${cart[t.id]?'✓':'＋'}</button>`}</div></div></article>`}
+ <div class="bd"><p class="meta"><span>${ageTxt(t)}</span><span>${catName(t.cat)}</span></p>
+ <h3><button type="button" data-open="${t.id}">${t.n}</button></h3>
+ ${t.hook?`<p class="hook">${hookCut(t.hook)}</p>`:''}
+ <div class="leaves">${(t.sk.join('').length>16?t.sk.slice(0,1):t.sk.slice(0,2)).map(x=>`<i>${x}</i>`).join('')}</div>
+ <div class="foot"><span class="pr">${t.out?'خلصت مؤقتاً':(t.price?priceTxt(t):'السعر')}</span>
+ <button class="hf" type="button" data-fav="${t.id}" aria-label="مفضلة" aria-pressed="${!!favs[t.id]}">${favs[t.id]?IC_HEART:IC_HEART_O}</button>
+ ${t.out?'':`<button class="add ${cart[t.id]?'on':''}" type="button" data-add="${t.id}" aria-label="أضف ${esc(t.n)} للسلة">${cart[t.id]?'✓':'＋'}</button>`}</div></div></article>`}
 function grid(){const qq=query.trim().toLowerCase();let L=TOYS.filter(t=>(sortBy!=='fav'||favs[t.id])&&(cat==='all'||t.cat===cat)&&fits(t,age)&&(!qq||(t.n+' '+(t.en||'')+' '+t.sk.join(' ')+' '+(t.d||'')).toLowerCase().includes(qq)));
  if(sortBy==='new')L=[...L.filter(t=>t.badge==='جديد'),...L.filter(t=>t.badge!=='جديد')];else if(sortBy==='young')L=[...L].sort((a,b)=>a.age-b.age);
  const st=STAGES.find(s=>s[0]===age);
