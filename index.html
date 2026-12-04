@@ -283,7 +283,7 @@ footer .brand img{height:44px}
 .fav.on{background:var(--berry-soft);box-shadow:0 0 0 2px var(--berry) inset}
 ::view-transition-old(pimg),::view-transition-new(pimg){animation-duration:.38s;mix-blend-mode:normal}
 /* cards: hook line, favourite, tilt + scroll-driven reveal */
-.pk .hook{color:var(--muted);font-size:13.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.pk .hook{color:var(--muted);font-size:13.5px;line-height:1.45;margin:0}
 .pk .ph{perspective:700px}
 .pk .ph img{transition:transform .35s cubic-bezier(.3,.9,.3,1)}
 @media (hover:hover){.pk:hover .ph img{transform:scale(1.05) rotateX(4deg) rotateY(-4deg)}}
@@ -505,7 +505,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
 .pk .ph img{border-radius:14px}
 .gm{top:46px}.new{top:46px}
 .pk h3{font-size:16.5px}
-.leaves i{border-radius:99px;background:var(--c-soft);color:var(--ink);padding:2px 10px;font-weight:600}
+.leaves i{border-radius:99px;background:color-mix(in srgb,var(--c) 16%,var(--card));color:var(--ink);padding:2px 10px;font-weight:600}
 .add{width:42px;height:42px;border-radius:99px;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--berry) 80%,transparent);font-size:22px}
 .add.on{box-shadow:0 6px 14px -6px color-mix(in srgb,var(--teal) 80%,transparent)}
 .bedc,.finder,.tales{border-radius:24px}
@@ -578,18 +578,10 @@ html,body{overflow-x:clip}
   <div class="hs-track" id="hsTrack"></div>
  </div>
 </div></section>
-<section class="newin" style="padding-top:6px"><div class="in">
- <div class="nwh"><div><h2>وصل جديد</h2></div></div>
- <div class="row" id="newRow"></div>
-</div></section>
 <section id="home"><div class="in"><h2>كل الألعاب</h2><div class="grid" id="homeGrid"></div></div></section>
 <section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
  <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
  <p class="hint">لمسة على المرحلة توريكم الألعاب المناسبة لسن طفلكم، ولمسة تانية ترجّع كل الألعاب.</p>
-</div></section>
-<section class="newin" style="padding-top:6px"><div class="in">
- <div class="nwh"><div><h2>ألعاب حسب السن</h2></div></div>
- <div class="row" id="ageRow"></div>
 </div></section>
 <section id="shop" style="padding-top:20px"><div class="in"><h2>دليل الألعاب</h2>
  <div class="tools">
@@ -654,7 +646,7 @@ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()
 <aside class="drawer" id="cart" aria-hidden="true" aria-label="السلة"><div class="dh"><b>السلة</b><button class="x" type="button" data-close aria-label="إغلاق">✕</button></div><div class="db" id="cartBody"></div></aside>
 <nav class="tabbar" id="tabbar" aria-label="تنقّل سريع">
  <a href="#home" data-page="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
- <a href="#shop" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>دليل الألعاب</a>
+ <a href="#shop" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>دليل</a>
  <a href="#stories" data-page="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>الحواديت</a>
  <a href="#garden" data-page="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 13c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>الجنينة</a>
  <button type="button" id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>السلة<span class="tn" id="tabN" data-z="1">٠</span></button>
