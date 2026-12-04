@@ -2981,7 +2981,8 @@ try{speechSynthesis.onvoiceschanged=pickVoice;pickVoice()}catch(e){}
 const VNORM=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}☀-➿️‍]/gu,'').replace(/[«»"'…!?؟،,.:\-–()]/g,' ').replace(/\s+/g,' ').trim();
 const VP={map:null,cur:null};
 try{fetch('voice/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object'){VP.map={};for(const k in j)VP.map[VNORM(k)]=j[k]}}).catch(()=>{})}catch(e){}
-function speak(t){if(S.voice===false||!t)return;try{window.__spoken&&window.__spoken.push(t)}catch(e){}
+let SPK={t:'',at:0};
+function speak(t,force){if(S.voice===false||!t)return;const nw=Date.now();if(!force&&t===SPK.t&&nw-SPK.at<2500)return;SPK.t=t;SPK.at=nw;try{window.__spoken&&window.__spoken.push(t)}catch(e){}
   const f=VP.map&&VP.map[VNORM(t)];
   if(f){try{speechSynthesis.cancel()}catch(e){}try{if(VP.cur){VP.cur.pause();VP.cur=null}const au=new Audio('voice/'+f);au.volume=1;VP.cur=au;au.play().catch(()=>{VP.cur=null;speakTTS(t)})}catch(e){speakTTS(t)}return}
   speakTTS(t)}
@@ -3145,7 +3146,7 @@ function openGame(id,skip){
 }
 $('#v-play').addEventListener('click',e=>{
   const t=e.target;
-  if(t.closest('[data-say]')){audio();speak(Q&&Q.say||'');return}
+  if(t.closest('[data-say]')){audio();speak(Q&&Q.say||'',true);return}
   if(t.closest('[data-tutgo]')){audio();SND.pop();S.tut=S.tut||{};S.tut[curGame.id]=1;save();openGame(curGame.id,true);return}
   if(t.closest('[data-tutx]')){audio();SND.pop();tutOvClose();return}
   if(t.closest('[data-tut]')){audio();SND.pop();if($('#stage .tut.k')&&!$('#tutOv'))return;showTutOv(curGame);return}
