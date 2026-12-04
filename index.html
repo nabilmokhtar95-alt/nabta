@@ -101,7 +101,7 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 
 .newin .row{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory;margin-top:14px}
 .mini{flex:none;width:160px;scroll-snap-align:start;border:0;background:var(--card);border-radius:22px;padding:8px 8px 10px;box-shadow:var(--shadow);text-align:center;display:grid;gap:6px;transition:transform .2s}
-.mini img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:var(--c-soft)}
+.mini img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:var(--c-soft);box-shadow:0 10px 20px -18px rgba(16,60,56,.55)}
 .mini span{font-size:14px;font-weight:600;line-height:1.35;min-height:2.7em;overflow:hidden}
 .mini .mini-sub{font-size:11.5px;font-weight:600;opacity:.72;line-height:1.5}
 @media (max-width:430px){.mini{width:calc((100% - 14px)/2)}}
@@ -132,7 +132,7 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 .pk .top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pk .top .age{background:rgba(255,255,255,.25);border-radius:99px;padding:1px 9px;flex:none}
 .pk .ph{border:0;padding:0 10px;background:none;display:block;margin-top:-4px}
-.pk .ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:var(--c-soft);display:block}
+.pk .ph img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:16px;background:var(--c-soft);display:block;box-shadow:0 10px 20px -18px rgba(16,60,56,.55)}
 .pk .bd{padding:10px 12px 12px;display:grid;gap:6px;flex:1}
 .pk h3{font-family:var(--ui);font-weight:700;font-size:16px;line-height:1.4}
 .pk h3 button{border:0;background:none;padding:0;text-align:start;font-weight:700}
@@ -566,7 +566,7 @@ html,body{overflow-x:clip}
 
 <header class="bar"><div class="in">
  <a class="brand" href="#top" aria-label="نبتة"><img src="img/logo.webp" alt="نبتة"></a>
- <nav class="nav" aria-label="أقسام المتجر"><a href="#toys">الألعاب</a><a href="#stories">الحواديت</a><a href="#garden">الجنينة</a><a href="#how">إزاي نطلب</a></nav>
+ <nav class="nav" aria-label="أقسام المتجر"><a href="#shop">دليل الألعاب</a><a href="#stories">الحواديت</a><a href="#garden">الجنينة</a><a href="#how">إزاي نطلب</a></nav>
  <button class="cartb" type="button" id="cartBtn">السلة <span class="n zero" id="cartN">٠</span></button>
 </div></header>
 
@@ -579,31 +579,19 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 <section class="newin" style="padding-top:6px"><div class="in">
- <div class="nwh"><div><span class="eyebrow">طالع جديد في الجنينة</span><h2>وصل جديد</h2></div></div>
+ <div class="nwh"><div><h2>وصل جديد</h2></div></div>
  <div class="row" id="newRow"></div>
 </div></section>
-<section class="newin" style="padding-top:6px"><div class="in">
- <div class="nwh"><div><span class="eyebrow">على حسب سن طفلك</span><h2>ألعاب حسب السن</h2></div></div>
- <div class="row" id="ageRow"></div>
-</div></section>
-<section id="how"><div class="in">
- <span class="eyebrow">من الرف لحد البيت</span><h2>إزاي نطلب؟</h2>
- <div class="steps">
-  <div class="step"><img src="img/g_seed.webp" alt=""><b>١. اختاروا الألعاب</b><span>ضيفوها للسلة من زرار ＋ على كل لعبة.</span></div>
-  <div class="step"><img src="img/g_sprout.webp" alt=""><b>٢. اسألوا عن السعر</b><span>اختاروا محافظتكم، ونجهّزلكم رسالة فيها الألعاب تبعتوها بلمسة.</span></div>
-  <div class="step"><img src="img/g_ready.webp" alt=""><b>٣. نرد بالسعر والشحن</b><span>ولما توافقوا بناخد العنوان ونجهّز الطلب.</span></div>
- </div>
-</div></section>
-<section id="contact" style="padding-block:14px 34px"><div class="in"><div class="cta2" style="justify-content:center"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على الماسنجر</a></div></div></section>
-</div>
-<div class="page" id="pg-toys">
-<section class="ruler" id="ages"><div class="in">
- <span class="eyebrow">مسطرة النمو</span><h2>طفلكم عنده كام سنة؟</h2>
+<section id="home"><div class="in"><h2>كل الألعاب</h2><div class="grid" id="homeGrid"></div></div></section>
+<section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
  <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
  <p class="hint">لمسة على المرحلة توريكم الألعاب المناسبة لسن طفلكم، ولمسة تانية ترجّع كل الألعاب.</p>
 </div></section>
-<section id="shop" style="padding-top:20px"><div class="in">
- <span class="eyebrow">رف نبتة</span><h2>كل الألعاب</h2>
+<section class="newin" style="padding-top:6px"><div class="in">
+ <div class="nwh"><div><h2>ألعاب حسب السن</h2></div></div>
+ <div class="row" id="ageRow"></div>
+</div></section>
+<section id="shop" style="padding-top:20px"><div class="in"><h2>دليل الألعاب</h2>
  <div class="tools">
   <label class="srch" for="q"><span aria-hidden="true" style="display:grid;color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="search" placeholder="دوّروا باسم اللعبة أو المهارة، مثلاً: ألوان" autocomplete="off"><button type="button" class="mic" id="mic" hidden aria-label="بحث بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></label>
   <div class="chips" id="fCat" role="group" aria-label="القسم"></div>
@@ -612,54 +600,28 @@ html,body{overflow-x:clip}
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
 </div></section>
-<section id="beds" style="padding-top:20px"><div class="in">
- <span class="eyebrow">أحواض المهارات</span><h2>عايزين طفلكم يتعلم إيه؟</h2>
+<section id="how"><div class="in"><h2>إزاي نطلب؟</h2>
+ <div class="steps">
+  <div class="step"><img src="img/g_seed.webp" alt=""><b>١. اختاروا الألعاب</b><span>ضيفوها للسلة من زرار ＋ على كل لعبة.</span></div>
+  <div class="step"><img src="img/g_sprout.webp" alt=""><b>٢. اسألوا عن السعر</b><span>اختاروا محافظتكم، ونجهّزلكم رسالة فيها الألعاب تبعتوها بلمسة.</span></div>
+  <div class="step"><img src="img/g_ready.webp" alt=""><b>٣. نرد بالسعر والشحن</b><span>ولما توافقوا بناخد العنوان ونجهّز الطلب.</span></div>
+ </div>
+</div></section>
+<section id="contact" style="padding-block:14px 34px"><div class="in"><div class="cta2" style="justify-content:center"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على الماسنجر</a></div></div></section>
+<section id="beds" style="padding-top:20px"><div class="in"><h2>عايزين طفلكم يتعلم إيه؟</h2>
  <p class="sub">كل حوض فيه ألعاب بتنمّي نوع واحد من المهارات.</p>
  <div class="beds" id="bedsGrid"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<section id="gifts" style="padding-top:20px"><div class="in">
- <span class="eyebrow">هدايا جاهزة</span><h2>رايحين عيد ميلاد أو سبوع؟</h2>
+<section id="gifts" style="padding-top:20px"><div class="in"><h2>رايحين عيد ميلاد أو سبوع؟</h2>
  <p class="sub">مجموعات مختارة لكل سن، تتضاف للسلة بلمسة واحدة، وتقدروا تشيلوا أو تزوّدوا أي لعبة بعدها.</p>
  <div class="gfg" id="gfg"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<section id="finder"><div class="in">
- <div class="finder">
-  <img src="img/n_pose_cheer.webp" alt="نبتة">
-  <div class="q">
-   <span class="eyebrow">نبتة تختارلكم</span><h2 style="font-size:clamp(28px,4vw,40px)">قولولي سن طفلكم وعايزينه يتعلم إيه</h2>
-   <label>سن الطفل</label><div class="chips" id="qAge"></div>
-   <label>عايزينه يتعلم</label><div class="chips" id="qSkill"></div>
-   <div id="rec"></div>
-  </div>
- </div>
-</div></section>
-<section id="skills" style="padding-top:20px"><div class="in">
- <span class="eyebrow">ركن الأهالي</span><h2>نبتة بتنمّي إيه في طفلكم؟</h2>
- <p class="sub">نفس المهارات بتتنمّى بلعبة حقيقية في إيده، ولعبة شبهها في جنينة نبتة. لمسة على أي مهارة توريكم ألعابها.</p>
- <div class="skg" id="skg"></div>
- <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
-</div></section>
-<section id="faq" style="padding-top:10px"><div class="in faq">
- <div><span class="eyebrow">أسئلة بتتكرر</span><h2>عندكم سؤال؟</h2><p class="sub">لو سؤالكم مش هنا، ابعتولنا على واتساب أو ماسنجر صفحة نبتة.</p><div class="cta2"><a class="btn p wab" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> كلّمونا على واتساب</a><a class="btn g" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على الماسنجر</a></div></div>
- <div>
-  <details open><summary>إزاي أطلب؟</summary><p>ضيفوا الألعاب للسلة، واختاروا محافظتكم، واضغطوا «اسألوا عن السعر». هننسخلكم رسالة فيها الألعاب تبعتوها لنا على واتساب أو ماسنجر صفحة نبتة، ونردّ بالسعر والتوفر والشحن. العنوان بناخده بس لما توافقوا.</p></details>
-  <details><summary>الأسعار والدفع والتوصيل؟</summary><p>بنشحن لكل المحافظات، والاستبدال متاح (اسألونا على الشروط). بنأكد السعر النهائي وطريقة الدفع والتوصيل لمحافظتكم في رسالة الماسنجر قبل ما نجهز الطلب.</p></details>
-  <details><summary>إزاي أعرف اللعبة مناسبة لسن طفلي؟</summary><p>كل لعبة مكتوب عليها السن. استخدموا «مسطرة النمو» فوق، أو «نبتة تختارلكم»، أو اسألونا على الماسنجر.</p></details>
-  <details><summary>الصور دي حقيقية؟</summary><p>أيوه، كل الصور لألعاب حقيقية من عندنا.</p></details>
-  <details><summary>لعبة جنينة نبتة بفلوس؟</summary><p>لا، ببلاش، وبتشتغل من المتصفح على الموبايل من غير تحميل.</p></details>
- </div>
-</div></section>
-</div>
-<div class="page" id="pg-stories">
-<section id="stories" style="padding-top:10px"><div class="in">
- <span class="eyebrow">حواديت قصيرة للأطفال</span><h2>حواديت نبتة</h2>
+<section id="stories" style="padding-top:10px"><div class="in"><h2>حواديت نبتة</h2>
  <p class="sub">حواديت كرتون قصيرة بصوت نبتة المصري. اتفرجوا مع الطفل وبعدها اسألوه عن اللي شافه. بنضيف حدوتة جديدة كل شوية.</p>
  <div class="hdw" id="hdw"></div>
 </div></section>
-</div>
-<div class="page" id="pg-garden">
 <section id="game"><div class="in">
  <div class="night">
   <div>
@@ -692,7 +654,7 @@ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()
 <aside class="drawer" id="cart" aria-hidden="true" aria-label="السلة"><div class="dh"><b>السلة</b><button class="x" type="button" data-close aria-label="إغلاق">✕</button></div><div class="db" id="cartBody"></div></aside>
 <nav class="tabbar" id="tabbar" aria-label="تنقّل سريع">
  <a href="#home" data-page="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
- <a href="#toys" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الألعاب</a>
+ <a href="#shop" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>دليل الألعاب</a>
  <a href="#stories" data-page="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>الحواديت</a>
  <a href="#garden" data-page="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 13c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>الجنينة</a>
  <button type="button" id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>السلة<span class="tn" id="tabN" data-z="1">٠</span></button>
@@ -761,7 +723,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  tr.innerHTML=SL.map((x,k)=>`<article class="hsl ${k?'':'on'}" style="--a:${x.c[0]};--b:${x.c[1]};--d:${x.c[2]}" aria-hidden="${!!k}">
   <div class="aur"></div>${shapes}
   <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p><a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a></div>
-  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:x.ids.map((id,n)=>{const t=byId[id];return t?`<button type="button" class="fc f${n}" data-open="${id}" aria-label="${esc(t.n)}"><img src="${th(t)}" alt="" ${k?'loading="lazy"':''}><b>${t.n}</b></button>`:''}).join('')}</div>
+  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:''}</div>
  </article>`).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
@@ -791,6 +753,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  hs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
 })();
 
+function homeGrid(){const H=$('#homeGrid');if(H)H.innerHTML=TOYS.map(card).join('')}
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
 function newRow(){const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);$('#newRow').innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
 function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s}</small><br><small class="mini-sub">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
@@ -825,7 +788,7 @@ function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');con
  const rel=TOYS.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,8);
  const render=()=>{pp.setAttribute('style',vars(t.cat));$('#ppCrumb').textContent='المتجر ‹ '+catName(t.cat)+' ‹ '+t.n;
  $('#prodBody').innerHTML=`<div class="ppin"><div class="gal"><div class="zoom" id="zoom"><img src="${img(t)}" alt="${esc(t.n)}" style="view-transition-name:pimg"><span class="zh">${matchMedia('(hover:hover)').matches?'حرّكوا الماوس للتكبير':'لمسة للتكبير'}</span></div></div>
-  <div class="info"><span class="eyebrow">${catName(t.cat)}${t.badge?' · '+t.badge:''}</span><h1>${t.n}</h1>${t.en?`<div class="en">${t.en}</div>`:''}${t.hook?`<p class="hook">${t.hook}</p>`:''}
+  <div class="info"><h1>${t.n}</h1>${t.en?`<div class="en">${t.en}</div>`:''}${t.hook?`<p class="hook">${t.hook}</p>`:''}
   <div class="facts"><div class="fact"><small>السن</small><b>${ageTxt(t)}</b></div><div class="fact"><small>القسم</small><b>${catName(t.cat)}</b></div><div class="fact"><small>السعر</small><b>${priceTxt(t)}</b></div></div>
   <div class="grows"><h4>بتنمّي عند طفلك</h4><ul>${t.sk.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div><h4>عن اللعبة</h4><p class="desc">${t.d||''}</p></div>
@@ -867,7 +830,7 @@ function renderCart(){const L=cartLines();
  $('#oWa').addEventListener('click',()=>{refresh()})}
 
 function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const el=$('#cartN');el.textContent=AR(n);el.classList.toggle('zero',!n);el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),250)}
-function addCart(id){cart[id]=(cart[id]||0)+1;saveCart();badge();grid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
+function addCart(id){cart[id]=(cart[id]||0)+1;saveCart();badge();grid();homeGrid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
 function toggleFav(id){favs[id]?delete favs[id]:favs[id]=1;saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.innerHTML=favs[id]?IC_HEART:IC_HEART_O;b.classList.toggle('on',!!favs[id]);b.setAttribute('aria-pressed',!!favs[id])});toast(favs[id]?'اتضافت للمفضلة':'اتشالت من المفضلة');if(sortBy==='fav')grid()}
 
 const ov=$('#gameOv');let fr=null;
@@ -1004,6 +967,8 @@ if(location.hash==='#play')setTimeout(()=>openGame(),300);
  });
  const h=location.hash;
  if(h==='#stories')show('stories');else if(h==='#toys'||h==='#shop'||h==='#ages')show('toys');else if(h==='#garden'||h==='#game')show('garden');
+homeGrid();grid();rail();chips();
+
 })();
 </script>
 <script src="tw.js"></script>
