@@ -785,7 +785,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 function homeGrid(){const H=$('#homeGrid');if(H)H.innerHTML=TOYS.map(card).join('')}
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
-function newRow(){const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);$('#newRow').innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
+function newRow(){const R=$('#newRow');if(!R)return;const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);R.innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
 function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s}</small><br><small class="mini-sub">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
 function beds(){$('#bedsGrid').innerHTML=CATS.filter(c=>c[0]!=='all').map(([k,v])=>{const L=TOYS.filter(t=>t.cat===k);if(!L.length)return'';
  const sk=[...new Set(L.flatMap(t=>t.sk))].slice(0,3).join(' · ');return `<button class="bedc" type="button" data-bed="${k}" style="${vars(k)}"><b>${v}</b><small>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</small><span class="sk">${sk}</span><span class="fan">${L.slice(0,3).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span></button>`}).join('')}
@@ -810,8 +810,9 @@ function grid(){const qq=query.trim().toLowerCase();let L=TOYS.filter(t=>(sortBy
 
 let qAge=3,qGoal=GOALS[0][0];
 function quiz(){
- $('#qAge').innerHTML=STAGES.map(([a,n,s])=>`<button class="chip" type="button" data-qa="${a}" aria-pressed="${a===qAge}">${s}</button>`).join('');
- $('#qSkill').innerHTML=GOALS.map(([k,v])=>`<button class="chip" type="button" data-qs="${k}" aria-pressed="${k===qGoal}">${v}</button>`).join('');
+ const QA=$('#qAge'),QS=$('#qSkill');if(!QA||!QS)return;
+ QA.innerHTML=STAGES.map(([a,n,s])=>`<button class="chip" type="button" data-qa="${a}" aria-pressed="${a===qAge}">${s}</button>`).join('');
+ QS.innerHTML=GOALS.map(([k,v])=>`<button class="chip" type="button" data-qs="${k}" aria-pressed="${k===qGoal}">${v}</button>`).join('');
  const g=GOALS.find(x=>x[0]===qGoal),pick=g[2].map(i=>byId[i]).filter(t=>t&&fits(t,qAge));const t=pick[0]||TOYS.find(x=>fits(x,qAge)&&g[2].includes(x.id))||byId[g[2][0]];
  const why=pick[0]?'':'<small style="display:block;color:var(--muted)">مفيش في المهارة دي لعبة لسن أصغر، فدي أقرب حاجة.</small>';
  $('#rec').innerHTML=`<div class="rec" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}"><div><small style="color:var(--berry);font-weight:700">نبتة بترشّح</small><b>${t.n}</b>${why}<p>${t.d||''}</p><div class="ctas"><button class="btn p" style="padding:9px 16px;font-size:15px" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ للسلة'}</button><button class="btn s" style="padding:9px 16px;font-size:15px" type="button" data-open="${t.id}">التفاصيل</button></div></div></div>`}
@@ -909,7 +910,7 @@ const SKILLS=[
  [IC_BLDS,'البناء والتخطيط','بنخطط ونبني ونجرّب أشكال جديدة',['البناء','التركيب'],'build','#0a9496'],
  [IC_FLASK,'علوم وطبيعة','معلومات بسيطة عن النباتات والطبيعة',['STEM'],'weather','#2c8a4b']];
 const skToys=k=>TOYS.filter(t=>t.sk.some(x=>k[3].includes(x)));
-$('#skg').innerHTML=SKILLS.map((k,i)=>{const L=skToys(k);return `<button type="button" class="skc" data-skill="${i}" style="--k:${k[5]}"><span class="ic">${k[0]}</span><b>${k[1]}</b><p>${k[2]}</p>
+const skg=$('#skg');if(skg)skg.innerHTML=SKILLS.map((k,i)=>{const L=skToys(k);return `<button type="button" class="skc" data-skill="${i}" style="--k:${k[5]}"><span class="ic">${k[0]}</span><b>${k[1]}</b><p>${k[2]}</p>
  <span class="tt">${L.slice(0,4).map(t=>`<img src="${th(t)}" alt="" loading="lazy">`).join('')}</span>
  <span class="acts"><span>${AR(L.length)} ${L.length>2&&L.length<11?'ألعاب':'لعبة'}</span>${k[4]?`<span class="pg" data-pg="${k[4]}">${IC_GAME} جرّبوها في الجنينة</span>`:`<span class="pg" data-play>${IC_LEAF} نزرع في الجنينة</span>`}</span></button>`}).join('');
 document.addEventListener('click',e=>{if(e.target.closest('[data-pg],[data-play]'))return;const b=e.target.closest('[data-skill]');if(!b)return;const k=SKILLS[+b.dataset.skill];
@@ -934,7 +935,7 @@ addEventListener('message',e=>{const d=e.data;if(!d||typeof d!=='object'||!d.nab
  const real=/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname);
  const U=real?location.origin+location.pathname:STORE_LINK,T='جنينة نبتة 🌱 ألعاب تعليمية حقيقية للأطفال، ولعبة ببلاش على الموبايل: ';
  if($('#shU')){$('#shU').textContent=U;$('#shWa').href='https://wa.me/?text='+encodeURIComponent(T+U);$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(U);
- $('#shCp').onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#shU'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('اتحدد اللينك، انسخوه')};try{navigator.clipboard.writeText(U).then(()=>toast('اتنسخ اللينك'),sel)}catch(_){sel()}}}}
+ const shCp=$('#shCp');if(shCp)shCp.onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents($('#shU'));const g=getSelection();g.removeAllRanges();g.addRange(r);toast('اتحدد اللينك، انسخوه')};try{navigator.clipboard.writeText(U).then(()=>toast('اتنسخ اللينك'),sel)}catch(_){sel()}}}}
 
 /* ready-made gift sets per age: one tap adds the whole set to the cart */
 const GIFTS=[
@@ -986,9 +987,12 @@ if(location.hash==='#play')setTimeout(()=>openGame(),300);
  const ROOTS=['#top','#home','#toys','#stories','#garden'];
  function show(name,sel){
   if(PAGES.indexOf(name)<0)name='home';
-  PAGES.forEach(p=>document.getElementById('pg-'+p).classList.toggle('on',p===name));
+  const pg=document.getElementById('pg-'+name)||document.getElementById('pg-home');
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p===pg));
   document.querySelectorAll('#tabbar [data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===name));
-  if(sel){const el=document.querySelector(sel);if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);return}}
+  const DEF={home:null,toys:'#ages',stories:'#stories',garden:'#game'};
+  const target=sel||DEF[name];
+  if(target){const el=document.querySelector(target);if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);return}}
   window.scrollTo(0,0);
  }
  window.goSel=function(sel){show(SEL2PAGE[sel]||'toys',sel)};
