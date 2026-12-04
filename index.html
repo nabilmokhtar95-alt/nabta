@@ -387,14 +387,11 @@ footer .brand img{height:44px}
 .hs-bars{position:absolute;top:18px;left:clamp(22px,5vw,64px);right:clamp(22px,5vw,64px);z-index:5;display:flex;gap:6px}
 .bar1{--p:0;flex:1;height:5px;border:0;padding:0;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;cursor:pointer}
 .bar1 i{display:block;height:100%;width:calc(var(--p)*100%);background:#fff;border-radius:inherit}
-.hs-nav{position:absolute;bottom:18px;left:clamp(22px,5vw,64px);z-index:5;display:flex;gap:8px}
-.hs-a{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#fff;font-size:26px;line-height:1}
-.hs-a:hover{background:rgba(255,255,255,.3)}
 @media (max-width:760px){
  .hs{min-height:620px;border-radius:28px}
  .hsl{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;padding:46px 20px 76px;gap:6px}
  .vis{min-height:250px}.fc{width:44%}.f2{width:36%;right:30%}.f0{right:2%}.f1{left:2%;top:16%}
- .s1{left:auto;right:8%;top:auto;bottom:34%}.hs-nav{left:auto;right:20px}
+ .s1{left:auto;right:8%;top:auto;bottom:34%}
 }
 
 .phwrap{display:grid;justify-items:center;gap:12px}
@@ -557,11 +554,10 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
  .hs-bars{position:static;top:auto;left:auto;right:auto;order:2;margin:0;padding:4px 14px 12px}
  .bar1{height:4px;background:rgba(255,255,255,.4)}
  .bar1 i{background:#fff}
- .hs-a{width:34px;height:34px}
 }
 
 }
-@media (max-width:560px){.hs-nav{display:none}.hero2{padding-block:8px 4px}.ruler .hint{display:none}.ruler .rail{margin-top:10px!important}}
+@media (max-width:560px){.hero2{padding-block:8px 4px}.ruler .hint{display:none}.ruler .rail{margin-top:10px!important}}
 html,body{overflow-x:clip}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
@@ -577,7 +573,6 @@ html,body{overflow-x:clip}
  <div class="hs" id="hs" tabindex="0">
   <div class="hs-bars" id="hsBars"></div>
   <div class="hs-track" id="hsTrack"></div>
-  <div class="hs-nav"><button type="button" class="hs-a" id="hsPrev" aria-label="اللي قبلها">›</button><button type="button" class="hs-a" id="hsNext" aria-label="اللي بعدها">‹</button></div>
  </div>
 </div></section>
 <section class="newin" style="padding-top:6px"><div class="in">
@@ -770,8 +765,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  const go=n=>{n=(n+SL.length)%SL.length;if(n===i)return;sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');sl[i].classList.add('off');const o=i;setTimeout(()=>sl[o].classList.remove('off'),900);
   i=n;sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');bars.querySelectorAll('.bar1').forEach((b,k)=>b.style.setProperty('--p',k===i?1:0))};
  bars.children[0].style.setProperty('--p',1);
- $('#hsNext').onclick=()=>go(i+1);$('#hsPrev').onclick=()=>go(i-1);
- bars.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b)go(+b.dataset.hs)});
+  bars.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b)go(+b.dataset.hs)});
  tr.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(!a)return;e.preventDefault();const v=a.dataset.cta;
   if(v==='play')openGame();else if(v.startsWith('bed:')){cat=v.slice(4);chips();grid();goSel('#shop')}else goSel(v)});
  const hold=v=>{paused=v};
