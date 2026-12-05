@@ -605,6 +605,13 @@ html,body{overflow-x:clip}
 @media (max-width:400px){.pk .meta span:first-child{display:none}.pk .meta span+span::before{content:none}}
 .pk .hook{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pk .foot{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pk .bd{min-width:0}
+.pk .meta{justify-content:flex-start;white-space:normal;overflow:visible}
+.pk .meta span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pk .foot{min-width:0}
+.pk .foot .pr{min-width:0;overflow:hidden}
+.pk .foot .prq{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){.pk .foot{flex-wrap:wrap;gap:6px;justify-content:flex-end}.pk .foot .pr{flex:1 1 100%;order:1;margin:0;font-size:13px;overflow:visible;text-align:start}.pk .foot .hf,.pk .foot .add{order:2}.pk .add{width:34px;height:34px;font-size:18px}.pk .hf{width:32px;height:32px}.pk .hf svg{width:16px;height:16px}}
 .pk .foot .pr{font-size:14px;margin-inline-end:auto;min-width:0}
 .pk .leaves i{font-size:11.5px;padding:2px 8px}
 
@@ -833,7 +840,9 @@ function quiz(){
  const why=pick[0]?'':'<small style="display:block;color:var(--muted)">مفيش في المهارة دي لعبة لسن أصغر، فدي أقرب حاجة.</small>';
  $('#rec').innerHTML=`<div class="rec" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}"><div><small style="color:var(--berry);font-weight:700">نبتة بترشّح</small><b>${t.n}</b>${why}<p>${t.d||''}</p><div class="ctas"><button class="btn p" style="padding:9px 16px;font-size:15px" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ للسلة'}</button><button class="btn s" style="padding:9px 16px;font-size:15px" type="button" data-open="${t.id}">التفاصيل</button></div></div></div>`}
 
-function show(id){$('#scrim').classList.add('on');const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');setTimeout(()=>d.querySelector('[data-close]').focus(),60)}
+function show(id){$('#scrim').classList.add('on');if(id==='cart')sv('cart.open');const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');try{history.pushState({nabta:'drawer',id},'','#'+id)}catch(_){}setTimeout(()=>d.querySelector('[data-close]').focus(),60)}
+function nabtaBack(kind){try{if(history.state&&history.state.nabta===kind)history.back()}catch(_){}}
+addEventListener('popstate',()=>{const c=$('#cart'),pp=$('#prod');if(c&&c.classList.contains('on'))closeDrawers();if(pp&&pp.classList.contains('on')){pp.classList.remove('on');pp.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''}});
 function closeDrawers(){$('#scrim').classList.remove('on');document.querySelectorAll('.drawer').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')})}
 function closeAll(){closeDrawers();closeProd()}
 function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');const G=TOYGAME[t.id]||[];
@@ -860,10 +869,10 @@ function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');con
  }
  z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')});
  z.addEventListener('click',e=>{if(sw){sw=0;return}const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');z.classList.toggle('z')});
- try{history.replaceState(null,'','#p-'+t.id)}catch(_){}};
+ try{history.pushState({nabta:'prod'},'','#p-'+t.id)}catch(_){}};
  const src=from&&from.querySelector&&from.querySelector('img');if(src&&!pp.classList.contains('on')){src.style.viewTransitionName='pimg';const v=vt(()=>{src.style.viewTransitionName='';render()});if(v&&v.finished)v.finished.catch(()=>{})}else render()}
 function closeProd(){const pp=$('#prod');if(!pp.classList.contains('on'))return;const id=pp.dataset.id,card=document.querySelector(`[data-pimg="${id}"]`);
- const done=()=>{pp.classList.remove('on');pp.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
+ const done=()=>{pp.classList.remove('on');pp.setAttribute('aria-hidden','true');document.documentElement.style.overflow='';try{if(history.state&&history.state.nabta==='prod')history.back();else history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
  const big=$('#zoom img');if(card&&big&&card.getBoundingClientRect().bottom>0){big.style.viewTransitionName='';card.style.viewTransitionName='pimg';const v=vt(()=>{big.style.viewTransitionName='pimg';card.style.viewTransitionName='';done()});
   if(v&&v.finished)v.finished.then(()=>{},()=>{}).then(()=>{card.style.viewTransitionName=''})}else done()}
 const GOV=['القاهرة','الجيزة','الإسكندرية','القليوبية','الشرقية','الدقهلية','الغربية','المنوفية','البحيرة','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','مطروح','الوادي الجديد','شمال سيناء','جنوب سيناء'];
@@ -892,7 +901,12 @@ function renderCart(){const L=cartLines();
 document.addEventListener('click',e=>{const a=e.target.closest('[data-asktoy]'),q=e.target.closest('[data-quick]');if(!a&&!q)return;const t=byId[(a||q).dataset[a?'asktoy':'quick']];if(!t)return;const ok=copyText(orderMsg([{t,q:1}]));toast(ok?(a?'السؤال اتنسخ، الصقه في المحادثة':'الطلب اتنسخ، الصقه في المحادثة'):'اكتب اسم اللعبة في المحادثة')},true);
 
 function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const el=$('#cartN');el.textContent=AR(n);el.classList.toggle('zero',!n);el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),250)}
-function addCart(id){cart[id]=(cart[id]||0)+1;saveCart();badge();grid();homeGrid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
+
+/* gap lines on the store page: same pack, same keys */
+const SV={map:null,cur:null};
+try{fetch('voice/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object')SV.map=j}).catch(()=>{})}catch(e){}
+function sv(k){const f=SV.map&&SV.map[k];if(!f)return;try{if(SV.cur)SV.cur.pause();const a=new Audio('voice/'+f);SV.cur=a;a.play().catch(()=>{})}catch(e){}}
+function addCart(id){sv('shop.add');cart[id]=(cart[id]||0)+1;saveCart();badge();grid();homeGrid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
 function toggleFav(id){favs[id]?delete favs[id]:favs[id]=1;saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.innerHTML=favs[id]?IC_HEART:IC_HEART_O;b.classList.toggle('on',!!favs[id]);b.setAttribute('aria-pressed',!!favs[id])});toast(favs[id]?'اتضافت للمفضلة':'اتشالت من المفضلة');if(sortBy==='fav')grid()}
 
 const ov=$('#gameOv');let fr=null;
@@ -915,7 +929,7 @@ document.addEventListener('click',e=>{const T=e.target;
  const op=T.closest('[data-open]');if(op){e.preventDefault();openProd(op.dataset.open,op.closest('.pk')||op);return}
  if(T.closest('#cartBtn')){closeAll();renderCart();show('cart');return}
  if(T.closest('#prod [data-close]')){closeProd();return}
- if(T.closest('[data-close]')||T.id==='scrim'){closeAll();return}
+ if(T.closest('[data-close]')||T.id==='scrim'){if($('#cart').classList.contains('on'))nabtaBack('drawer');closeAll();return}
  const qa=T.closest('[data-qa]');if(qa){qAge=+qa.dataset.qa;quiz();return}
  const qs=T.closest('[data-qs]');if(qs){qGoal=qs.dataset.qs;quiz();return}
  const inc=T.closest('[data-inc]');if(inc){const id=inc.dataset.inc;cart[id]=Math.max(0,(cart[id]||0)+(+inc.dataset.d));if(!cart[id])delete cart[id];saveCart();badge();renderCart();grid();quiz();gifts();return}

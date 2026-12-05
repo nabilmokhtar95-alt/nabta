@@ -118,5 +118,21 @@
 "الـمركب بتمشي فين؟": "117.mp3",
 "فين حرف ه؟ زي هدية": "118.mp3",
 "فين حرف ج؟ زي جزرة": "119.mp3",
-"فين حرف و؟ زي وردة": "120.mp3"
+"فين حرف و؟ زي وردة": "120.mp3",
+"ui.wrong": "ui-wrong.mp3",
+"ui.open": "ui-open.mp3",
+"ui.close": "ui-close.mp3",
+"ui.tab": "ui-tab.mp3",
+"first.garden": "first-garden.mp3",
+"shop.add": "shop-add.mp3",
+"cart.open": "cart-open.mp3",
+"closet.wear": "closet-wear.mp3",
+"garden.empty": "garden-empty.mp3",
+"night.fall": "night-fall.mp3",
+"morning.return": "morning-return.mp3",
+"pet.hungry": "pet-hungry.mp3",
+"level.up": "level-up.mp3",
+"game.finish": "game-finish.mp3",
+"plot.busy": "plot-busy.mp3",
+"voice.on": "voice-on.mp3"
 }

@@ -1,0 +1,114 @@
+{
+ "ui.wrong": {
+  "file": "ui-wrong.mp3",
+  "text": "معلش، جرّب كمان مرة",
+  "action": "wrong answer in any mini-game",
+  "where": "every quiz/game, on a wrong tap",
+  "how_often": "very often, several times a minute in a quiz"
+ },
+ "ui.open": {
+  "file": "ui-open.mp3",
+  "text": "يلا نشوف",
+  "action": "opening any panel or sheet",
+  "where": "shop, storage, kitchen, settings, closet, garden book",
+  "how_often": "very often, every few taps"
+ },
+ "ui.close": {
+  "file": "ui-close.mp3",
+  "text": "رجعنا للجنينة",
+  "action": "closing a panel",
+  "where": "the same sheets, back or the X",
+  "how_often": "very often"
+ },
+ "ui.tab": {
+  "file": "ui-tab.mp3",
+  "text": "يلا بينا",
+  "action": "switching tab",
+  "where": "the five bottom tabs",
+  "how_often": "very often, the first thing a child does"
+ },
+ "first.garden": {
+  "file": "first-garden.mp3",
+  "text": "هنا نزرع ونسقي ونهزر مع أصحابنا",
+  "action": "first time on each tab",
+  "where": "garden, map, games, closet, shop",
+  "how_often": "five times, once per tab per child"
+ },
+ "shop.add": {
+  "file": "shop-add.mp3",
+  "text": "حطّيناها في السلة",
+  "action": "adding a toy to the cart",
+  "where": "store product cards, the pink plus",
+  "how_often": "very often"
+ },
+ "cart.open": {
+  "file": "cart-open.mp3",
+  "text": "دي السلة، شوفنا فيها إيه",
+  "action": "opening the cart",
+  "where": "the cart tab at the bottom",
+  "how_often": "often"
+ },
+ "closet.wear": {
+  "file": "closet-wear.mp3",
+  "text": "شكلك حلو أوي كده",
+  "action": "changing a wardrobe item",
+  "where": "the closet, tapping an outfit",
+  "how_often": "often"
+ },
+ "garden.empty": {
+  "file": "garden-empty.mp3",
+  "text": "دوس على الحوض الفاضي نزرع",
+  "action": "the garden is empty",
+  "where": "garden, no plot planted",
+  "how_often": "every new child, and after each harvest"
+ },
+ "night.fall": {
+  "file": "night-fall.mp3",
+  "text": "نبتة تعبانة، يلا ننام ونصحى بكرة",
+  "action": "night falls while playing",
+  "where": "the garden when the clock passes nine",
+  "how_often": "once a session in the evening"
+ },
+ "morning.return": {
+  "file": "morning-return.mp3",
+  "text": "صباح الخير! يلا نسقي الزرع",
+  "action": "morning, coming back",
+  "where": "the garden before nine in the morning",
+  "how_often": "once a session in the morning"
+ },
+ "pet.hungry": {
+  "file": "pet-hungry.mp3",
+  "text": "صاحبنا جعان، نأكّله",
+  "action": "a friend gets hungry or dirty",
+  "where": "garden, the pet's bubble changes",
+  "how_often": "often"
+ },
+ "level.up": {
+  "file": "level-up.mp3",
+  "text": "طلعنا مستوى جديد!",
+  "action": "level up",
+  "where": "anywhere, xp crosses a level",
+  "how_often": "regularly in the first week"
+ },
+ "game.finish": {
+  "file": "game-finish.mp3",
+  "text": "خلصنا اللعبة، براڤو",
+  "action": "finishing a mini-game",
+  "where": "the end of any of the 45 games",
+  "how_often": "every game, a few times a session"
+ },
+ "plot.busy": {
+  "file": "plot-busy.mp3",
+  "text": "الزرع بيشرب، استنى شوية",
+  "action": "tapping a plot that is already watered or grown",
+  "where": "garden beds",
+  "how_often": "often, children tap repeatedly"
+ },
+ "voice.on": {
+  "file": "voice-on.mp3",
+  "text": "الصوت اتظبط",
+  "action": "turning the voice on or off in settings",
+  "where": "settings",
+  "how_often": "rarely"
+ }
+}
