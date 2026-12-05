@@ -579,6 +579,8 @@ html,body{overflow-x:clip}
 .hart.ghost{aspect-ratio:1;visibility:hidden;filter:none}
 @media (max-width:600px){
  .hart{width:min(58%,230px)}
+ .hart.fit{width:auto;height:min(calc(58vw - 32px),230px);max-width:min(70%,240px)}
+ .hart.fit.big{height:min(calc(68vw - 38px),272px);max-width:min(80%,280px);transform:translateX(-14%)}
  .hs .vis{min-height:0;align-self:center;padding:0;margin:6px 0 2px}
  .hsl{padding:10px 12px 8px;gap:4px}
  .hs-bars{padding:2px 14px 10px}
@@ -743,9 +745,9 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 (function(){
  const SL=[
   {art:'hero/dev/cube.png',k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
-  {k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
-  {k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
-  {k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
+  {art:'hero/balls.png',fit:1,k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
+  {art:'hero/dev/kitchen.png',fit:1,big:1,k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
+  {art:'hero/scooter.png',fit:1,k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
   {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية.',c:['#5b2bd1','#33d6c6','#22105e'],ids:[],game:1,cta:['<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي','play']}
  ];
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
@@ -753,7 +755,7 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  tr.innerHTML=SL.map((x,k)=>`<article class="hsl ${k?'':'on'}" style="--a:${x.c[0]};--b:${x.c[1]};--d:${x.c[2]}" aria-hidden="${!!k}">
   <div class="aur"></div>${x.art?'':shapes}
   <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p><a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a></div>
-  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:(x.art?`<img class="hart" src="${x.art}" alt="">`:`<div class="hart ghost" aria-hidden="true"></div>`)}</div>
+  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:(x.art?`<img class="hart${x.fit?' fit':''}${x.big?' big':''}" src="${x.art}" alt="">`:`<div class="hart ghost" aria-hidden="true"></div>`)}</div>
  </article>`).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
