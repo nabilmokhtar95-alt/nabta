@@ -138,8 +138,10 @@ h1 em::after{content:"";position:absolute;inset:auto -4px .04em -4px;height:.2em
 .pk h3 button{border:0;background:none;padding:0;text-align:start;font-weight:700}
 .leaves{display:flex;flex-wrap:wrap;gap:5px}
 .leaves i{font-style:normal;font-size:12.5px;background:var(--lime-soft);border-radius:10px 2px 10px 2px;padding:2px 8px}
-.pk .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.pk .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px}
 .pr{font-weight:700;color:var(--teal-d);font-size:14px;line-height:1.3}
+.prq{display:inline-block;white-space:nowrap;color:var(--teal-d);font-weight:700;font-size:11px;line-height:1.3;letter-spacing:-.1px;text-align:center;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.ppf .prq,.facts .prq{font-size:14px}
 .add{border:0;width:44px;height:44px;border-radius:14px;background:var(--berry);color:#fff;font-size:24px;line-height:1;box-shadow:0 4px 0 color-mix(in srgb,var(--berry) 55%,#000);flex:none}
 .add.on{background:var(--teal);box-shadow:0 4px 0 color-mix(in srgb,var(--teal) 55%,#000);font-size:20px}
 .gm{position:absolute;top:44px;inset-inline-start:18px;background:var(--sun);color:#3a2a00;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
@@ -261,6 +263,13 @@ footer .brand img{height:44px}
 .zoom:hover img,.zoom.z img{transform:scale(1.9)}
 .zoom.z{cursor:zoom-out}
 .zoom .zh{position:absolute;bottom:12px;inset-inline-start:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:99px;padding:3px 10px;pointer-events:none}
+.zoom img{transition:opacity .18s ease}
+.gthumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding:2px}
+.gthumbs::-webkit-scrollbar{display:none}
+.gth{border:0;padding:0;background:none;width:58px;height:58px;border-radius:14px;overflow:hidden;flex:none;opacity:.45;cursor:pointer;transition:opacity .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent}
+.gth img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.gth.on{opacity:1;box-shadow:0 8px 16px -12px rgba(16,60,56,.65)}
+.gth:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .info{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}.rel,.rel .row{min-width:0}.ppf .btn{white-space:nowrap;padding:12px 13px}
 .info .eyebrow{color:var(--c);margin:0}
 .info h1{font-size:clamp(34px,4.6vw,52px);margin:0}
@@ -592,7 +601,7 @@ html,body{overflow-x:clip}
 @media (max-width:400px){.pk .meta span:first-child{display:none}.pk .meta span+span::before{content:none}}
 .pk .hook{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pk .foot{display:flex;align-items:center;gap:6px;white-space:nowrap}
-.pk .foot .pr{font-size:14px;margin-inline-end:auto}
+.pk .foot .pr{font-size:14px;margin-inline-end:auto;min-width:0}
 .pk .leaves i{font-size:11.5px;padding:2px 8px}
 
 /* game slide on phones: keep the phone mock inside the slide */
@@ -722,7 +731,8 @@ const IC_LEAF26='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" str
 const IC_BLDS='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="12" width="7" height="7" rx="1.5"/><rect x="13" y="12" width="7" height="7" rx="1.5"/><rect x="8.5" y="5" width="7" height="7" rx="1.5"/></svg>';
 const IC_FLASK='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M10 3v5l-5.3 9.3A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.8-2.7L14 8V3"/><path d="M7.5 15h9"/></svg>';
 const IC_GIFT='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M3 13h18M12 9c-2-5-7-4-5-1 1 1 3 1 5 1zm0 0c2-5 7-4 5-1-1 1-3 1-5 1z"/></svg>';
-const priceTxt=t=>t.price?AR(t.price)+' ج.م':'اسألوا عن السعر';
+const priceTxt=t=>t.price?AR(t.price)+' ج.م':'اسأل عن السعر';
+const priceAsk=(t,one)=>`<a class="prq" href="${waUrl(orderMsg([{t,q:1}]))}" target="_blank" rel="noopener">اسأل السعر</a>`;
 const CC={baby:['#d6457a','#ffe3ee'],pretend:['#d9661a','#ffe9d6'],move:['#1f8fd6','#e0f1ff'],build:['#0a9496','#dcf3f1'],match:['#c2177a','#ffe3f0'],write:['#a87400','#fff3cc'],sense:['#7a4fd0','#efe7ff']};
 const cc=k=>CC[k]||['#7a9a10','#eef7cf'];
 const catName=k=>(CATS.find(c=>c[0]===k)||['',''])[1];
@@ -799,7 +809,7 @@ function card(t){return `<article class="pk" style="${vars(t.cat)}">
  <h3><button type="button" data-open="${t.id}">${t.n}</button></h3>
  ${t.hook?`<p class="hook">${hookCut(t.hook)}</p>`:''}
  <div class="leaves">${(t.sk.join('').length>16?t.sk.slice(0,1):t.sk.slice(0,2)).map(x=>`<i>${x}</i>`).join('')}</div>
- <div class="foot"><span class="pr">${t.out?'خلصت مؤقتاً':(t.price?priceTxt(t):'السعر')}</span>
+ <div class="foot"><span class="pr">${t.out?'خلصت مؤقتاً':(t.price?priceTxt(t):priceAsk(t))}</span>
  <button class="hf" type="button" data-fav="${t.id}" aria-label="مفضلة" aria-pressed="${!!favs[t.id]}">${favs[t.id]?IC_HEART:IC_HEART_O}</button>
  ${t.out?'':`<button class="add ${cart[t.id]?'on':''}" type="button" data-add="${t.id}" aria-label="أضف ${esc(t.n)} للسلة">${cart[t.id]?'✓':'＋'}</button>`}</div></div></article>`}
 function grid(){const qq=query.trim().toLowerCase();let L=TOYS.filter(t=>(sortBy!=='fav'||favs[t.id])&&(cat==='all'||t.cat===cat)&&fits(t,age)&&(!qq||(t.n+' '+(t.en||'')+' '+t.sk.join(' ')+' '+(t.d||'')).toLowerCase().includes(qq)));
@@ -825,18 +835,27 @@ function closeAll(){closeDrawers();closeProd()}
 function openProd(id,from){const t=byId[id];if(!t)return;const pp=$('#prod');const G=TOYGAME[t.id]||[];
  const rel=TOYS.filter(x=>x.cat===t.cat&&x.id!==t.id).slice(0,8);
  const render=()=>{pp.setAttribute('style',vars(t.cat));$('#ppCrumb').textContent='المتجر ‹ '+catName(t.cat)+' ‹ '+t.n;
- $('#prodBody').innerHTML=`<div class="ppin"><div class="gal"><div class="zoom" id="zoom"><img src="${img(t)}" alt="${esc(t.n)}" style="view-transition-name:pimg"><span class="zh">${matchMedia('(hover:hover)').matches?'حرّكوا الماوس للتكبير':'لمسة للتكبير'}</span></div></div>
+ $('#prodBody').innerHTML=`<div class="ppin"><div class="gal"><div class="zoom" id="zoom"><img src="${img(t)}" alt="${esc(t.n)}" style="view-transition-name:pimg"><span class="zh">${matchMedia('(hover:hover)').matches?'حرّكوا الماوس للتكبير':'لمسة للتكبير'}</span></div>${t.imgs&&t.imgs.length>1?`<div class="gthumbs">${t.imgs.map((s,i)=>`<button type="button" class="gth${i?'':' on'}" data-gi="${i}" aria-label="صورة ${i+1}" aria-pressed="${i?'false':'true'}"><img src="${s}" alt=""${i?' loading="lazy"':''}></button>`).join('')}</div>`:''}</div>
   <div class="info"><h1>${t.n}</h1>${t.en?`<div class="en">${t.en}</div>`:''}${t.hook?`<p class="hook">${t.hook}</p>`:''}
-  <div class="facts"><div class="fact"><small>السن</small><b>${ageTxt(t)}</b></div><div class="fact"><small>القسم</small><b>${catName(t.cat)}</b></div><div class="fact"><small>السعر</small><b>${priceTxt(t)}</b></div></div>
+  <div class="facts"><div class="fact"><small>السن</small><b>${ageTxt(t)}</b></div><div class="fact"><small>القسم</small><b>${catName(t.cat)}</b></div></div>
   <div class="grows"><h4>بتنمّي عند طفلك</h4><ul>${t.sk.map(x=>`<li>${x}</li>`).join('')}</ul></div>
   <div><h4>عن اللعبة</h4><p class="desc">${t.d||''}</p></div>
   ${t.tip?`<div class="tip"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0-3.6 10.8c.8.7 1.3 1.5 1.5 2.2h4.2c.2-.7.7-1.5 1.5-2.2A6 6 0 0 0 12 3z"/><path d="M10 19h4"/><path d="M10.5 21h3"/></svg></span><span><b>إزاي تلعبوها سوا:</b> ${t.tip}</span></div>`:''}
   ${G.length?`<div class="tgame"><b>${IC_GAME} ${t.age<3?'لما يكبر: يتمرّن على نفس المهارة في جنينة نبتة':'يتمرّن عليها في جنينة نبتة ببلاش'}</b>${t.age<3?`<small class="agen">اللعبة الحقيقية دي للصغيرين (${ageTxt(t)})، لكن ألعاب جنينة نبتة الرقمية لسن ٣ إلى ٦ سنين، فهي لما يكبر.</small>`:''}<div>${G.map(([g,ic,n])=>`<button type="button" class="tgb" data-pg="${g}">${n}</button>`).join('')}</div></div>`:''}
   ${rel.length?`<div class="rel"><h4>ألعاب في نفس الحوض</h4><div class="row">${rel.map(x=>`<button type="button" class="mini" data-open="${x.id}" style="${vars(x.cat)}"><img src="${th(x)}" alt="" loading="lazy"><span>${x.n}</span></button>`).join('')}</div></div>`:''}</div></div>`;
- $('#prodFoot').innerHTML=`<span class="pr">${priceTxt(t)}</span><span class="acts"><button class="fav ${favs[t.id]?'on':''}" type="button" data-fav="${t.id}" aria-label="مفضلة">${favs[t.id]?IC_HEART:IC_HEART_O}</button>${t.out?'<span>خلصت مؤقتاً</span>':`<button class="btn s" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ للسلة'}</button><a class="btn p wab" data-quick="${t.id}" href="${waUrl(orderMsg([{t,q:1}]))}" target="_blank" rel="noopener">${IC_WA} اطلب</a>`}</span>`;
+ $('#prodFoot').innerHTML=`<span class="pr">${t.price?priceTxt(t):priceAsk(t,1)}</span><span class="acts"><button class="fav ${favs[t.id]?'on':''}" type="button" data-fav="${t.id}" aria-label="مفضلة">${favs[t.id]?IC_HEART:IC_HEART_O}</button>${t.out?'<span>خلصت مؤقتاً</span>':`<button class="btn s" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ للسلة'}</button><a class="btn p wab" data-quick="${t.id}" href="${waUrl(orderMsg([{t,q:1}]))}" target="_blank" rel="noopener">${IC_WA} اطلب</a>`}</span>`;
  pp.dataset.id=t.id;closeDrawers();pp.classList.add('on');pp.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';$('#prodBody').scrollTop=0;
- const z=$('#zoom');z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')});
- z.addEventListener('click',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');z.classList.toggle('z')});
+ const z=$('#zoom');let sw=0;const gth=[...document.querySelectorAll('.gth')];
+ if(gth.length>1&&t.imgs&&t.imgs.length>1){const imgs=t.imgs.slice();let gi=0;const pimg=z.querySelector('img');
+  const setGi=i=>{gi=(i+imgs.length)%imgs.length;pimg.style.opacity='0';setTimeout(()=>{pimg.src=imgs[gi];pimg.style.opacity='1'},90);gth.forEach(b=>{const on=+b.dataset.gi===gi;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})};
+  gth.forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setGi(+b.dataset.gi)}));
+  let sx=0,sy=0,st=0;
+  z.addEventListener('touchstart',e=>{const p=e.touches[0];sx=p.clientX;sy=p.clientY;st=Date.now()},{passive:true});
+  z.addEventListener('touchmove',e=>{const p=e.touches[0];const dx=p.clientX-sx,dy=p.clientY-sy;if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy))sw=1},{passive:true});
+  z.addEventListener('touchend',e=>{const p=e.changedTouches[0];const dx=p.clientX-sx,dy=p.clientY-sy;if(Date.now()-st<700&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){sw=1;setGi(gi+(dx>0?1:-1))}},{passive:true});
+ }
+ z.addEventListener('pointermove',e=>{const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%')});
+ z.addEventListener('click',e=>{if(sw){sw=0;return}const r=z.getBoundingClientRect();z.style.setProperty('--zx',((e.clientX-r.left)/r.width*100)+'%');z.style.setProperty('--zy',((e.clientY-r.top)/r.height*100)+'%');z.classList.toggle('z')});
  try{history.replaceState(null,'','#p-'+t.id)}catch(_){}};
  const src=from&&from.querySelector&&from.querySelector('img');if(src&&!pp.classList.contains('on')){src.style.viewTransitionName='pimg';const v=vt(()=>{src.style.viewTransitionName='';render()});if(v&&v.finished)v.finished.catch(()=>{})}else render()}
 function closeProd(){const pp=$('#prod');if(!pp.classList.contains('on'))return;const id=pp.dataset.id,card=document.querySelector(`[data-pimg="${id}"]`);

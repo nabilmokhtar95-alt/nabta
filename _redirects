@@ -4,3 +4,7 @@
 
 # old GitHub Pages paths pasted onto the new address
 /nabta/* /:splat 301
+
+# internal build notes must never be served
+/README.md / 301
+/.docs/* / 301
