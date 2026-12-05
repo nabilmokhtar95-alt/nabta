@@ -840,7 +840,7 @@ function quiz(){
  const why=pick[0]?'':'<small style="display:block;color:var(--muted)">مفيش في المهارة دي لعبة لسن أصغر، فدي أقرب حاجة.</small>';
  $('#rec').innerHTML=`<div class="rec" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}"><div><small style="color:var(--berry);font-weight:700">نبتة بترشّح</small><b>${t.n}</b>${why}<p>${t.d||''}</p><div class="ctas"><button class="btn p" style="padding:9px 16px;font-size:15px" type="button" data-add="${t.id}">${cart[t.id]?'✓ في السلة':'＋ للسلة'}</button><button class="btn s" style="padding:9px 16px;font-size:15px" type="button" data-open="${t.id}">التفاصيل</button></div></div></div>`}
 
-function show(id){$('#scrim').classList.add('on');if(id==='cart')sv('cart.open');const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');try{history.pushState({nabta:'drawer',id},'','#'+id)}catch(_){}setTimeout(()=>d.querySelector('[data-close]').focus(),60)}
+function show(id){$('#scrim').classList.add('on');const d=$('#'+id);d.classList.add('on');d.setAttribute('aria-hidden','false');try{history.pushState({nabta:'drawer',id},'','#'+id)}catch(_){}setTimeout(()=>d.querySelector('[data-close]').focus(),60)}
 function nabtaBack(kind){try{if(history.state&&history.state.nabta===kind)history.back()}catch(_){}}
 addEventListener('popstate',()=>{const c=$('#cart'),pp=$('#prod');if(c&&c.classList.contains('on'))closeDrawers();if(pp&&pp.classList.contains('on')){pp.classList.remove('on');pp.setAttribute('aria-hidden','true');document.documentElement.style.overflow=''}});
 function closeDrawers(){$('#scrim').classList.remove('on');document.querySelectorAll('.drawer').forEach(d=>{d.classList.remove('on');d.setAttribute('aria-hidden','true')})}
@@ -902,11 +902,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-asktoy]'),
 
 function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);const el=$('#cartN');el.textContent=AR(n);el.classList.toggle('zero',!n);el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),250)}
 
-/* gap lines on the store page: same pack, same keys */
-const SV={map:null,cur:null};
-try{fetch('voice/index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&typeof j==='object')SV.map=j}).catch(()=>{})}catch(e){}
-function sv(k){const f=SV.map&&SV.map[k];if(!f)return;try{if(SV.cur)SV.cur.pause();const a=new Audio('voice/'+f);SV.cur=a;a.play().catch(()=>{})}catch(e){}}
-function addCart(id){sv('shop.add');cart[id]=(cart[id]||0)+1;saveCart();badge();grid();homeGrid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
+function addCart(id){cart[id]=(cart[id]||0)+1;saveCart();badge();grid();homeGrid();quiz();typeof gifts==='function'&&gifts();if($('#prod').classList.contains('on')&&$('#prod').dataset.id===id){const b=$('#prodFoot [data-add]');if(b)b.textContent='✓ في السلة'}toast('اتضافت للسلة ✓')}
 function toggleFav(id){favs[id]?delete favs[id]:favs[id]=1;saveFav();document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.innerHTML=favs[id]?IC_HEART:IC_HEART_O;b.classList.toggle('on',!!favs[id]);b.setAttribute('aria-pressed',!!favs[id])});toast(favs[id]?'اتضافت للمفضلة':'اتشالت من المفضلة');if(sortBy==='fav')grid()}
 
 const ov=$('#gameOv');let fr=null;
