@@ -681,16 +681,6 @@ html,body{overflow-x:clip}
  .hsl.hp .vis:not(.hp-vis){display:block!important;min-height:0}
 }
 
-/* slim promo banners between sections */
-.stripw{margin-block:-26px 6px}
-.strip{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--c) 9%,var(--card));border:1px solid color-mix(in srgb,var(--c) 22%,transparent);border-radius:18px;padding:7px 14px 7px 10px;min-height:56px}
-.strip img{width:46px;height:46px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
-.strip span{display:grid;min-width:0;flex:1;line-height:1.35}
-.strip b{font-size:15.5px;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
-.strip small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.strip i{font-style:normal;font-size:22px;font-weight:700;color:var(--c);flex:none}
-.strip:hover{border-color:var(--c)}
-@media (max-width:560px){.stripw{margin-block:-18px 4px}.strip{min-height:52px;padding:6px 12px 6px 8px}.strip img{width:40px;height:40px}.strip small{font-size:12px}}
 /* footer social icons */
 .soc{display:flex;gap:10px}
 .si{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;transition:transform .2s}
@@ -698,6 +688,39 @@ html,body{overflow-x:clip}
 .si-facebook{background:#1877f2}.si-tiktok{background:#111}.si-youtube{background:#ff0000}.si-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
 /* each slide keeps the satin but takes a light wash of its own colour, so the slides tell apart from the product cards */
 .hsl.hp{background:linear-gradient(115deg,color-mix(in srgb,var(--a) 17%,transparent),color-mix(in srgb,var(--a) 5%,transparent) 60%),#efe6d8 url(hero/satin.webp) center/cover}
+
+/* small designed banners, each sitting right above the section it leads to */
+.bnrw{margin-block:26px 0;position:relative;z-index:1}
+.bnrw+section{padding-top:20px!important}
+.bnr{position:relative;display:flex;align-items:center;min-height:118px;padding:16px clamp(18px,3vw,30px);border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;background:linear-gradient(105deg,var(--a) 0%,color-mix(in srgb,var(--a) 70%,var(--b)) 55%,var(--b) 100%);box-shadow:0 18px 34px -22px var(--a);isolation:isolate}
+.bnr::before{content:"";position:absolute;inset:auto auto -60px -40px;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.16);z-index:-1}
+.bnr::after{content:"";position:absolute;top:-50px;left:28%;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.10);z-index:-1}
+.bt{display:grid;gap:2px;max-width:62%;position:relative;z-index:2}
+.bt small{justify-self:start;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px}
+.bt b{font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,32px);line-height:1.2}
+.bt em{font-style:normal;font-size:14px;opacity:.92}
+.bcta{justify-self:start;margin-top:6px;background:#fff;color:var(--a);font-weight:800;font-size:14px;border-radius:99px;padding:6px 16px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4);transition:transform .2s}
+.bnr:hover .bcta{transform:translateX(-4px)}
+.bart{position:absolute;inset-block:0;left:0;width:40%;pointer-events:none}
+.bart img{position:absolute;bottom:6px;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18));transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.bnr:hover .bart img{transform:translateY(-4px) rotate(-3deg)}
+.bart .a1{left:16%;height:112px}.bart .a2{left:48%;height:82px;bottom:10px}.bart .a3{left:2%;height:70px;bottom:8px}
+@media (min-width:900px){.bart{width:34%}.bart .a1{height:132px;left:22%}.bart .a2{height:96px;left:52%}.bart .a3{height:82px;left:4%}.bart .tv{width:170px;left:52%}.bart .ph{width:84px;height:156px;left:54%}.bnr{min-height:134px}}
+.bart .bub{position:absolute;left:46%;top:18px;font-style:normal;display:grid;place-items:center;width:48px;height:42px;background:#fff;border-radius:18px 18px 18px 4px;box-shadow:0 8px 16px -8px rgba(0,0,0,.3)}
+.bart .tv{position:absolute;left:44%;bottom:16px;width:132px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 10px 18px -10px rgba(0,0,0,.4);transform:rotate(-4deg)}
+.bart .tv img{position:static;width:100%;height:100%;object-fit:cover;filter:none}
+.bart .tv i{position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--a);display:grid;place-items:center;font-style:normal;font-size:13px}
+.bart .ph{position:absolute;left:44%;bottom:-26px;width:74px;height:136px;border-radius:16px;background:#111;padding:4px;transform:rotate(-8deg);box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.bart .ph img{position:static;width:100%;height:100%;object-fit:cover;border-radius:12px;filter:none}
+@media (max-width:560px){
+ .bnrw{margin-block:18px 0}
+ .bnrw+section{padding-top:14px!important}
+ .bnr{min-height:108px;padding:12px 14px;border-radius:22px}
+ .bt{max-width:64%}.bt b{font-size:19px}.bt em{font-size:12px;line-height:1.4}.bt small{font-size:11px}
+ .bcta{font-size:12.5px;padding:5px 12px;margin-top:4px}
+ .bart{width:38%}.bart .a1{height:86px;left:6%}.bart .a2{height:58px;left:50%}.bart .a3{display:none}
+ .bart .tv{width:84px;left:46%;bottom:30px}.bart .ph{width:56px;height:104px;left:52%}.bart .bub{font-size:24px;left:52%}
+}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
@@ -715,7 +738,6 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 <section id="home"><div class="in"><h2>مختارات نبتة</h2><div class="grid" id="homeGrid"></div></div></section>
-<div class="in stripw"><a class="strip" href="#gifts" style="--c:#e8127c"><img src="toys/s/balls.webp" alt="" loading="lazy"><span><b>هدايا جاهزة لكل سن</b><small>مجموعة كاملة تتضاف للسلة بلمسة واحدة</small></span><i aria-hidden="true">‹</i></a></div>
 
 <section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
  <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
@@ -730,8 +752,8 @@ html,body{overflow-x:clip}
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
 </div></section>
-<div class="in stripw"><a class="strip" href="https://m.me/Nabta2022" target="_blank" rel="noopener" style="--c:#0a9fa1"><img src="img/n_pose_wave.webp" alt="" loading="lazy"><span><b>مش متأكدين من السعر؟</b><small>ابعتولنا على الماسنجر ونرد بالسعر والشحن لمحافظتكم</small></span><i aria-hidden="true">‹</i></a></div>
 
+<div class="in bnrw"><a class="bnr" href="https://m.me/Nabta2022" target="_blank" rel="noopener" style="--a:#0a9fa1;--b:#58d3c9"><span class="bt"><small>اسألوا عن السعر</small><b>نرد بالسعر والشحن لمحافظتكم</b><em>ابعتولنا الألعاب اللي عجبتكم على الماسنجر</em><span class="bcta">كلّمونا ‹</span></span><span class="bart"><img class="a1" src="img/n_pose_wave.webp" alt=""><i class="bub"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3C6.5 3 2 7 2 12c0 2.6 1.2 5 3.2 6.6V22l3.3-1.8c1.1.3 2.3.5 3.5.5 5.5 0 10-4 10-9S17.5 3 12 3zm1 12.2l-2.6-2.7-5 2.7 5.4-5.8 2.6 2.7 5-2.7z" fill="#0a9fa1"/></svg></i></span></a></div>
 <section id="how"><div class="in"><h2>إزاي نطلب؟</h2>
  <div class="steps">
   <div class="step"><img src="img/g_seed.webp" alt=""><b>١. اختاروا الألعاب</b><span>ضيفوها للسلة من زرار ＋ على كل لعبة.</span></div>
@@ -745,15 +767,15 @@ html,body{overflow-x:clip}
  <div class="beds" id="bedsGrid"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<div class="in stripw"><a class="strip" href="#stories" style="--c:#e0650d"><img src="videos/ep2.webp" alt="" loading="lazy"><span><b>حواديت نبتة</b><small>كرتون قصير بصوت مصري، وسؤال صغير بعد كل حدوتة</small></span><i aria-hidden="true">‹</i></a></div>
 
+<div class="in bnrw"><a class="bnr" href="#gifts" style="--a:#e8127c;--b:#ff9ccb"><span class="bt"><small>هدايا جاهزة</small><b>رايحين سبوع أو عيد ميلاد؟</b><em>مجموعة كاملة لكل سن تتضاف للسلة بلمسة</em><span class="bcta">شوفوا الهدايا ‹</span></span><span class="bart"><img class="a1" src="hero/b/pianomat.webp" alt=""><img class="a2" src="hero/b/balls.webp" alt=""><img class="a3" src="hero/b/rattles.webp" alt=""></span></a></div>
 <section id="gifts" style="padding-top:20px"><div class="in"><h2>رايحين عيد ميلاد أو سبوع؟</h2>
  <p class="sub">مجموعات مختارة لكل سن، تتضاف للسلة بلمسة واحدة، وتقدروا تشيلوا أو تزوّدوا أي لعبة بعدها.</p>
  <div class="gfg" id="gfg"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<div class="in stripw"><a class="strip" href="#game" style="--c:#5b2bd1"><img src="img/shot_garden.webp" alt="" loading="lazy"><span><b>جنينة نبتة ببلاش</b><small>٤٥ لعبة تعليمية على الموبايل لسن ٣ لـ ٦ سنين</small></span><i aria-hidden="true">‹</i></a></div>
 
+<div class="in bnrw"><a class="bnr" href="#stories" style="--a:#e0650d;--b:#ffc46b"><span class="bt"><small>جديد</small><b>حواديت نبتة</b><em>كرتون قصير بصوت مصري، وسؤال صغير بعد كل حدوتة</em><span class="bcta">اتفرجوا ‹</span></span><span class="bart"><img class="a1" src="img/n_pose_cheer.webp" alt=""><span class="tv"><img src="videos/ep2.webp" alt=""><i>▶</i></span></span></a></div>
 <section id="stories" style="padding-top:10px"><div class="in">
  <div class="hdshead"><div><h2>حواديت نبتة</h2>
   <p class="sub">حواديت كرتون قصيرة بصوت نبتة المصري. اتفرجوا مع الطفل وبعدها اسألوه عن اللي شافه. بنضيف حدوتة جديدة كل شوية.</p></div>
@@ -762,6 +784,7 @@ html,body{overflow-x:clip}
  <div class="hdw" id="hdw"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
+<div class="in bnrw"><a class="bnr" href="#game" data-play style="--a:#5b2bd1;--b:#a98bff"><span class="bt"><small>ببلاش لسن ٣ لـ ٦</small><b>جنينة نبتة على الموبايل</b><em>٤٥ لعبة يتعلم فيها الألوان والحروف والأرقام من غير قراية</em><span class="bcta">العبوها ‹</span></span><span class="bart"><span class="ph"><img src="img/shot_garden.webp" alt=""></span><img class="a1" src="img/n_pose_jump.webp" alt=""></span></a></div>
 <section id="game"><div class="in">
  <div class="night">
   <div>
