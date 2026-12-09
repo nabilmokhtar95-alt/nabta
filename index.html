@@ -354,7 +354,7 @@ footer .brand img{height:44px}
 /* campaign slider */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .hero2{padding-block:18px 8px}
-}
+
 
 .hs{position:relative;border-radius:36px;overflow:hidden;min-height:clamp(440px,52vw,560px);box-shadow:0 30px 60px -30px rgba(10,40,40,.5);isolation:isolate;outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .hs img{-webkit-user-drag:none;user-drag:none}
@@ -576,7 +576,7 @@ h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
  .bar1 i{background:#fff}
 }
 
-}
+
 @media (max-width:560px){.hero2{padding-block:8px 4px}.ruler .hint{display:none}.ruler .rail{margin-top:10px!important}}
 html,body{overflow-x:clip}
 
@@ -633,6 +633,53 @@ html,body{overflow-x:clip}
 .hdc{flex:0 0 clamp(148px,40vw,196px);scroll-snap-align:start}
 /* guard: the hero glow must never widen the page */
 .hero2,.hs,.hs-track,.hsl{overflow:hidden}
+
+/* ===== hero slider, product-first: beige satin, one big toy, add to cart on the slide ===== */
+.hs{background:#efe6d8 url(hero/satin.webp) center/cover;box-shadow:0 24px 50px -30px rgba(60,40,20,.45)}
+.hsl.hp{background:#efe6d8 url(hero/satin.webp) center/cover;color:#2a2017}
+.hsl.hp .aur,.hsl.hp .sh{display:none}.hsl.hp::after{display:none}
+.hsl.hp .hh{color:#2a2017;text-shadow:none;font-size:clamp(36px,5vw,64px)}
+.hsl.hp .hh em{color:var(--a)}
+.hsl.hp .kk{background:color-mix(in srgb,var(--a) 13%,#fff);color:var(--d);border:0;backdrop-filter:none}
+.hsl.hp .txt p{color:#5b4a38;opacity:1}
+.hchips{display:flex;flex-wrap:wrap;gap:6px}
+.hchips span{font-size:13.5px;font-weight:700;color:var(--d);background:rgba(255,255,255,.72);border:1px solid color-mix(in srgb,var(--a) 25%,transparent);border-radius:99px;padding:4px 12px}
+.hctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.hsl.hp .hcta{background:var(--a);color:#fff;border:0;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 10px 22px -10px var(--a)}
+.hsl.hp .hcta.on{background:var(--d)}
+.hcta2{color:var(--d);font-weight:700;font-size:15px;text-decoration:none;padding:12px 6px;border-bottom:2px solid color-mix(in srgb,var(--a) 40%,transparent)}
+.hp-vis{display:grid!important;place-items:center;position:relative;min-height:300px}
+.hp-main{border:0;padding:0;background:none;cursor:pointer;display:block;width:min(76%,420px);justify-self:end;margin-inline-end:4%}
+.hp-main img{width:100%;max-height:400px;object-fit:contain;display:block;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.hp-main:hover img{transform:scale(1.04) rotate(-1deg)}
+.hp-more{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.hp-mini{border:0;padding:5px 5px 7px;background:#fff;border-radius:16px;width:104px;display:grid;gap:4px;cursor:pointer;box-shadow:0 12px 24px -14px rgba(60,40,20,.5);color:#2a2017}
+.hp-mini img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.hp-mini span{font-size:11.5px;font-weight:700;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hsl.hp.on .hp-main{animation:pop .9s cubic-bezier(.2,1.2,.4,1) both}
+.hsl.hp.on .hp-mini{animation:pop .8s cubic-bezier(.2,1.2,.4,1) both;animation-delay:.25s}
+.hs .bar1{background:rgba(42,32,23,.14)}.hs .bar1 i{background:#2a2017}
+@media (max-width:760px){.hp-more{position:static;transform:none;flex-direction:row;justify-content:center;margin-top:6px}.hp-vis{min-height:0}.hp-main{width:100%;justify-self:center;margin:0}}
+@media (max-width:560px){
+ .hsl.hp{display:none;padding:14px 14px 12px}
+ .hsl.hp.on{display:flex;flex-direction:column-reverse;gap:8px}
+ .hsl.hp .hh{font-size:clamp(24px,7vw,30px);line-height:1.15}
+ .hsl.hp .txt p{display:none}
+ .hchips span:nth-child(n+3){display:none}
+ .hs{min-height:0}
+ .hsl.hp.on{min-height:575px;justify-content:flex-end}
+ .hsl.hp .hcta .nm{display:none}
+ .hctas{flex-wrap:nowrap;gap:12px}
+ .hsl.hp .txt{gap:8px}
+ .hp-main img{height:200px;max-height:none;width:auto;max-width:100%;margin-inline:auto}
+ .hp-main{width:100%}
+ .hp-mini{width:74px;padding:4px 4px 6px;border-radius:13px}.hp-mini span{font-size:10px}
+ .hchips span{font-size:12px;padding:3px 10px}
+ .hsl.hp .hcta{font-size:15px;padding:11px 18px}
+ .hcta2{font-size:14px;padding:8px 4px}
+ .hsl.hp .vis .phn3{position:relative;inset:auto;margin:6px auto 0;width:150px;rotate:0deg}
+ .hsl.hp .vis:not(.hp-vis){display:block!important;min-height:0}
+}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
@@ -657,7 +704,7 @@ html,body{overflow-x:clip}
  <div class="hdw" id="hdw"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<section id="home"><div class="in"><h2>كل الألعاب</h2><div class="grid" id="homeGrid"></div></div></section>
+<section id="home"><div class="in"><h2>مختارات نبتة</h2><div class="grid" id="homeGrid"></div></div></section>
 <section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
  <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
  <p class="hint">لمسة على المرحلة توريكم الألعاب المناسبة لسن طفلكم، ولمسة تانية ترجّع كل الألعاب.</p>
@@ -781,19 +828,25 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 (function(){
  const SL=[
-  {art:'hero/dev/cube.webp',k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
-  {art:'hero/balls.webp',fit:1,k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
-  {art:'hero/dev/kitchen.webp',fit:1,big:1,k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
-  {art:'hero/scooter.webp',fit:1,k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
-  {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية.',c:['#5b2bd1','#33d6c6','#22105e'],ids:[],game:1,cta:['<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي','play']}
+  {feat:'cube',more:['dino','balls'],k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#06686a'],chips:['من الولادة لـ ٦ سنين','صور حقيقية لكل لعبة','نرد بالسعر على الماسنجر'],cta:['تسوّقوا الألعاب','#shop'],cta2:['اختاروا حسب السن','#ages']},
+  {feat:'pianomat',more:['balls','rattles'],k:'للبيبي من أول يوم',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو: بيرفس فتعزف، وفوقها لعب متعلقة تشد عينه وإيده.',c:['#e8127c','#8a0a4c'],cta2:['كل ألعاب البيبي','bed:baby']},
+  {feat:'kitchen',more:['fruitapple','kitchen37'],k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#e0650d','#8a3a00'],cta2:['ألعاب التخيّل','bed:pretend']},
+  {feat:'scooter',more:['boxing','goal2in1'],k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'اسكوتر بعجل بينوّر يتعلّم عليه التوازن، وبوكسينج وجون وسلة للعب في البيت.',c:['#1f7fd0','#0b4a7a'],cta2:['ألعاب الحركة','bed:move']},
+  {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية. لسن ٣ لـ ٦ سنين.',c:['#5b2bd1','#22105e'],game:1,cta:['<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي','play'],chips:['من غير قراية','بالصوت المصري','تشتغل من غير نت']}
  ];
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
- const shapes='<i class="sh s1"></i><i class="sh s2"></i><i class="sh s3"></i><i class="sh s4"></i><i class="sh s5"></i>';
- tr.innerHTML=SL.map((x,k)=>`<article class="hsl ${k?'':'on'}" style="--a:${x.c[0]};--b:${x.c[1]};--d:${x.c[2]}" aria-hidden="${!!k}">
-  <div class="aur"></div>${x.art?'':shapes}
-  <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p><a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a></div>
-  <div class="vis">${x.game?`<div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div>`:(x.art?`<img class="hart${x.fit?' fit':''}${x.big?' big':''}" src="${x.art}" alt="">`:`<div class="hart ghost" aria-hidden="true"></div>`)}</div>
- </article>`).join('');
+ // a product slide: one big cut-out of the toy, two more from the same shelf, the age and skills, and "add to cart" right there
+ tr.innerHTML=SL.map((x,k)=>{const t=x.feat&&byId[x.feat],chips=x.chips||(t?[ageTxt(t),...t.sk.slice(0,2)]:[]);
+  const main=t?`<div class="vis hp-vis"><button type="button" class="hp-main" data-open="${t.id}" aria-label="تفاصيل ${esc(t.n)}"><img src="hero/p/${t.id}.webp" alt="${esc(t.n)}"></button>
+    <div class="hp-more">${(x.more||[]).map(id=>byId[id]).filter(Boolean).map(m=>`<button type="button" class="hp-mini" data-open="${m.id}"><img src="${th(m)}" alt="" loading="lazy"><span>${m.n}</span></button>`).join('')}</div></div>`
+   :`<div class="vis"><div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>`;
+  const ctas=(t?`<button type="button" class="hcta" data-add="${t.id}">أضف <span class="nm">${esc(t.n.split(' ').slice(0,2).join(' '))} </span>للسلة</button>`:`<a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a>`)
+   +(x.cta2?`<a class="hcta2" href="#" data-cta="${x.cta2[1]}">${x.cta2[0]}</a>`:'');
+  const ctaFirst=k===0?`<a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a>${x.cta2?`<a class="hcta2" href="#" data-cta="${x.cta2[1]}">${x.cta2[0]}</a>`:''}`:ctas;
+  return `<article class="hsl hp ${k?'':'on'}" style="--a:${x.c[0]};--d:${x.c[1]}" aria-hidden="${!!k}">
+  <div class="txt"><span class="kk">${x.k}</span>${k?`<h2 class="hh">${x.h}</h2>`:`<h1 class="hh">${x.h}</h1>`}<p>${x.p}</p>
+   <div class="hchips">${chips.map(c=>`<span>${c}</span>`).join('')}</div><div class="hctas">${ctaFirst}</div></div>
+  ${main}</article>`}).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
  const go=n=>{n=(n+SL.length)%SL.length;if(n===i)return;sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');sl[i].classList.add('off');const o=i;setTimeout(()=>sl[o].classList.remove('off'),900);
@@ -822,7 +875,10 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  hs.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i+1);if(e.key==='ArrowRight')go(i-1)});
 })();
 
-function homeGrid(){const H=$('#homeGrid');if(H)H.innerHTML=TOYS.map(card).join('')}
+// the home shows a short pick (new toys first); the full list lives once, in the guide below
+function homeGrid(){const H=$('#homeGrid');if(!H)return;const live=TOYS.filter(t=>!t.out),P=[...live.filter(t=>t.badge),...live.filter(t=>!t.badge)].slice(0,6);
+ H.innerHTML=P.map(card).join('')+`<div class="more"><a class="btn s" href="#shop" data-allt>شوفوا كل الـ${AR(TOYS.length)} لعبة</a></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-allt]')){showAll=true;grid()}},true);
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
 function newRow(){const R=$('#newRow');if(!R)return;const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);R.innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
 function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s}</small><br><small class="mini-sub">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
