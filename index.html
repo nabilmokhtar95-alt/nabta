@@ -622,6 +622,17 @@ html,body{overflow-x:clip}
  .phn3 span{width:34px;height:34px;box-shadow:0 0 0 7px rgba(255,255,255,.3)}
  .phn3 span svg{width:14px;height:14px;margin-inline-start:2px}
 }
+/* stories carousel */
+.hdshead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hsnav{display:none;gap:8px;flex:none}
+@media (min-width:761px){.hsnav{display:flex}}
+.hsa{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:24px;line-height:1;box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.hsa:active{transform:scale(.94)}
+.hdw{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:6px 2px 14px;scroll-padding-inline:2px}
+.hdw::-webkit-scrollbar{display:none}
+.hdc{flex:0 0 clamp(148px,40vw,196px);scroll-snap-align:start}
+/* guard: the hero glow must never widen the page */
+.hero2,.hs,.hs-track,.hsl{overflow:hidden}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
@@ -637,6 +648,14 @@ html,body{overflow-x:clip}
   <div class="hs-bars" id="hsBars"></div>
   <div class="hs-track" id="hsTrack"></div>
  </div>
+</div></section>
+<section id="stories" style="padding-top:10px"><div class="in">
+ <div class="hdshead"><div><h2>حواديت نبتة</h2>
+  <p class="sub">حواديت كرتون قصيرة بصوت نبتة المصري. اتفرجوا مع الطفل وبعدها اسألوه عن اللي شافه. بنضيف حدوتة جديدة كل شوية.</p></div>
+  <div class="hsnav"><button type="button" class="hsa" onclick="hdsMove(-1)" aria-label="الحواديت اللي فاتت">›</button><button type="button" class="hsa" onclick="hdsMove(1)" aria-label="حواديت تانية">‹</button></div>
+ </div>
+ <div class="hdw" id="hdw"></div>
+ <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
 <section id="home"><div class="in"><h2>كل الألعاب</h2><div class="grid" id="homeGrid"></div></div></section>
 <section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
@@ -670,10 +689,6 @@ html,body{overflow-x:clip}
  <div class="gfg" id="gfg"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
-<section id="stories" style="padding-top:10px"><div class="in"><h2>حواديت نبتة</h2>
- <p class="sub">حواديت كرتون قصيرة بصوت نبتة المصري. اتفرجوا مع الطفل وبعدها اسألوه عن اللي شافه. بنضيف حدوتة جديدة كل شوية.</p>
- <div class="hdw" id="hdw"></div>
-</div></section>
 <section id="game"><div class="in">
  <div class="night">
   <div>
@@ -696,6 +711,7 @@ g.addEventListener('click',e=>{const c=e.target.closest('.hdc');if(!c)return;e.s
 function close(){v.pause();v.removeAttribute('src');v.load();m.hidden=true}
 m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close()});})();</script>
 
+<script>function hdsMove(dir){var g=document.getElementById('hdw');if(!g)return;var cs=[].slice.call(g.querySelectorAll('.hdc'));if(!cs.length)return;var r=g.getBoundingClientRect();var best=0,bd=1e9;cs.forEach(function(c,k){var cr=c.getBoundingClientRect();var d=Math.abs(cr.right-r.right);if(d<bd){bd=d;best=k}});var t=Math.max(0,Math.min(cs.length-1,best+dir*3));cs[t].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});}</script>
 <footer><div class="in">
  <a class="brand" href="#top" aria-label="نبتة"><img src="img/logo.webp" alt="نبتة"></a>
  <span>صفحتنا: <a href="https://www.facebook.com/Nabta2022" target="_blank" rel="noopener">facebook.com/Nabta2022</a></span>
