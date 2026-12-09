@@ -752,6 +752,28 @@ html,body{overflow-x:clip}
 .hsl.hp{background:linear-gradient(115deg,color-mix(in srgb,var(--a) 17%,transparent),color-mix(in srgb,var(--a) 5%,transparent) 60%),#efe6d8 url(hero/satin.webp) center/cover}
 
 
+
+/* product banners in the middle of the page */
+.cbrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-block:22px 6px}
+.cb{position:relative;display:flex;align-items:center;min-height:150px;border:0;border-radius:24px;padding:16px 18px;text-align:start;cursor:pointer;overflow:hidden;color:var(--ink);isolation:isolate;
+ background:radial-gradient(120% 140% at 0% 100%,color-mix(in srgb,var(--c) 26%,var(--c2)) 0 38%,transparent 38.5%),linear-gradient(120deg,var(--c2),#fff 140%)}
+.cb::after{content:"";position:absolute;left:-30px;top:-40px;width:140px;height:140px;border-radius:50%;border:16px solid color-mix(in srgb,var(--c) 14%,transparent);z-index:-1}
+.cbt{display:grid;gap:3px;max-width:56%;position:relative;z-index:2}
+.cbt small{font-size:12.5px;font-weight:800;color:var(--c)}
+.cbt b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.4vw,26px);line-height:1.2;color:color-mix(in srgb,var(--c) 55%,#2a1a10)}
+.cbt em{font-style:normal;font-size:13px;color:var(--muted);line-height:1.45}
+.cbgo{justify-self:start;margin-top:6px;background:var(--c);color:#fff;font-weight:800;font-size:13px;border-radius:99px;padding:6px 14px;transition:transform .2s}
+.cb:hover .cbgo{transform:translateX(-4px)}
+.cbp{position:absolute;left:8px;bottom:8px;top:8px;width:44%}
+.cbp img{position:absolute;bottom:0;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.14));transition:transform .4s cubic-bezier(.2,1.2,.4,1)}
+.cbp .p0{left:24%;height:82%;max-width:62%;z-index:2}.cbp .p1{left:0;height:56%;max-width:44%;z-index:1}.cbp .p2{right:0;height:48%;max-width:40%;z-index:3}
+.cb:hover .cbp .p0{transform:translateY(-5px) rotate(-2deg)}
+@media (max-width:560px){
+ .cbrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;gap:10px;padding:4px var(--gut-r) 8px var(--gut-l);scrollbar-width:none}
+ .cbrow::-webkit-scrollbar{display:none}
+ .cb{flex:0 0 86%;scroll-snap-align:start;min-height:132px;padding:12px 14px}
+ .cbt b{font-size:19px}.cbt em{font-size:12px}
+}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
@@ -769,6 +791,8 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 <section id="home"><div class="in"><h2>مختارات نبتة</h2><div class="grid" id="homeGrid"></div></div></section>
+<div class="in cbrow" data-cbs="baby,pretend"></div>
+
 
 <section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
  <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
@@ -783,9 +807,9 @@ html,body{overflow-x:clip}
  <p class="count" id="count"></p>
  <div class="grid" id="grid"></div>
 </div></section>
+<div class="in cbrow" data-cbs="build,match"></div>
 
-<div class="in bnrw"><a class="bnr b-chat" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><span class="bt"><small><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3C6.5 3 2 7 2 12c0 2.6 1.2 5 3.2 6.6V22l3.3-1.8c1.1.3 2.3.5 3.5.5 5.5 0 10-4 10-9S17.5 3 12 3zm1 12.2l-2.6-2.7-5 2.7 5.4-5.8 2.6 2.7 5-2.7z" fill="currentColor"/></svg> ماسنجر نبتة</small><b>اسألوا عن السعر في رسالة</b><em>نرد بالسعر والشحن لمحافظتكم، وبعدها تقرروا.</em></span>
- <span class="chat" aria-hidden="true"><i class="m1">بكام المطبخ؟ وبيوصل الجيزة؟</i><i class="m2">أهلاً بيكم 🌱 نبعتلكم السعر والشحن حالاً</i></span></a></div>
+
 <section id="how"><div class="in"><h2>إزاي نطلب؟</h2>
  <div class="steps">
   <div class="step"><img src="img/g_seed.webp" alt=""><b>١. اختاروا الألعاب</b><span>ضيفوها للسلة من زرار ＋ على كل لعبة.</span></div>
@@ -799,6 +823,8 @@ html,body{overflow-x:clip}
  <div class="beds" id="bedsGrid"></div>
  <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
 </div></section>
+<div class="in cbrow" data-cbs="move,write,sense"></div>
+
 
 <div class="in bnrw"><a class="bnr b-gift" href="#gifts"><span class="rib" aria-hidden="true"></span><span class="bow" aria-hidden="true"><svg viewBox="0 0 80 50" width="80" height="50"><path d="M40 25C28 6 6 6 8 20s22 10 32 5zM40 25c12-19 34-19 32-5S50 30 40 25z" fill="#fff"/><path d="M40 25l-12 22h8l4-10 4 10h8z" fill="#fff" opacity=".85"/><circle cx="40" cy="25" r="6" fill="#ffd6ea"/></svg></span>
  <span class="bt"><small>هدايا جاهزة</small><b>رايحين سبوع أو عيد ميلاد؟</b><em>مجموعة كاملة لكل سن تتضاف للسلة بلمسة واحدة</em></span>
@@ -1180,6 +1206,17 @@ const SOCIAL={facebook:'https://www.facebook.com/Nabta2022',tiktok:'',youtube:''
  youtube:['يوتيوب','<path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17.2 5 12 5 12 5s-5.2 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.6 1.8 12 1.8 12s0 2.4.2 3.8c.2 1.6 1 2.6 2.6 2.8C6.8 19 12 19 12 19s5.2 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.4.2-3.8.2-3.8s0-2.4-.2-3.8zM10 15V9l5.2 3z" fill="currentColor"/>'],
  instagram:['إنستجرام','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/>']};
  const el=$('#soc');if(el)el.innerHTML=Object.keys(IC).filter(k=>SOCIAL[k]).map(k=>`<a class="si si-${k}" href="${SOCIAL[k]}" target="_blank" rel="noopener" aria-label="نبتة على ${IC[k][0]}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${IC[k][1]}</svg></a>`).join('')}
+
+/* product banners: one per section of the shop, a few real cut-outs and a way into that section */
+const CBN={baby:['حواس وألوان من أول يوم','شخاليل وكور وسبينر يشدّوا عينه وإيده',['octopus','rattles','spinner']],
+ pretend:['يقلّد ويتخيّل ويتكلم','مطابخ وفواكه وعربيات للعب الأدوار',['kitchen37','fruitapple','cars30']],
+ build:['يبني ويفك ويركّب','مكعبات ومغناطيس وتروس تكبّر خياله',['magnet','takeapart','soft']],
+ match:['ألوان وأشكال وهو بيلعب','تطابق وبازل وصيد سمك',['dino','eggs','shapebox']],
+ move:['طاقة كتير؟ يفرّغها صح','عجل وبوكسينج ومسدسات مية',['trike','boxing','watergun']],
+ write:['يمسك القلم صح قبل المدرسة','تابلت رسم ولوحة مغناطيس وألوان',['tablet','magboard','markers']],
+ sense:['مزيكا وحواس ومهارات','مكعب أنشطة ولعبة مونتيسوري',['cube','montessori3in1']]};
+document.querySelectorAll('[data-cbs]').forEach(r=>{r.innerHTML=r.dataset.cbs.split(',').map(k=>{const b=CBN[k];if(!b)return'';const [c,c2]=cc(k),n=TOYS.filter(t=>t.cat===k).length;
+ return `<button type="button" class="cb" data-bed="${k}" style="--c:${c};--c2:${c2}"><span class="cbt"><small>${catName(k)} · ${n===2?'لعبتين':AR(n)+' '+(n>2&&n<11?'ألعاب':'لعبة')}</small><b>${b[0]}</b><em>${b[1]}</em><span class="cbgo">تسوّقوا القسم ‹</span></span><span class="cbp">${b[2].map((id,i)=>`<img class="p${i}" src="hero/b/${id}.webp" alt="" loading="lazy">`).join('')}</span></button>`}).join('')});
 if(location.hash==='#play')setTimeout(()=>openGame(),300);
 {const m=location.hash.match(/^#p-([\w-]+)$/);if(m&&byId[m[1]])setTimeout(()=>openProd(m[1]),200)}
 </script>
