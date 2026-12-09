@@ -765,10 +765,10 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 
 (function(){
  const SL=[
-  {art:'hero/dev/cube.png',k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
-  {art:'hero/balls.png',fit:1,k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
-  {art:'hero/dev/kitchen.png',fit:1,big:1,k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
-  {art:'hero/scooter.png',fit:1,k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
+  {art:'hero/dev/cube.webp',k:'متجر نبتة للألعاب التعليمية',h:'كل لعبة بذرة، وطفلك <em>هو اللي بيكبر</em>',p:'ألعاب تعليمية حقيقية من الولادة لحد ٦ سنين، وكل لعبة مكتوب عليها بتنمّي إيه.',c:['#0a9fa1','#b6d814','#06686a'],ids:['dino','cube','fish'],cta:['تسوّقوا الألعاب','#shop']},
+  {art:'hero/balls.webp',fit:1,k:'جديد للبيبي',h:'أول لعبة <em>لأول حضن</em>',p:'سجادة البيانو والشخاليل وكور السيليكون… حواس وأصوات وألوان من أول يوم.',c:['#e8127c','#ffb3d6','#8a0a4c'],ids:['pianomat','balls','rattles'],cta:['ألعاب البيبي','bed:baby']},
+  {art:'hero/dev/kitchen.webp',fit:1,big:1,k:'لعب وتخيّل',h:'مطبخ صغير <em>وشيف كبير</em>',p:'بوتاجاز بينوّر وحنفية بتنزّل مية بجد. يقلّد ويتكلم ويتخيّل.',c:['#ff7a1a','#ffd23f','#9a3d00'],ids:['kitchen','fruitapple','kitchen37'],cta:['ألعاب التخيّل','bed:pretend']},
+  {art:'hero/scooter.webp',fit:1,k:'حركة ونشاط',h:'طاقة كتير؟ <em>يفرّغها صح</em>',p:'بوكسينج ١٢٠ سم، واسكوتر بينوّر، وجون وسلة في لعبة واحدة.',c:['#1f8fd6','#7fe0ff','#0b4a7a'],ids:['boxing','scooter','goal2in1'],cta:['ألعاب الحركة','bed:move']},
   {k:'هدية من نبتة',h:'٤٥ لعبة <em>ببلاش</em> على الموبايل',p:'جنينة نبتة: يزرع ويغامر ويتعلم الألوان والحروف والأرقام، من غير قراية.',c:['#5b2bd1','#33d6c6','#22105e'],ids:[],game:1,cta:['<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg> العبوها دلوقتي','play']}
  ];
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;

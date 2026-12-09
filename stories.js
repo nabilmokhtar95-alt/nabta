@@ -14,5 +14,7 @@ window.STORIES=[
  {title:"توتو وزيزو والعربيات والطيارات والمراكب",dur:"دقيقة",video:"videos/toto-12.mp4",poster:"videos/toto-12.webp"},
  {title:"توتو وزيزو ولعبة صيد السمك",dur:"دقيقة",video:"videos/toto-13.mp4",poster:"videos/toto-13.webp"},
  {title:"توتو وزيزو ولوحة الأشكال والجرس",dur:"دقيقة",video:"videos/toto-14.mp4",poster:"videos/toto-14.webp"},
- {title:"نبتة وألعاب الأعمدة",dur:"٣٤ ثانية",video:"videos/column-set.mp4",poster:"videos/column-set.webp"}
+ {title:"نبتة وألعاب الأعمدة",dur:"٣٤ ثانية",video:"videos/column-set.mp4",poster:"videos/column-set.webp"},
+ {title:"نبتة والدودة الجعانة",dur:"دقيقة",video:"videos/nabta-ep1.mp4",poster:"videos/ep1-poster.webp"},
+ {title:"نبتة وكتكوت والمطرة",dur:"دقيقة",video:"videos/nabta-ep2.mp4",poster:"videos/ep2-poster.webp"}
 ];
