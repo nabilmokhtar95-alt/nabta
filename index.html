@@ -950,8 +950,8 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
  const tr=$('#hsTrack'),bars=$('#hsBars'),hs=$('#hs'),DUR=6000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
  // a product slide: one big cut-out of the toy, two more from the same shelf, the age and skills, and "add to cart" right there
  tr.innerHTML=SL.map((x,k)=>{const t=x.feat&&byId[x.feat],chips=x.chips||(t?[ageTxt(t),...t.sk.slice(0,2)]:[]);
-  const main=t?`<div class="vis hp-vis"><button type="button" class="hp-main" data-open="${t.id}" aria-label="تفاصيل ${esc(t.n)}"><img src="hero/p/${t.id}.webp" alt="${esc(t.n)}"></button>
-    <div class="hp-more">${(x.more||[]).map(id=>byId[id]).filter(Boolean).map(m=>`<button type="button" class="hp-mini" data-open="${m.id}"><img src="${th(m)}" alt="" loading="lazy"><span>${m.n}</span></button>`).join('')}</div></div>`
+  const main=t?`<div class="vis hp-vis"><button type="button" class="hp-main" data-open="${t.id}" aria-label="تفاصيل ${esc(t.n)}"><img ${k?`data-src`:`fetchpriority="high" src`}="hero/p/${t.id}.webp" alt="${esc(t.n)}" decoding="async"></button>
+    <div class="hp-more">${(x.more||[]).map(id=>byId[id]).filter(Boolean).map(m=>`<button type="button" class="hp-mini" data-open="${m.id}"><img ${k?`data-src`:`src`}="${th(m)}" alt="" decoding="async"><span>${m.n}</span></button>`).join('')}</div></div>`
    :`<div class="vis"><div class="phn3"><img src="img/shot_garden.webp" alt=""><span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></div></div>`;
   const ctas=(t?`<button type="button" class="hcta" data-add="${t.id}">أضف <span class="nm">${esc(t.n.split(' ').slice(0,2).join(' '))} </span>للسلة</button>`:`<a class="hcta" href="#" data-cta="${x.cta[1]}">${x.cta[0]}</a>`)
    +(x.cta2?`<a class="hcta2" href="#" data-cta="${x.cta2[1]}">${x.cta2[0]}</a>`:'');
@@ -962,8 +962,10 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
   ${main}</article>`}).join('');
  bars.innerHTML=SL.map((x,k)=>`<button type="button" class="bar1" data-hs="${k}" aria-label="${x.k}"><i></i></button>`).join('');
  const sl=tr.children;
+ const wake=n=>{const e=sl[(n+SL.length)%SL.length];e&&e.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})};
+ addEventListener('load',()=>setTimeout(()=>{for(let k=1;k<SL.length;k++)wake(k)},2500));
  const go=n=>{n=(n+SL.length)%SL.length;if(n===i)return;sl[i].classList.remove('on');sl[i].setAttribute('aria-hidden','true');sl[i].classList.add('off');const o=i;setTimeout(()=>sl[o].classList.remove('off'),900);
-  i=n;sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');bars.querySelectorAll('.bar1').forEach((b,k)=>b.style.setProperty('--p',k===i?1:0))};
+  i=n;wake(i);wake(i+1);sl[i].classList.add('on');sl[i].setAttribute('aria-hidden','false');bars.querySelectorAll('.bar1').forEach((b,k)=>b.style.setProperty('--p',k===i?1:0))};
  bars.children[0].style.setProperty('--p',1);
   bars.addEventListener('click',e=>{const b=e.target.closest('[data-hs]');if(b)go(+b.dataset.hs)});
  tr.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(!a)return;e.preventDefault();const v=a.dataset.cta;

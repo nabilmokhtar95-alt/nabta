@@ -1864,7 +1864,20 @@ html.boot #title::after{content:"بنجهّز الجنينة…";position:fixed;
 .kp.th .kpadd,.kp.tw .kpadd,.kp.tb .kpadd{display:none}
 .kptag{border:3px solid #fff;box-shadow:0 5px 0 rgba(0,0,0,.16),0 6px 12px rgba(0,0,0,.22)}
 
-.pgp{position:sticky;bottom:8px;margin:8px auto 0;width:max-content;padding:6px 16px;border-radius:99px;background:#fff;border:3px solid #7ad35b;color:#1b6b2a;font-weight:900;font-size:18px;box-shadow:0 3px 0 #7ad35b;z-index:5}.pgp.pop{animation:pgpop .5s}@keyframes pgpop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}</style>
+.pgp{position:sticky;bottom:8px;margin:8px auto 0;width:max-content;padding:6px 16px;border-radius:99px;background:#fff;border:3px solid #7ad35b;color:#1b6b2a;font-weight:900;font-size:18px;box-shadow:0 3px 0 #7ad35b;z-index:5}.pgp.pop{animation:pgpop .5s}@keyframes pgpop{0%{transform:scale(.7)}60%{transform:scale(1.2)}100%{transform:scale(1)}}.socg{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.socg a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+
+/* while the garden engine loads: a growing sprout instead of an empty sky */
+#ngLoad{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);display:none;flex-direction:column;align-items:center;gap:14px;z-index:30;pointer-events:none;text-align:center}
+body.ngwait:not(.gpar):not(.ontitle) #ngLoad{display:flex}
+body.ngwait.ontitle #ngLoad{display:none}
+#ngLoad .pot{width:96px;height:96px;position:relative}
+#ngLoad .pot i{position:absolute;bottom:0;left:50%;width:70px;height:40px;margin-left:-35px;border-radius:6px 6px 20px 20px;background:linear-gradient(#2bc7c9,#0faeb0)}
+#ngLoad .pot b{position:absolute;bottom:38px;left:50%;width:6px;margin-left:-3px;background:#5cbf3a;border-radius:3px;transform-origin:bottom;animation:ngGrow 1.6s ease-in-out infinite;height:44px}
+#ngLoad .pot b::before,#ngLoad .pot b::after{content:"";position:absolute;top:0;width:26px;height:16px;background:#8bd34a;border-radius:16px 0}
+#ngLoad .pot b::before{right:4px;transform:rotate(-20deg)}#ngLoad .pot b::after{left:4px;transform:scaleX(-1) rotate(-20deg)}
+#ngLoad span{font-family:var(--display);font-size:22px;color:#2f6b20;text-shadow:0 2px 0 #fff}
+@keyframes ngGrow{0%{transform:scaleY(.25)}55%,100%{transform:scaleY(1)}}
+</style>
 <script>document.documentElement.classList.add('boot')</script>
 
 <div class="sky" id="sky">
@@ -1965,6 +1978,7 @@ html.boot #title::after{content:"بنجهّز الجنينة…";position:fixed;
         <div class="tstage"><span class="brand tl2" role="img" aria-label="نبتة"></span><p>اللعب في الجنينة حلو، واللعب بإيدينا أحلى! شوفوا ألعاب نبتة اللي بتنمّي مهارات الأطفال على صفحتنا.</p></div>
         <div id="toyGrid"></div>
         <div class="row" style="justify-content:center"><a class="btn fb" id="toStore" href="https://www.facebook.com/Nabta2022" target="_blank" rel="noopener">🛒 كل ألعاب نبتة</a></div>
+        <div id="toySoc" style="display:flex;justify-content:center;margin:10px 0 4px"></div>
         <div class="panel">
           <div style="font-family:var(--display);font-size:22px;margin-bottom:8px">ركن الأهالي: اللعبة بتنمّي إيه؟</div>
           <div class="skills">
@@ -2035,6 +2049,7 @@ html.boot #title::after{content:"بنجهّز الجنينة…";position:fixed;
 <div class="banner" id="banner" dir="rtl" lang="ar"><h3 id="bannerT"></h3><p id="bannerP"></p></div>
 <div id="storyV" dir="rtl" lang="ar" role="dialog" aria-label="حكاية نبتة"><button class="sx" data-sx aria-label="قفل الحكاية">✕</button><video id="stVid" playsinline preload="none"></video><div class="sq" id="stQ"></div></div>
 <div id="pgate" dir="rtl" lang="ar" role="dialog" aria-modal="true" aria-label="للكبار بس"><div class="pg" id="pgBox"></div></div>
+<div id="ngLoad" aria-live="polite"><div class="pot"><b></b><i></i></div><span>الجنينة بتصحى…</span></div>
 <canvas id="fx"></canvas>
 
 <script>
@@ -2751,6 +2766,7 @@ function openSettings(){
   <div class="setrow col"><span>👧 سن ${S.name?clean(S.name):'الطفل'}</span><div class="limits">${[3,4,5,6,7].map(a=>`<button class="${S.age===a?'on':''}" data-sage="${a}">${ar(a)}${a===7?'+':''} سنين</button>`).join('')}</div><small style="font-weight:700;color:var(--ink-soft)">بنختار الألعاب والصعوبة على قد سنه. وأطفال تانيين؟ من شاشة البداية «＋ طفل جديد».</small></div>
   <div class="setrow col"><span>⏰ وقت اللعب في اليوم (للأهالي)</span><div class="limits">${LIMITS.map(m=>`<button class="${(S.limit||0)===m?'on':''}" data-lim="${m}">${m?ar(m)+' دقيقة':'من غير حد'}</button>`).join('')}</div><small style="font-weight:700;color:var(--ink-soft)">${S.limit?'لعبنا النهارده '+ar(Math.round(((S.pt&&S.pt.d===today())?S.pt.s:0)/60))+' دقيقة. نبتة هتفكّر الطفل يريّح لما الوقت يخلص.':'نبتة تفكّر الطفل يريّح عنيه بعد وقت معيّن.'}</small></div>
   <div class="setrow col"><span>💌 شاركوا اللعبة مع أهالي تانيين</span><div class="row" style="gap:8px;flex-wrap:wrap"><a class="btn" style="background:#1fa855" href="https://wa.me/?text=${encodeURIComponent('جنينة نبتة 🌱 لعبة تعليمية ببلاش للأطفال بالصوت المصري: '+GAME_LINK())}" target="_blank" rel="noopener">واتساب</a><a class="btn" style="background:#1877f2" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(GAME_LINK())}" target="_blank" rel="noopener">فيسبوك</a></div><small style="font-weight:700;color:var(--ink-soft);direction:ltr;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere">${GAME_LINK()}</small></div>
+  <div class="setrow col"><span>📣 تابعوا نبتة (للأهالي)</span>${socRow()}</div>
   <div class="row" style="margin-top:14px"><button class="btn ghost" id="resetBtn">نبدأ اللعبة من الأول</button></div>`;
   openSheet('الإعدادات','',h,e=>{
     const sa=e.target.closest('[data-sage]');if(sa){S.age=+sa.dataset.sage;if(!S.ageInit)applyAge();if(S.plan)S.plan.d='';save();audio();SND.tap();openSettings();return}
@@ -4185,7 +4201,7 @@ const TOYCAT=[['all','الكل'],['baby','للبيبي',["pianomat", "rattles", 
 let toyCat='all';
 const worldToy=w=>TOYS[w%9].id;
 const albumN=()=>Object.keys(S.album||{}).length;
-function renderToys(){
+function renderToys(){try{const ts=document.getElementById('toySoc');if(ts&&!ts.innerHTML)ts.innerHTML=socRow()}catch(_){}
   const dayT=TOYS[Math.floor(Date.now()/864e5)%TOYS.length],cat=TOYCAT.find(c=>c[0]===toyCat),list=cat[2]?TOYS.filter(t=>cat[2].includes(t.id)):TOYS;
   const al=S.album||{},n=albumN();
   $('#toyGrid').innerHTML=`
@@ -6509,6 +6525,12 @@ $('#tPlay').onclick=()=>kidsSheet();
  sn.onclick=()=>{const m=muted();S.voice=m;S.music=m;if(m)audio();else{try{speechSynthesis.cancel()}catch(_){}}setMusic();save();sync();SND.tap()}})();
 $('#tGarden').onclick=()=>closeTitle('map');
 
+const SOCIAL=[['facebook','https://www.facebook.com/Nabta2022','#1877f2','<path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v6h4v-6H17l.5-4h-4V8.8c0-.5.3-.8.5-.8z" fill="#fff"/>','فيسبوك'],
+ ['tiktok','https://www.tiktok.com/@nabta.for.kids','#111','<path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.3c-1.5 0-2.9-.4-4-1.2v6.4a5.5 5.5 0 11-5.5-5.5c.3 0 .6 0 .9.1v3.4a2.2 2.2 0 102 2.2V3z" fill="#fff"/>','تيك توك'],
+ ['youtube','https://www.youtube.com/@NabtaForKids','#f00','<path d="M22 8.2c-.2-1.6-1-2.6-2.6-2.8C17.2 5 12 5 12 5s-5.2 0-7.4.4C3 5.6 2.2 6.6 2 8.2 1.8 9.6 1.8 12 1.8 12s0 2.4.2 3.8c.2 1.6 1 2.6 2.6 2.8C6.8 19 12 19 12 19s5.2 0 7.4-.4c1.6-.2 2.4-1.2 2.6-2.8.2-1.4.2-3.8.2-3.8s0-2.4-.2-3.8zM10 15V9l5.2 3z" fill="#fff"/>','يوتيوب'],
+ ['instagram','https://www.instagram.com/nabta.for.kids/','radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)','<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="#fff"/>','إنستجرام']];
+// Nabta's accounts; every link here goes through the grown-ups gate like any link that leaves the game
+const socRow=()=>`<div class="socg">${SOCIAL.map(([k,u,c,svg,n])=>`<a href="${u}" target="_blank" rel="noopener" style="background:${c}" aria-label="نبتة على ${n}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">${svg}</svg></a>`).join('')}</div>`;
 /* =================== PARENT GATE =================== */
 // links that leave the game (Facebook, WhatsApp, the store) ask a grown-up a written question first
 const PGW=[[12,'اتناشر'],[15,'خمستاشر'],[18,'تمنتاشر'],[25,'خمسة وعشرين'],[34,'أربعة وتلاتين'],[47,'سبعة وأربعين'],[52,'اتنين وخمسين'],[63,'تلاتة وستين'],[71,'واحد وسبعين'],[86,'ستة وتمانين']];
@@ -6604,6 +6626,7 @@ function start(seed){
     if(S.hat==='glasses')S.look.face='sun';else if(S.hat&&S.hat!=='none'&&itemOf('head',S.hat).id===S.hat)S.look.head=S.hat;delete S.hats;delete S.hat}
   S.album=S.album||{};S.badges=S.badges||{};checkBadges(true);S.decor=S.decor||{};S.barn=S.barn||{};fillOrders();fillQuests();buildPlots();initStars();renderDecor();renderTrees();catchUp();renderPlots(true);updateQuestBar();updateTop();updateGardenTools();renderOrders();setMusic();
   openTitle();document.documentElement.classList.remove('boot');
+  try{const ts=document.getElementById('toySoc');if(ts)ts.innerHTML=socRow()}catch(_){}
   ngWaitOn();setTimeout(()=>{try{loadPhaser().catch(()=>{})}catch(e){}},400);
   // deep links from the store: #g=<game id> opens that game, #toys opens our toys
   const deep=()=>{const h=location.hash,m=h.match(/g=(\w+)/),id=m&&m[1];const go=t=>{$('#title').hidden=true;document.body.classList.remove('ontitle');overlayOn=null;setTab(t)};

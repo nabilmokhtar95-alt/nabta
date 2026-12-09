@@ -11,3 +11,21 @@
 
 /manifest.webmanifest
   Cache-Control: public, max-age=0, must-revalidate
+
+# pictures, videos and the game art keep for a day, then refresh quietly in the background
+/toys/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/hero/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/videos/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/tw/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/icons/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/ga/*
+  Cache-Control: public, max-age=2592000, immutable
+/phaser.min.js
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=2592000
