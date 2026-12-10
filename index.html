@@ -774,11 +774,18 @@ html,body{overflow-x:clip}
  .cb{flex:0 0 86%;scroll-snap-align:start;min-height:132px;padding:12px 14px}
  .cbt b{font-size:19px}.cbt em{font-size:12px}
 }
+
+/* the toys page: its own header, tighter sections */
+.ghead{padding-block:22px 0}
+.gtitle{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,52px);margin:0;line-height:1.15}
+#pg-toys .ruler{padding-top:14px}
+#pg-toys #shop{padding-top:6px!important}
+#pg-toys #shop h2{display:none}
 </style><script src="splash.js"></script><link rel="stylesheet" href="nabta.css"></head><body>
 
 <header class="bar"><div class="in">
  <a class="brand" href="#top" aria-label="نبتة"><img src="img/logo.webp" alt="نبتة"></a>
- <nav class="nav" aria-label="أقسام المتجر"><a href="#shop">دليل الألعاب</a><a href="#stories">الحواديت</a><a href="#garden">الجنينة</a><a href="#how">إزاي نطلب</a></nav>
+ <nav class="nav" aria-label="أقسام المتجر"><a href="#shop">كل الألعاب</a><a href="#stories">الحواديت</a><a href="#garden">الجنينة</a><a href="#how">إزاي نطلب</a></nav>
  <button class="cartb" type="button" id="cartBtn">السلة <span class="n zero" id="cartN">٠</span></button>
 </div></header>
 
@@ -794,19 +801,6 @@ html,body{overflow-x:clip}
 <div class="in cbrow" data-cbs="baby,pretend"></div>
 
 
-<section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
- <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
- <p class="hint">لمسة على المرحلة توريكم الألعاب المناسبة لسن طفلكم، ولمسة تانية ترجّع كل الألعاب.</p>
-</div></section>
-<section id="shop" style="padding-top:20px"><div class="in"><h2>دليل الألعاب</h2>
- <div class="tools">
-  <label class="srch" for="q"><span aria-hidden="true" style="display:grid;color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="search" placeholder="دوّروا باسم اللعبة أو المهارة، مثلاً: ألوان" autocomplete="off"><button type="button" class="mic" id="mic" hidden aria-label="بحث بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></label>
-  <div class="chips" id="fCat" role="group" aria-label="القسم"></div>
-  <label class="sort" for="sortSel">ترتيب<select id="sortSel"><option value="pick">اختيار نبتة</option><option value="new">الجديد الأول</option><option value="young">الأصغر سناً الأول</option><option value="fav">المفضلة</option></select></label>
- </div>
- <p class="count" id="count"></p>
- <div class="grid" id="grid"></div>
-</div></section>
 <div class="in cbrow" data-cbs="build,match"></div>
 
 
@@ -818,11 +812,6 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 <section id="contact" style="padding-block:14px 34px"><div class="in"><div class="cta2" style="justify-content:center;flex-direction:column;align-items:center;gap:6px"><a class="btn p" href="https://m.me/Nabta2022" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3 21l1.4-5.5A8.5 8.5 0 1 1 21 12z"/></svg> كلّمونا على ماسنجر</a><a class="wasec" href="https://wa.me/201095435535" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.6.2-.8l.4-.5c.1-.2.2-.3.3-.5v-.5c0-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2l-.5-.2z"/></svg> واتساب</a></div></div></section>
-<section id="beds" style="padding-top:20px"><div class="in"><h2>عايزين طفلكم يتعلم إيه؟</h2>
- <p class="sub">كل حوض فيه ألعاب بتنمّي نوع واحد من المهارات.</p>
- <div class="beds" id="bedsGrid"></div>
- <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
-</div></section>
 <div class="in cbrow" data-cbs="move,write,sense"></div>
 
 
@@ -862,6 +851,27 @@ html,body{overflow-x:clip}
  </div>
 </div></section>
 </div>
+<div class="page" id="pg-toys">
+<section class="ghead"><div class="in"><h1 class="gtitle">كل ألعاب نبتة</h1><p class="sub">دوّروا باسم اللعبة، أو اختاروا سن طفلكم والمهارة اللي عايزينه يتعلمها.</p></div></section>
+<section class="ruler" id="ages"><div class="in"><h2>طفلكم عنده كام سنة؟</h2>
+ <div class="rail" id="rail" role="group" aria-label="سن الطفل" style="margin-top:18px"></div>
+ <p class="hint">لمسة على المرحلة توريكم الألعاب المناسبة لسن طفلكم، ولمسة تانية ترجّع كل الألعاب.</p>
+</div></section>
+<section id="shop" style="padding-top:20px"><div class="in"><h2>الألعاب</h2>
+ <div class="tools">
+  <label class="srch" for="q"><span aria-hidden="true" style="display:grid;color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span><input id="q" type="search" placeholder="دوّروا باسم اللعبة أو المهارة، مثلاً: ألوان" autocomplete="off"><button type="button" class="mic" id="mic" hidden aria-label="بحث بالصوت"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></button></label>
+  <div class="chips" id="fCat" role="group" aria-label="القسم"></div>
+  <label class="sort" for="sortSel">ترتيب<select id="sortSel"><option value="pick">اختيار نبتة</option><option value="new">الجديد الأول</option><option value="young">الأصغر سناً الأول</option><option value="fav">المفضلة</option></select></label>
+ </div>
+ <p class="count" id="count"></p>
+ <div class="grid" id="grid"></div>
+</div></section>
+<section id="beds" style="padding-top:20px"><div class="in"><h2>عايزين طفلكم يتعلم إيه؟</h2>
+ <p class="sub">كل حوض فيه ألعاب بتنمّي نوع واحد من المهارات.</p>
+ <div class="beds" id="bedsGrid"></div>
+ <p class="swh" aria-hidden="true">اسحبوا تشوفوا الباقي</p>
+</div></section>
+</div>
 </main>
 <div class="hdm" id="hdm" hidden><button type="button" class="hdx" aria-label="إغلاق">✕</button><video id="hdv" controls playsinline preload="none"></video></div>
 <script src="stories.js"></script>
@@ -882,7 +892,7 @@ m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.hdx'))close()
 <aside class="drawer" id="cart" aria-hidden="true" aria-label="السلة"><div class="dh"><b>السلة</b><button class="x" type="button" data-close aria-label="إغلاق">✕</button></div><div class="db" id="cartBody"></div></aside>
 <nav class="tabbar" id="tabbar" aria-label="تنقّل سريع">
  <a href="#home" data-page="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>الرئيسية</a>
- <a href="#shop" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>دليل</a>
+ <a href="#shop" data-page="toys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>الألعاب</a>
  <a href="#stories" data-page="stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/></svg>الحواديت</a>
  <a href="#garden" data-page="garden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 13c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg>الجنينة</a>
  <button type="button" id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>السلة<span class="tn" id="tabN" data-z="1">٠</span></button>
@@ -993,7 +1003,9 @@ const fits=(t,a)=>a==null||(t.age<=a&&!(a>=3&&t.cat==='baby'));
 // the home shows a short pick (new toys first); the full list lives once, in the guide below
 function homeGrid(){const H=$('#homeGrid');if(!H)return;const live=TOYS.filter(t=>!t.out),P=[...live.filter(t=>t.badge),...live.filter(t=>!t.badge)].slice(0,6);
  H.innerHTML=P.map(card).join('')+`<div class="more"><a class="btn s" href="#shop" data-allt>شوفوا كل الـ${AR(TOYS.length)} لعبة</a></div>`}
-document.addEventListener('click',e=>{if(e.target.closest('[data-allt]')){showAll=true;grid()}},true);
+// 'all toys' and the bottom tab open the full list with no filter left over from a banner
+const allToys=()=>{showAll=true;cat='all';age=null;query='';const q=$('#q');if(q)q.value='';try{chips();rail()}catch(_){}grid()};
+document.addEventListener('click',e=>{if(e.target.closest('[data-allt],#tabbar [data-page="toys"],.nav a[href="#shop"]'))allToys()},true);
 function rail(){$('#rail').innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button class="st" type="button" data-age="${a}" aria-pressed="${age===a}" style="--h:${h}px"><span class="pi"><img src="img/${im}.webp" alt=""></span><b>${n}</b><small>${s}</small><span class="ct">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</span></button>`}).join('')}
 function newRow(){const R=$('#newRow');if(!R)return;const N=TOYS.filter(t=>t.badge==='جديد'&&!t.out);R.innerHTML=N.map(t=>`<button type="button" class="mini" data-open="${t.id}" style="${vars(t.cat)}"><img src="${th(t)}" alt="${esc(t.n)}" loading="lazy"><span>${t.n}</span></button>`).join('');if(!N.length)$('.newin').hidden=true}
 function ageRow(){const R=$('#ageRow');if(!R)return;R.innerHTML=STAGES.map(([a,n,s,im,h])=>{const c=TOYS.filter(t=>fits(t,a)).length;return `<button type="button" class="mini" data-age="${a}" aria-pressed="${age===a}"><img src="img/${im}.webp" alt="" loading="lazy"><span>${n}<br><small class="mini-sub">${s}</small><br><small class="mini-sub">${AR(c)} ${c>2&&c<11?'ألعاب':'لعبة'}</small></span></button>`}).join('')}
@@ -1232,7 +1244,8 @@ if(location.hash==='#play')setTimeout(()=>openGame(),300);
   const pg=document.getElementById('pg-'+name)||document.getElementById('pg-home');
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p===pg));
   document.querySelectorAll('#tabbar [data-page]').forEach(a=>a.classList.toggle('on',a.dataset.page===name));
-  const DEF={home:null,toys:'#ages',stories:'#stories',garden:'#game'};
+  const DEF={home:null,toys:null,stories:'#stories',garden:'#game'};
+  if(name==='toys'&&typeof showAll!=='undefined'&&!showAll){showAll=true;try{grid()}catch(_){}}
   const target=sel||DEF[name];
   if(target){const el=document.querySelector(target);if(el){setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);return}}
   window.scrollTo(0,0);
