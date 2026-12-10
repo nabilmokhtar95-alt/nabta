@@ -1578,7 +1578,7 @@ body.gpar #kg{display:none!important}
 .kp.tw .kptag,.kp.th .kptag,.kp.tb .kptag{display:grid}.kp.tw .kptag{background:#dff1ff}.kp.th .kptag{background:#fff3c4;box-shadow:0 4px 0 #e0b84a,0 0 18px 6px rgba(255,214,64,.7)}.kp.tb .kptag{background:#ffe0e0}
 .kpbar{position:absolute;left:18%;right:18%;bottom:4%;height:7px;border-radius:5px;background:rgba(255,255,255,.55);overflow:hidden}.kpbar b{display:block;height:100%;background:linear-gradient(90deg,#7ad35b,#3fa33a)}
 .kp.empty .kpbar{display:none}.kp.kpop{animation:bop .45s cubic-bezier(.3,1.6,.5,1)}
-.gparb{position:absolute;top:10px;right:10px;z-index:120;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);font-size:20px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.gparb{position:absolute;top:10px;right:10px;z-index:120;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.75);font-size:16px;box-shadow:0 2px 0 rgba(0,0,0,.1);opacity:.85}
 #kg .ydec .moon{right:64px}
 .gparbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:18px;padding:8px 12px;box-shadow:0 3px 0 #dfe9eb;margin-bottom:4px}
 .gparbar b{font-size:16px}.gparx{background:linear-gradient(180deg,#ff5a5a,#e02424);color:#fff;font-weight:800;border-radius:14px;padding:6px 14px;box-shadow:0 3px 0 #a30f0f}
@@ -1696,7 +1696,7 @@ body.ng .kgscene{min-height:0}
 #ngTask{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:5}#ngTask:empty{display:none}
 .ngpar{position:absolute;top:10px;right:10px;z-index:6}
 .ngpg{position:absolute;top:10px;left:10px;z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);font-size:22px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.ngbar{flex:none;display:flex;gap:8px;align-items:stretch}
+.ngbar{flex:none;display:flex;gap:8px;align-items:stretch;position:relative;z-index:140}
 .ngseeds{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#fff;border-radius:22px;padding:6px;box-shadow:0 4px 0 #cfe0e2}
 .ngseeds.flash{animation:shake .4s 2}
 .ngseed{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(180deg,#f2fbe9,#dff3cf);box-shadow:0 4px 0 #a8d48f;padding:4px 0;position:relative}
@@ -1704,7 +1704,7 @@ body.ng .kgscene{min-height:0}
 .ngseed.want::after{content:"";width:1em;height:1em;display:inline-block;background:url(tw/2757.svg) center/contain no-repeat;position:absolute;top:-8px;right:-4px;font-size:16px}
 .ngseed.flash{animation:shake .4s 3;box-shadow:0 4px 0 #e0b84a,0 0 0 3px #ffe066}
 .ngseed.ghint{box-shadow:0 4px 0 #3fa33a,0 0 0 4px #7ad35b,0 0 16px 4px rgba(122,211,91,.8)}
-.ngseed.ghint::before{content:"";width:1em;height:1em;display:inline-block;background:url(tw/1f446.svg) center/contain no-repeat;position:absolute;bottom:-30px;left:50%;font-size:30px;animation:ktap 1s ease-in-out infinite;z-index:3;translate:-50% 0}
+.ngseed.ghint::before{content:"";width:1em;height:1em;display:inline-block;background:url(tw/1f447.svg) center/contain no-repeat;position:absolute;top:-40px;left:50%;font-size:36px;animation:ktap 1s ease-in-out infinite;z-index:3;translate:-50% 0}
 .ngbasket{flex:none;width:96px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;background:#fff7d0;border-radius:22px;padding:6px;box-shadow:0 4px 0 #e0b84a}
 .ngbasket b{width:100%;text-align:center;font-size:24px;line-height:1}.ngbasket span{font-size:20px;display:flex;align-items:center}.ngbasket em{font-style:normal;font-size:12px;font-weight:800}.ngbasket i{font-size:11px;color:#8a6a2a;font-style:normal}
 .ngbasket.kpop{animation:bop .45s cubic-bezier(.3,1.6,.5,1)}
@@ -1735,7 +1735,7 @@ body.ingame .tabs{display:none}
 /* seed packets */
 .ngseed{background:#fffdf6!important;box-shadow:0 3px 0 rgba(0,0,0,.12),0 0 0 2px color-mix(in srgb,var(--sc) 35%,#fff) inset!important;padding:12px 0 4px!important;overflow:visible;border-radius:12px 12px 14px 14px!important}
 .ngseed::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;border-radius:12px 12px 0 0;background:var(--sc);-webkit-mask:radial-gradient(4px at 4px 100%,#0000 98%,#000) -4px 0/8px 100% repeat-x;mask:radial-gradient(4px at 4px 100%,#0000 98%,#000) -4px 0/8px 100% repeat-x}
-.ngseed.ghint::before{content:"";width:1em;height:1em;display:inline-block;background:url(tw/1f446.svg) center/contain no-repeat;inset:auto;-webkit-mask:none;mask:none;background:none;height:auto}
+.ngseed.ghint::before{content:"";width:1em;height:1em;display:inline-block;background:url(tw/1f447.svg) center/contain no-repeat;inset:auto;top:-44px;left:50%;translate:-50% 0;font-size:38px;-webkit-mask:none;mask:none;border-radius:0;z-index:5;animation:ktap 1s ease-in-out infinite}
 .ngseed small{background:color-mix(in srgb,var(--sc) 18%,#fff);border-radius:99px;padding:0 6px}
 .ngbasket{background:repeating-linear-gradient(45deg,#f6d89a 0 6px,#ecc77a 6px 12px)!important;box-shadow:0 4px 0 #c9993f,inset 0 0 0 3px #fff3d0!important}
 .ngbasket i{background:#fff7e0;border-radius:8px;padding:0 6px}
@@ -5518,7 +5518,7 @@ function yardMount(){if($('#yard'))return;const gw=$('#gwrap'),first=gw&&gw.quer
   y.addEventListener('click',e=>{audio();const pb=e.target.closest('[data-pet]');if(pb){petTap(+pb.dataset.pet);return}
     if(e.target.closest('#yball')){const b=YD.ball;b.y=clamp(b.y,.4,.68);b.vx=(Math.random()-.5)*1.6;b.vy=-(.3+Math.random()*.5);SND.pop();say('شوط! ⚽ يلا نلعب كورة');return}
     if(e.target.closest('#ynab')){SND.pop();say(rnd(['أنا نبتة! 🌱 الحيوانات بتحبنا','يلا نأكّل أصحابنا 🥕','الجنينة حلوة النهارده ☀️']))}})}
-const yardNight=()=>{const h=new Date().getHours();return h>=21||h<6};
+const yardNight=()=>false;   // the garden stays in daylight (the night look made it dark and hard to read)
 function hijri(){try{const f=new Intl.DateTimeFormat('en-u-ca-islamic',{month:'numeric',day:'numeric'}).formatToParts(new Date());return{m:+f.find(x=>x.type==='month').value,d:+f.find(x=>x.type==='day').value}}catch(e){return{m:0,d:0}}}
 function yardSeason(){const h=hijri(),y=$('#yard');if(!y)return;let k='';if(h.m===9)k='ramadan';else if(h.m===10&&h.d<=3||h.m===12&&h.d>=10&&h.d<=13)k='eid';y.dataset.season=k;y.classList.toggle('night',yardNight());
   let dec=y.querySelector('.ydec');if(!dec){dec=document.createElement('div');dec.className='ydec';y.appendChild(dec)}
@@ -6125,9 +6125,9 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
        g2.globalAlpha=alpha;g2.drawImage(a,x-h/2,baseCss*kx-h,h,h);g2.globalAlpha=1};
      // two rows so the tree line reads as depth, not wallpaper: a pale far row higher up the slope
      // (small, mixed shapes) and a fuller near row below it with gaps at .30 and .68
-     [[.04,'tree_round',.46],[.17,'tree_palm',.52],[.35,'tree_round',.42],[.58,'tree_palm',.5],[.74,'tree_round',.44],[.90,'tree_palm',.48]]
+     [[.04,'tree_round',.46],[.19,'tree_round',.4],[.35,'tree_round',.42],[.58,'tree_round',.38],[.74,'tree_round',.44],[.90,'tree_round',.4]]
        .forEach(([fx,k,sc])=>put(k,fx*W,hy-9,sc,.74));
-     [[.09,'tree_round',1.0],[.20,'tree_palm',.84],[.44,'tree_round',.92],[.55,'tree_palm',.78],[.79,'tree_round',.98],[.91,'tree_palm',.82]]
+     [[.09,'tree_round',1.0],[.27,'tree_round',.8],[.47,'tree_round',.92],[.66,'tree_round',.76],[.86,'tree_round',.98]]
        .forEach(([fx,k,sc])=>put(k,fx*W,hy+7,sc,.97));
      [[.13,.52],[.31,.42],[.5,.5],[.68,.4],[.86,.46]].forEach(([fx,sc])=>{
        const a=ART.get('bush');if(!a)return;let h=H*.075*sc*2*kx;const x=Math.min(Math.max(fx*W*kx,h/2+edge),cw-h/2-edge);
@@ -6196,6 +6196,18 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     this.hand=hk?this.add.image(0,0,hk).setOrigin(.5,0).setDepth(30).setVisible(false):this.add.text(0,0,'👆',{fontSize:Math.round(U*.12)+'px',fontFamily:EFF}).setOrigin(.5,0).setDepth(30).setVisible(false);
     if(this.hand.setDisplaySize)this.hand.setDisplaySize(U*.1,U*.1);
     if(night){this.add.rectangle(0,0,W,H,0x0b1e46,.28).setOrigin(0).setDepth(25)}
+    // something always happens: butterflies drift across the sky, and every so often a golden star pops up to catch
+    {const EF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+     const fly=()=>{const L=Math.random()<.5,y=H*(.12+Math.random()*.3),b=this.add.text(L?-30:W+30,y,Math.random()<.7?'🦋':'🐝',{fontSize:Math.round(U*.07)+'px',fontFamily:EF}).setOrigin(.5).setDepth(12).setFlipX(!L);
+       const dur=9000+Math.random()*5000;this.tweens.add({targets:b,x:L?W+40:-40,duration:dur,onComplete:()=>b.destroy()});this.tweens.add({targets:b,y:y-U*.06,yoyo:true,repeat:-1,duration:900,ease:'Sine.easeInOut'});this.tweens.add({targets:b,scaleY:.75,yoyo:true,repeat:-1,duration:160})};
+     fly();this.time.addEvent({delay:7000,loop:true,callback:()=>{if(Math.random()<.8)fly()}});
+     const star=()=>{if(this.starOn||document.body.classList.contains('gpar'))return;this.starOn=1;
+       const x=W*(.15+Math.random()*.7),y=H*(.36+Math.random()*.16),st=this.add.text(x,y,'⭐',{fontSize:Math.round(U*.11)+'px',fontFamily:EF}).setOrigin(.5).setDepth(13).setScale(0).setInteractive({useHandCursor:true});
+       this.tweens.add({targets:st,scale:1,duration:450,ease:'Back.easeOut'});const spin=this.tweens.add({targets:st,angle:{from:-12,to:12},yoyo:true,repeat:-1,duration:500});
+       const gone=this.time.delayedCall(9000,()=>{spin.stop();this.tweens.add({targets:st,scale:0,alpha:0,duration:300,onComplete:()=>{st.destroy();this.starOn=0}})});
+       st.on('pointerdown',()=>{gone.remove();spin.stop();S.coins+=1;updateTop();SND.coin();save();this.pop(x,y,'✨',8);say(rnd(['لقينا نجمة!','الله! نجمة','برافو، نجمة كمان']));speak(rnd(['لقينا نجمة!','الله! نجمة','برافو، نجمة كمان']));
+         this.tweens.add({targets:st,y:y-U*.25,scale:1.6,alpha:0,duration:500,onComplete:()=>{st.destroy();this.starOn=0}})})};
+     this.time.addEvent({delay:16000,loop:true,callback:()=>{if(Math.random()<.75)star()}});this.time.delayedCall(6000,star)}
     this.mkArrows();this.buildPets();this.walkT=0;this.busy=false;this.tkey='';this.input.on('pointerdown',(p,over)=>{this.sw={x:p.x,y:p.y};this.sw0=this.sw;if(over&&over.length)return;if(!this.busy)this.walkTo(p.x,clamp(p.y,this.petY+20,this.bedY-30))});
     this.input.on('pointerup',p=>{const s0=this.sw;this.sw=null;if(!s0||s0.y>this.midY)return;const dx=p.x-s0.x;if(Math.abs(dx)>this.U*.16&&Math.abs(p.y-s0.y)<this.U*.2){if(this.busy&&!this.cb&&this.tx!=null){this.tx=null;this.busy=false;this.setN('pose_wave')}this.turnPage(dx<0?1:-1)}});
     this.time.addEvent({delay:400,loop:true,callback:()=>this.task()});ngBar();
