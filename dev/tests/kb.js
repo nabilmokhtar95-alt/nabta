@@ -12,7 +12,7 @@ await p.keyboard.press('Space');await p.waitForTimeout(2500);const w=await p.eva
 await p.setViewportSize({width:900,height:700});await p.waitForTimeout(2500);console.log('after resize',JSON.stringify(await gw()));
 await p.screenshot({path:'w10/kb_g.png'});
 await p.setViewportSize({width:1366,height:768});await p.waitForTimeout(2000);
-await p.evaluate(()=>document.querySelector('[data-tab="map"]').click());await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('.anode.next').click());await p.waitForTimeout(2500);
+await p.evaluate(()=>document.querySelector('[data-tab="map"]').click());await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('.anode2.next').click());await p.waitForTimeout(2500);
 await p.screenshot({path:'w10/kb_intro.png'});await p.keyboard.press('Enter');await p.waitForTimeout(500);
 const a0=await p.evaluate(()=>{const sc=__T.ADV.game.scene.getScene('adv');return[__T.ADV.go,Math.round(sc.nab.x)]});
 await p.keyboard.down('ArrowRight');await p.waitForTimeout(1200);await p.keyboard.up('ArrowRight');await p.waitForTimeout(200);

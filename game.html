@@ -1883,6 +1883,34 @@ body.ngwait.ontitle #ngLoad{display:none}
 #ngLoad .pot b::before{right:4px;transform:rotate(-20deg)}#ngLoad .pot b::after{left:4px;transform:scaleX(-1) rotate(-20deg)}
 #ngLoad span{font-family:var(--display);font-size:22px;color:#2f6b20;text-shadow:0 2px 0 #fff}
 @keyframes ngGrow{0%{transform:scaleY(.25)}55%,100%{transform:scaleY(1)}}
+
+/* ===== adventure map: illustrated lands with a winding road ===== */
+.amap2{display:flex;flex-direction:column;gap:0;border-radius:30px;overflow:hidden;box-shadow:0 12px 30px -18px rgba(0,40,40,.5)}
+.aw2{position:relative;background:linear-gradient(180deg,var(--s1),var(--s2) 30%)}
+.awh2{position:relative;z-index:3;display:flex;align-items:center;gap:8px;margin:12px 12px 0;padding:6px 14px;background:rgba(255,255,255,.88);border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.08);width:max-content;max-width:calc(100% - 24px)}
+.awh2>img{width:30px;height:30px}.awh2 b{font-family:var(--display);font-weight:400;font-size:22px;color:#1f3b3d}
+.awh2 small{font-size:12px;font-weight:700;color:#6a8a86}
+.awh2 span{display:flex;gap:2px;margin-inline-start:4px}.awh2 span img{width:18px;height:18px}.awh2 span img.off{filter:grayscale(1) opacity(.35)}
+.awp2{position:relative}
+.aground{position:absolute;inset:60px 0 0;background:radial-gradient(120% 60% at 50% 0%,var(--g1) 60%,transparent 61%),linear-gradient(180deg,transparent 0,var(--g1) 50px,var(--g2));border-radius:50% 50% 0 0/40px 40px 0 0}
+.e-sea .aground{background:radial-gradient(70% 22% at 100% 30%,#5cc8f0 50%,transparent 51%),radial-gradient(120% 60% at 50% 0%,var(--g1) 60%,transparent 61%),linear-gradient(180deg,transparent 0,var(--g1) 50px,var(--g2))}
+.e-candy .aground{background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 14px,transparent 14px 28px),radial-gradient(120% 60% at 50% 0%,var(--g1) 60%,transparent 61%),linear-gradient(180deg,transparent 0,var(--g1) 50px,var(--g2))}
+.awp2 svg{position:absolute;inset:0;width:100%;height:100%}
+.adeco{position:absolute;width:calc(38px*var(--s));height:auto;translate:-50% 0;filter:drop-shadow(0 4px 3px rgba(0,0,0,.15));animation:adec 3.4s ease-in-out infinite var(--d);pointer-events:none}
+@keyframes adec{50%{transform:translateY(-5px) rotate(-3deg)}}
+.anode2{position:absolute;z-index:2;translate:-50% -50%;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;border:5px solid #fff;font-family:var(--display);font-size:32px;color:#fff;padding:0}
+.anode2.done{background:radial-gradient(circle at 35% 30%,#a6ec7e,#3fa33a);box-shadow:0 7px 0 #2c7a2a,0 10px 18px rgba(0,0,0,.2)}
+.anode2.done img:not(.astars img){height:58px;width:auto}
+.anode2.next{width:100px;height:100px;background:radial-gradient(circle at 35% 30%,#ff8fc8,var(--berry));box-shadow:0 7px 0 #a3005a,0 0 0 9px rgba(255,255,255,.55),0 0 30px 10px rgba(255,214,64,.85);animation:pulse 1.2s ease-in-out infinite}
+.anode2.lock{background:radial-gradient(circle at 35% 30%,#ffffff,#d5e1e3);box-shadow:0 6px 0 #a9bbbe}
+.anode2 .alock{width:30px;height:30px;opacity:.75}
+.anode2 .aking{width:60px;height:60px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}.anode2 .aking.lock{filter:grayscale(.7) brightness(.95)}
+.anode2.boss{width:94px;height:94px}
+.anode2 .acrown{position:absolute;top:-22px;width:34px;height:34px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));animation:adec 2s ease-in-out infinite}
+.anode2 .astars{position:absolute;bottom:-14px;background:#fff;border-radius:99px;padding:2px 8px;box-shadow:0 3px 0 rgba(0,0,0,.12);display:flex}
+.anode2 .astars img{width:18px;height:18px}
+.anode2 .anab{position:absolute;bottom:78%;height:96px;width:auto;animation:tfl 1.6s ease-in-out infinite;pointer-events:none}
+.aend2{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;background:#fff8e0;font-weight:800;color:#7a5a10;font-size:14px}.aend2 img{width:28px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="nabta.css"><script src="tw.js" defer></script><script src="splash.js"></script>
 <meta name="theme-color" content="#0faeb0">
@@ -5993,11 +6021,29 @@ addEventListener('pointerdown',e=>{const x=e.target.closest('.ydx');if(!x)return
 const ADV_N=24;
 {const old=renderMap;renderMap=function(...a){if(S.classic){old(...a);const w=$('#worlds');if(w&&!w.querySelector('.clsback'))w.insertAdjacentHTML('afterbegin','<button class="btn red clsback" data-cls="0">◀ المغامرة الجديدة</button>');return}
   const w=$('#worlds');if(!w)return;const done=S.adv2||0,F_=S.advF||{};let h='';
-  for(let i=0;i<ADV_N;i++){const th=ADVT[Math.floor(i/3)%ADVT.length];if(i%3===0)h+=`<div class="awt">${th.tree} ${th.n}</div>`;
-    const st=i<done?'done':i===done?'next':'lock',fe=F_[i];
-    h+=`<button class="anode ${st}" data-alv="${i}" style="--x:${[20,50,80,50][i%4]}%">${st==='done'&&fe&&ZI(fe)?`<img src="${ZI(fe,'happy')}" alt="">`:advBoss(i)?`<img class="aking ${st}" src="${BART[advBoss(i)+(st==='done'?'_d':'')]}" alt="">`:st==='lock'?'🔒':`<b>${ar(i+1)}</b>`}${st==='next'?`<img class="anab" src="${NP('pose_wave')}" alt="">`:''}${st==='done'?'<i>⭐</i>':''}</button>`}
-  w.innerHTML=`<div class="amap">${h}</div><button class="btn ghost clsbtn" data-cls="1">المغامرة الكلاسيك (للكبار)</button>`;
-  setTimeout(()=>{const n=w.querySelector('.anode.next');if(n)n.scrollIntoView({block:'center'})},60)}}
+  // an illustrated map: every 3 levels are one land (meadow, beach, snow, candy) with its own ground, props and a winding road
+  const DECO={meadow:['1f333','1f337','1f33c','1f344','1f98b','1f338'],sea:['1f334','1f41a','26f1','1f30a','1f980','1f33b'],snow:['1f332','26c4','2744','1f427','1f332','2744'],candy:['1f36d','1f36c','1f9c1','1f369','1f353','1f36d']};
+  const SKY={meadow:['#bfeaff','#e7f8ff'],sea:['#9fe3ff','#dff6ff'],snow:['#cfe1ff','#eef5ff'],candy:['#ffd9f0','#fff0f8']};
+  const PH=430,XS=[[28,72,32],[72,30,68]];
+  for(let wi=0;wi*3<ADV_N;wi++){const th=ADVT[wi%ADVT.length],env=th.env,first=wi*3,xs=XS[wi%2],ys=[90,215,340];
+    const got=[0,1,2].filter(k=>first+k<done).length;
+    const pts=xs.map((x,k)=>[x,ys[k]]);
+    let d=`M${wi%2?78:22} -10 C${wi%2?78:22} 40 ${pts[0][0]} 40 ${pts[0][0]} ${pts[0][1]}`;
+    for(let k=1;k<3;k++){const A=pts[k-1],B=pts[k];d+=` C${A[0]} ${A[1]+70} ${B[0]} ${B[1]-70} ${B[0]} ${B[1]}`}
+    const L=pts[2],nx=wi%2?22:78;d+=` C${L[0]} ${L[1]+60} ${nx} ${PH-40} ${nx} ${PH+10}`;
+    const dec=DECO[env].map((c,k)=>{const side=(k+wi)%2,x=side?(6+((k*37)%14)):(80+((k*23)%14)),y=30+k*68;return `<img class="adeco" src="tw/${c}.svg" alt="" style="left:${x}%;top:${y}px;--d:${(k*.7).toFixed(1)}s;--s:${(0.8+((k*13)%5)/10).toFixed(2)}">`}).join('');
+    let nodes='';
+    for(let k=0;k<3;k++){const i=first+k;if(i>=ADV_N)break;const st=i<done?'done':i===done?'next':'lock',fe=F_[i],boss=advBoss(i);
+      const inner=st==='done'&&fe&&ZI(fe)?`<img src="${ZI(fe,'happy')}" alt="">`:boss?`<img class="aking ${st}" src="${BART[boss+(st==='done'?'_d':'')]}" alt="">`:st==='lock'?'<img class="alock" src="tw/1f512.svg" alt="">':`<b>${ar(i+1)}</b>`;
+      nodes+=`<button class="anode2 ${st}${boss?' boss':''}" data-alv="${i}" style="left:${pts[k][0]}%;top:${pts[k][1]}px" aria-label="مرحلة ${ar(i+1)}">${inner}${boss&&st!=='done'?'<img class="acrown" src="tw/1f451.svg" alt="">':''}${st==='next'?`<img class="anab" src="${NP('pose_wave')}" alt="">`:''}${st==='done'?'<span class="astars"><img src="tw/2b50.svg" alt=""></span>':''}</button>`}
+    h+=`<section class="aw2 e-${env}" style="--s1:${SKY[env][0]};--s2:${SKY[env][1]};--g1:${th.ground[0]};--g2:${th.ground[1]}">
+      <div class="awh2"><img src="tw/${DECO[env][0]}.svg" alt=""><b>${th.n}</b><small>مراحل ${ar(first+1)} لـ ${ar(Math.min(ADV_N,first+3))}</small><span>${[0,1,2].map(k=>`<img class="${k<got?'':'off'}" src="tw/2b50.svg" alt="">`).join('')}</span></div>
+      <div class="awp2" style="height:${PH}px"><div class="aground"></div>${dec}
+       <svg viewBox="0 0 100 ${PH}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="rgba(90,60,30,.22)" stroke-width="30" vector-effect="non-scaling-stroke" stroke-linecap="round" transform="translate(0 5)"/><path d="${d}" fill="none" stroke="#f6e2b8" stroke-width="26" vector-effect="non-scaling-stroke" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff6e0" stroke-width="4" stroke-dasharray="2 14" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>
+       ${nodes}</div></section>`}
+  w.innerHTML=`<div class="amap2">${h}<div class="aend2"><img src="tw/1f3c1.svg" alt=""><b>كل ما نكسب مرحلة، نلاقي صاحب جديد</b></div></div><button class="btn ghost clsbtn" data-cls="1">المغامرة الكلاسيك (للكبار)</button>`;
+  setTimeout(()=>{const n=w.querySelector('.anode2.next');if(n)n.scrollIntoView({block:'center'})},60)}}
+
 $('#worlds').addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(c){e.stopPropagation();audio();S.classic=c.dataset.cls==='1';save();renderMap();return}
   const b=e.target.closest('[data-alv]');if(b){e.stopPropagation();audio();const i=+b.dataset.alv;if(i>(S.adv2||0)){SND.no();say('نخلّص المرحلة اللي قبلها الأول 🔒');return}advStart(i)}},true);
 

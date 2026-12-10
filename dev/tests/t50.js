@@ -9,7 +9,7 @@ await p.mouse.click(G.x,G.y);await p.waitForTimeout(900);await p.screenshot({pat
 const w=await (await p.$('.bathw')).boundingBox();for(let i=0;i<6;i++){await p.mouse.click(w.x+w.width*(.3+.08*i),w.y+w.height*.5);await p.waitForTimeout(120)}await p.screenshot({path:'w7/2bath_mid.png'});
 for(let i=0;i<6;i++){await p.mouse.click(w.x+w.width*.5,w.y+w.height*.4);await p.waitForTimeout(120)}await p.waitForTimeout(900);await p.screenshot({path:'w7/3bath_done.png'});
 await p.evaluate(()=>document.querySelector('[data-pcx]').click());
-await p.evaluate(()=>document.querySelector('[data-tab="map"]').click());await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('.anode.next').click());await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelector('.aigo').click());
+await p.evaluate(()=>document.querySelector('[data-tab="map"]').click());await p.waitForTimeout(1200);await p.evaluate(()=>document.querySelector('.anode2.next').click());await p.waitForTimeout(2500);await p.evaluate(()=>document.querySelector('.aigo').click());
 for(let k=0;k<160;k++){const r=await p.evaluate(()=>{const sc=__T.ADV&&__T.ADV.game&&__T.ADV.game.scene.getScene('adv');if(!sc||sc.done)return 'done';
   const bf=sc.bf.find(b=>b.active&&!b.got&&b.x>sc.nab.x-30&&b.x<sc.nab.x+200);if(bf&&!sc.jumping){sc.tx=bf.x;sc.want=bf}else sc.tx=Math.min(sc.cx-110,sc.nab.x+220);if(sc.blocked)sc.jump();return [Math.round(sc.nab.x),__T.ADV.got,sc.nF,__T.ADV.coins]});
   if(r==='done')break;await p.waitForTimeout(220);if(k===20||k===40)await p.screenshot({path:'w7/4adv'+k+'.png'})}const chst=await p.evaluate(()=>{const sc=__T.ADV.game.scene.getScene('adv');return [!!sc.pet,sc.ch&&sc.ch.open]});console.log('pet,chest',JSON.stringify(chst));
