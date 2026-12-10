@@ -1911,6 +1911,10 @@ body.ngwait.ontitle #ngLoad{display:none}
 .anode2 .astars img{width:18px;height:18px}
 .anode2 .anab{position:absolute;bottom:78%;height:96px;width:auto;animation:tfl 1.6s ease-in-out infinite;pointer-events:none}
 .aend2{display:flex;align-items:center;justify-content:center;gap:8px;padding:16px;background:#fff8e0;font-weight:800;color:#7a5a10;font-size:14px}.aend2 img{width:28px}
+
+/* garden: calmer bottom bar */
+.ngbasket:not(:has(span)){display:none}
+.ngseed{padding:2px 0}.ngseed span{font-size:28px}.ngseeds{padding:5px;gap:5px}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="nabta.css"><script src="tw.js" defer></script><script src="splash.js"></script>
 <meta name="theme-color" content="#0faeb0">
@@ -6081,7 +6085,7 @@ const ngNeed=a=>a.full<.45?'hungry':(a.clean??1)<.4?'dirty':'';
 function ngShown(){const z=S.zoo||[],n=ngPages();NG.page=Math.max(0,Math.min(n-1,NG.page|0));return z.map((a,i)=>i).slice(NG.page*4,NG.page*4+4)}
 function ngBar(){const b=$('#ngBar');if(!b)return;const foods=ngFoods(),bk=Object.keys(PEMO).filter(id=>(S.barn[id]||0)>0);
   const html=`<div class="ngseeds">${foods.map(id=>{const p=P[id],want=(S.zoo||[]).some(z=>z.food===id&&z.full<.45);return `<button class="ngseed ${want?'want':''}" data-ngs="${id}" aria-label="${p.name}" style="--sc:${p.bud||'#7cc35a'}"><span>${PART[id]?`<img class="pit" src="${PART[id].item}" alt="">`:PEMO[id]||'🌱'}</span><small>${want&&S.coins<p.cost?'🎁':`<i class="coin"></i>${ar(p.cost)}`}</small></button>`}).join('')}</div>
-   <div class="ngbasket" id="ngBasket"><b>🧺</b>${bk.length?bk.map(id=>`<span>${PART[id]?`<img class="pit" src="${PART[id].item}" alt="">`:PEMO[id]}<em>${ar(S.barn[id])}</em></span>`).join(''):'<i>فاضية</i>'}</div>`;if(b._h!==html){b._h=html;b.innerHTML=html}}
+   <div class="ngbasket" id="ngBasket"><b>🧺</b>${bk.length?bk.map(id=>`<span>${PART[id]?`<img class="pit" src="${PART[id].item}" alt="">`:PEMO[id]}<em>${ar(S.barn[id])}</em></span>`).join(''):''}</div>`;if(b._h!==html){b._h=html;b.innerHTML=html}}
 function ngMount(){const kg=$('#kg');if(!kg||$('#gGame'))return;const sc=$('#kgScene');
   sc.insertAdjacentHTML('beforeend','<div id="gGame"></div><div class="kgtask" id="ngTask"></div><button class="ngpg" id="ngPg" aria-label="باقي الأصحاب" hidden>🐾</button>');
   kg.querySelector('.kgbar').insertAdjacentHTML('afterend','<div class="ngbar" id="ngBar"></div>');
@@ -6115,7 +6119,9 @@ function ngPlant(id,btn,bed){const g=ngScene();if(!g)return;const n=Math.min(3,p
   // a hungry friend's food is never blocked by coins: it's planted free
   const hungryFor=(S.zoo||[]).some(z=>z.food===id&&z.full<.45);
   if(S.coins<P[id].cost&&!hungryFor){SND.no();speak('محتاجين عملات! نروح المغامرة ونجمع');return}
-  g.walkTo(g.beds[k].x,g.bedY-40,()=>{g.pose('pose_harvest',700);if(S.coins<P[id].cost)S.coins+=P[id].cost;plant(k,id);const w=(S.zoo||[]).find(z=>z.food===id&&z.full<.45);if(w)S.plots[k].for=w.e;g.pop(g.beds[k].x,g.bedY-30,'🌱',6);ngBar();save()})}
+  g.walkTo(g.beds[k].x,g.bedY-40,()=>{g.pose('pose_harvest',700);if(S.coins<P[id].cost)S.coins+=P[id].cost;plant(k,id);const w=(S.zoo||[]).find(z=>z.food===id&&z.full<.45);if(w)S.plots[k].for=w.e;g.pop(g.beds[k].x,g.bedY-30,'🌱',6);ngBar();save();
+    // step off the bed so the child sees the new sprout
+    g.time.delayedCall(700,()=>{if(g.busy)return;const bx=g.beds[k].x;g.walkTo(bx+(bx>g.W/2?-g.U*.22:g.U*.22),g.midY+g.U*.02,()=>{g.busy=false})})})}
 const TTU={'🔒':'tw/1f512.svg','🐛':'tw/1f41b.svg','🧺':'tw/1f9fa.svg','💧':'tw/1f4a7.svg'};
 function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';return class extends Phaser.Scene{
   constructor(){super('garden')}
@@ -6146,26 +6152,26 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
     // static ground is painted straight onto the backdrop canvas (smooth edges, zero per-frame cost)
     const c2=cvb.getContext('2d'),kk=cvb.width/W,sh={fillStyle(c,a){c2.fillStyle='#'+c.toString(16).padStart(6,'0');c2.globalAlpha=a??1;return sh},fillEllipse(x,y,w,h){c2.beginPath();c2.ellipse(x*kk,y*kk,w*kk/2,h*kk/2,0,0,7);c2.fill();return sh},fillRoundedRect(x,y,w,h,r){c2.beginPath();c2.roundRect?c2.roundRect(x*kk,y*kk,w*kk,h*kk,r*kk):c2.rect(x*kk,y*kk,w*kk,h*kk);c2.fill();return sh}};
     this.add.image(0,0,'gbg').setOrigin(0).setDisplaySize(W,H);
-    const g=sh;this.petY=H*.53;this.bedY=H*.84;this.midY=H*.70;
+    const g=sh;this.petY=H*.5;this.bedY=H*.83;this.midY=H*.66;
     // path
     g.fillStyle(0xe9d3a4,1);g.fillRoundedRect(-20,this.midY-H*.045,W+40,H*.09,30);g.fillStyle(0xd8bd85,1);for(let x=10;x<W;x+=46)g.fillEllipse(x,this.midY+(x%92?6:-6),18,8);
     // pens
     this.pets=[];this.slots=[.2,.4,.6,.8].map(f=>W*f);
     // beds
-    this.beds=[.2,.5,.8].map((f,i)=>{const x=W*f,b=sh;
+    this.beds=[.18,.5,.82].map((f,i)=>{const x=W*f,b=sh,UK=U*1.25;
       // grass fringe under the mound, then the soil mound with a lit rim (kept as separate painted layers so the art can be swapped)
-      b.fillStyle(0x6fbf4a,1);b.fillEllipse(x,this.bedY+U*.028,U*.315,U*.115);b.fillStyle(0x9ad870,1);b.fillEllipse(x,this.bedY+U*.012,U*.3,U*.1);
-      b.fillStyle(0x8a5a33,1);b.fillEllipse(x,this.bedY+6,U*.27,U*.1);b.fillStyle(0x4a2c18,1);b.fillEllipse(x,this.bedY,U*.25,U*.085);
-      b.fillStyle(0x6b4326,1);b.fillEllipse(x,this.bedY-U*.008,U*.2,U*.058);
-      for(let s=0;s<16;s++){const a=s*2.399,t=Math.sqrt((s+.5)/16),px=x+Math.cos(a)*t*U*.115,py=this.bedY+Math.sin(a)*t*U*.035;
+      b.fillStyle(0x6fbf4a,1);b.fillEllipse(x,this.bedY+UK*.028,UK*.315,UK*.115);b.fillStyle(0x9ad870,1);b.fillEllipse(x,this.bedY+UK*.012,UK*.3,UK*.1);
+      b.fillStyle(0x8a5a33,1);b.fillEllipse(x,this.bedY+8,UK*.27,UK*.1);b.fillStyle(0x4a2c18,1);b.fillEllipse(x,this.bedY,UK*.25,UK*.085);
+      b.fillStyle(0x6b4326,1);b.fillEllipse(x,this.bedY-UK*.008,UK*.2,UK*.058);
+      for(let s=0;s<16;s++){const a=s*2.399,t=Math.sqrt((s+.5)/16),px=x+Math.cos(a)*t*UK*.115,py=this.bedY+Math.sin(a)*t*UK*.035;
         b.fillStyle(s%3?0x4a2c16:0x9c6a3e,1);b.fillEllipse(px,py,U*(.018+(s%4)*.006),U*(.011+(s%3)*.005));}
-      b.fillStyle(0x9ad870,1);for(let s=0;s<7;s++){const px=x-U*.13+s*U*.043;b.fillEllipse(px,this.bedY+U*.028,3.2*NG.D,7*NG.D);}
-      const zone=this.add.zone(x,this.bedY-U*.1,U*.27,U*.5).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
+      b.fillStyle(0x9ad870,1);for(let s=0;s<7;s++){const px=x-UK*.13+s*UK*.043;b.fillEllipse(px,this.bedY+UK*.028,3.2*NG.D,7*NG.D);}
+      const zone=this.add.zone(x,this.bedY-U*.14,U*.33,U*.6).setInteractive();zone.on('pointerdown',()=>this.tapBed(i));
       const im=this.add.image(x,this.bedY+2,'__DEFAULT').setOrigin(.5,1).setVisible(false);
       const tag=this.add.text(0,2,'',{fontSize:Math.round(U*.075)+'px',fontFamily:EFF}).setOrigin(.5);const tc=this.add.container(x,this.bedY-U*.36,[this.add.circle(0,0,U*.06,0xffffff).setStrokeStyle(4*NG.D,0x7cc35a),tag]).setDepth(15);tag.cont=tc;tc.setVisible(false);this.tweens.add({targets:tc,scale:1.08,yoyo:true,repeat:-1,duration:600});
       const bar=this.add.graphics(),fr=this.add.image(x+U*.1,this.bedY-U*.02,'__DEFAULT').setVisible(false);
       // empty-bed button: glossy "+ ازرع" pill sitting UNDER the bed, not on top of it
-      const pill=this.add.container(x,this.bedY+U*.105).setDepth(14);
+      const pill=this.add.container(x,this.bedY+U*.125).setDepth(14).setScale(1.2);
       const pg=this.add.graphics();
       pg.fillStyle(0x2c7a2a,1);pg.fillRoundedRect(-U*.115,-U*.033+5*NG.D,U*.23,U*.068,U*.034);
       pg.fillStyle(0x4aa92f,1);pg.fillRoundedRect(-U*.115,-U*.033,U*.23,U*.068,U*.034);
@@ -6315,7 +6321,7 @@ function ngSceneClass(){const EFF='"Apple Color Emoji","Segoe UI Emoji","Noto Co
       if(st==='idle'&&(p.hopT-=dt)<=0){p.hopT=6+Math.random()*7;this.tweens.add({targets:p.im,y:this.petY-18,yoyo:true,duration:220,ease:'Quad.easeOut'})}}
     const n=Math.min(3,plotsFor(S.level));
     this.beds.forEach((b,i)=>{const p=i<n?S.plots[i]:null;const st=p?stageOf(p):-1,th=p&&p.growth<1&&p.water<=0,key=p?p.type+st+th:'e'+(i<n);
-      if(b.key!==key){b.key=key;if(p){const ck=`p${partReady(p.type)?'a':''}:${p.type}:${st}:${th&&st<3?1:0}`;if(!this.textures.exists(ck))this.textures.addCanvas(ck,plantSpr(P[p.type],st,th&&st<3));b.im.setTexture(ck).setVisible(true);b.im.setScale(this.U*.42/b.im.frame.height)}else b.im.setVisible(false);
+      if(b.key!==key){b.key=key;if(p){const ck=`p${partReady(p.type)?'a':''}:${p.type}:${st}:${th&&st<3?1:0}`;if(!this.textures.exists(ck))this.textures.addCanvas(ck,plantSpr(P[p.type],st,th&&st<3));b.im.setTexture(ck).setVisible(true);b.im.setScale(this.U*.55/b.im.frame.height)}else b.im.setVisible(false);
         if(p&&p.for&&ZI(p.for)){const k=this.tex(ZI(p.for,'hungry'));if(k){b.fr.setTexture(k).setVisible(true);b.fr.setScale(this.U*.1/b.fr.frame.height)}}else b.fr.setVisible(false)}
       {const hb=!!(p&&p.bug)&&bugOk('worm');if(b.hb!==hb){b.hb=hb;if(hb){if(!this.textures.exists('bg_worm'))this.textures.addImage('bg_worm',BIMG.worm);if(!b.bugIm){b.bugIm=this.add.image(b.x+this.U*.08,this.bedY+this.U*.02,'bg_worm').setOrigin(.5,1).setDepth(12);b.bugIm.setScale(this.U*.12/b.bugIm.height);this.tweens.add({targets:b.bugIm,angle:{from:-6,to:6},yoyo:true,repeat:-1,duration:380})}b.bugIm.setVisible(true).setAlpha(1)}else if(b.bugIm){const bi=b.bugIm;b.bugIm=null;if(!this.textures.exists('bg_worm_d'))this.textures.addImage('bg_worm_d',BIMG.worm_d);bi.setTexture('bg_worm_d').setScale(this.U*.12/bi.frame.height);this.tweens.killTweensOf(bi);this.tweens.add({targets:bi,y:bi.y-this.U*.5,x:bi.x+this.U*.3,angle:360,alpha:0,duration:700,onComplete:()=>bi.destroy()})}}}
       {const tt=i>=n?'🔒':!p?'':p.bug?'🐛':p.growth>=1?'🧺':p.water<=0?'💧':'';
