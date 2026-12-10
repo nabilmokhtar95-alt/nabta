@@ -6,7 +6,7 @@ const ok=(c,m)=>{console.log((c?'✓ ':'✗ ')+m);if(!c)process.exitCode=1};
  const pg=async u=>{const p=await ctx.newPage();p.on('pageerror',e=>errs.push(u+': '+e.message));p.on('response',r=>{if(r.status()>=400)bad.push(r.status()+' '+r.url())});await p.goto(BASE+u);await p.waitForTimeout(1200);return p};
  // store: order form
  const s=await pg('index.html');
- await s.locator('#grid [data-add]').first().click();await s.click('#cartBtn',{force:true});await s.waitForTimeout(400);
+ await s.locator('#homeGrid [data-add]').first().click();await s.click('#cartBtn',{force:true});await s.waitForTimeout(400);
  ok(!(await s.$('#oPhone'))&&!(await s.$('#oAddr')),'with no prices the cart asks no phone or address');
  ok(!!(await s.$('#oMs'))&&/m\.me\//.test(await s.getAttribute('#oMs','href')),'cart has the Messenger order button');
  await s.evaluate(()=>{const g=document.querySelector('#oGov');g.selectedIndex=2;g.dispatchEvent(new Event('change',{bubbles:true}));g.dispatchEvent(new Event('input',{bubbles:true}))});await s.waitForTimeout(200);const wa=decodeURIComponent(await s.getAttribute('#oWa','href')||'');
