@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جنينة نبتة 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe8ff;font-family:system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hint{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:#fff;border-radius:99px;padding:8px 18px;font-weight:800;color:#2a7a2a;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+</style></head><body>
+<canvas id="c"></canvas><div id="hint">لمسة على الحوض نزرع جزرة 🥕</div>
+<script type="module">
+import * as THREE from './three.module.min.js';
+const A='../story/a/';   // character art (run dev/story/assets.py once)
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+// sky: vertical gradient on a big sphere
+{const g=new THREE.SphereGeometry(200,32,16),c=document.createElement('canvas');c.width=2;c.height=256;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#3fa9ec');gr.addColorStop(.42,'#8fd3fb');gr.addColorStop(.5,'#d9f3ff');gr.addColorStop(1,'#e9f9ff');x.fillStyle=gr;x.fillRect(0,0,2,256);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,toneMapped:false})))}
+scene.fog=new THREE.Fog(0xcfeefd,40,110);
+const cam=new THREE.PerspectiveCamera(42,1,.1,400);
+// lights: warm sun with soft shadows + sky/ground bounce
+scene.add(new THREE.HemisphereLight(0xdff4ff,0x7cbf5a,1.15));
+const sun=new THREE.DirectionalLight(0xfff1d6,2.1);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:60});sun.shadow.bias=-.0005;sun.shadow.radius=4;scene.add(sun);
+const toon=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+// ground: gentle rolling hills
+{const g=new THREE.PlaneGeometry(220,220,110,110);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);let y=Math.sin(x*.18)*.35+Math.cos(z*.21)*.3;if(z<-7)y+=Math.min(3,(-7-z)*.09)+Math.sin(x*.3)*.5;p.setY(i,y*(Math.abs(x)<9&&z>-6&&z<9?.15:1))}
+ g.computeVertexNormals();const m=new THREE.Mesh(g,toon(0x86cf5f));m.receiveShadow=true;scene.add(m)}
+// sandy path: a soft ribbon across the meadow
+{const pts=[];for(let i=0;i<=40;i++){const x=-22+i*1.1;pts.push(new THREE.Vector3(x,.06,2.6+Math.sin(x*.25)*.6))}
+ const curve=new THREE.CatmullRomCurve3(pts),g=new THREE.TubeGeometry(curve,120,1.15,12,false);g.scale(1,.08,1);
+ const m=new THREE.Mesh(g,toon(0xeed9a8));m.receiveShadow=true;scene.add(m)}
+// puffy clouds and a soft sun
+const clouds=new THREE.Group();scene.add(clouds);
+{const cm=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,emissive:0xffffff,emissiveIntensity:.35,fog:false});
+ [[-22,17,-55,1.6],[-4,20,-60,2],[16,16,-52,1.4],[32,19,-58,1.8]].forEach(([x,y,z,k])=>{const c=new THREE.Group();[[0,0,0,2.2],[2.2,-.4,0,1.6],[-2.2,-.5,0,1.5],[1,.9,0,1.5]].forEach(([dx,dy,dz,r])=>{const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,12),cm);m.position.set(dx,dy,dz);m.scale.y=.75;c.add(m)});c.position.set(x,y,z);c.scale.setScalar(k);clouds.add(c)});
+ const sd=new THREE.Mesh(new THREE.CircleGeometry(4.5,32),new THREE.MeshBasicMaterial({color:0xfff2a8,fog:false,toneMapped:false}));sd.position.set(24,26,-70);sd.lookAt(0,5,20);scene.add(sd)}
+// trees: round canopies + trunk, scattered at the back
+const trees=new THREE.Group();scene.add(trees);
+function tree(x,z,s){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.18*s,.26*s,1.6*s,10),toon(0x8a5a33));tr.position.y=.8*s;tr.castShadow=true;t.add(tr);
+ const cols=[0x5fb848,0x6fc552,0x4fa63c];[[0,2.1,0,1.05],[-.6,1.75,.2,.75],[.6,1.8,-.1,.8],[0,2.7,.1,.7]].forEach(([dx,dy,dz,r],k)=>{const b=new THREE.Mesh(new THREE.SphereGeometry(r*s,20,14),toon(cols[k%3],{roughness:.7}));b.position.set(dx*s,dy*s,dz*s);b.castShadow=true;b.receiveShadow=true;t.add(b)});
+ t.position.set(x,0,z);t.rotation.y=Math.random()*6;trees.add(t)}
+[[-11,-9,1.3],[-7,-11,1.1],[-3,-10,1.4],[2,-11.5,1.2],[6,-9.5,1.5],[10,-11,1.2],[13,-8,1.1],[-14,-6,1.2],[15,-4,1.3],[-9,-14,1.6],[8,-15,1.7]].forEach(a=>tree(...a));
+// bushes and flowers (instanced so many cost little)
+{const bush=new THREE.InstancedMesh(new THREE.SphereGeometry(.45,14,10),toon(0x57b244),14);const d=new THREE.Object3D();
+ for(let i=0;i<14;i++){d.position.set(-14+i*2.2+Math.sin(i)*0.6,.25,-6.5-Math.cos(i*1.7)*.8);d.scale.set(1.3,.8,1.1);d.updateMatrix();bush.setMatrixAt(i,d.matrix)}bush.castShadow=true;scene.add(bush);
+ const cols=[0xff7fb0,0xffd23f,0xffffff,0xff9a3c],N=70,fl=new THREE.InstancedMesh(new THREE.SphereGeometry(.09,8,6),toon(0xffffff),N),st=new THREE.Color();
+ for(let i=0;i<N;i++){let x,z;do{x=(Math.random()-.5)*26;z=-6+Math.random()*16}while(Math.abs(z-2.6)<1.5||(z>4&&z<10&&Math.abs(x)<4.5));d.position.set(x,.14,z);d.scale.setScalar(1);d.updateMatrix();fl.setMatrixAt(i,d.matrix);fl.setColorAt(i,st.setHex(cols[i%4]))}scene.add(fl)}
+// garden beds: raised soil mounds with a stone rim and grass fringe
+const loader=new THREE.TextureLoader(),texCache={};
+const tex=n=>texCache[n]||(texCache[n]=Object.assign(loader.load(A+n+'.webp'),{colorSpace:THREE.SRGBColorSpace}));
+const beds=[];
+function bed(x,z){const g=new THREE.Group();g.position.set(x,0,z);
+ const soil=new THREE.Mesh(new THREE.SphereGeometry(1.25,32,16,0,Math.PI*2,0,Math.PI/2),toon(0x6b4326,{roughness:1}));soil.scale.set(1,.32,.82);soil.receiveShadow=true;soil.castShadow=true;g.add(soil);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1.28,.17,10,40),toon(0xd8c3a0,{roughness:.9}));rim.rotation.x=Math.PI/2;rim.scale.set(1,.82,1);rim.position.y=.08;rim.castShadow=true;g.add(rim);
+ const clods=new THREE.InstancedMesh(new THREE.SphereGeometry(.08,8,6),toon(0x4a2c16),26),d=new THREE.Object3D();
+ for(let i=0;i<26;i++){const a=i*2.399,r=Math.sqrt((i+.5)/26)*1.05;d.position.set(Math.cos(a)*r,.3-r*r*.16,Math.sin(a)*r*.8);d.scale.setScalar(.7+(i%3)*.3);d.updateMatrix();clods.setMatrixAt(i,d.matrix)}g.add(clods);
+ const plant=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true}));plant.visible=false;plant.center.set(.5,0);plant.position.y=.3;g.add(plant);
+ scene.add(g);const b={g,plant,stage:-1,x,z};beds.push(b);return b}
+[[-1.7,8],[1.7,8],[0,5.4]].forEach(([x,z])=>{const b=bed(x,z);b.g.scale.setScalar(.8)});
+// characters: the existing 3D-rendered art as billboards standing in the world, with real shadows under them
+function actor(name,h){const m=new THREE.SpriteMaterial({map:tex(name),transparent:true});const s=new THREE.Sprite(m);s.center.set(.5,0);s.scale.set(h*.8,h,1);
+ const sh=new THREE.Mesh(new THREE.CircleGeometry(h*.28,24),new THREE.MeshBasicMaterial({color:0x2a4a1a,transparent:true,opacity:.22,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.03;
+ const g=new THREE.Group();g.add(s);g.add(sh);scene.add(g);m.map.onUpdate=null;
+ loader.load(A+name+'.webp',t=>{const a=t.image.width/t.image.height;s.scale.set(h*a,h,1)});return{g,s,m,h}}
+const nab=actor('NART_pose_wave',2.6);nab.g.position.set(2.6,0,4.2);
+const bun=actor('ZART_bunny_idle',1.4);bun.g.position.set(-2.7,0,2.6);
+const butter=[];for(let i=0;i<3;i++){const b=actor('ZART_butterfly_idle',.7);b.g.children[1].visible=false;b.g.position.set(-8+i*7,2.5+i*.4,-2+i);butter.push(b)}
+function setPose(a,name){a.m.map=tex(name);a.m.needsUpdate=true;const im=a.m.map.image;if(im&&im.width)a.s.scale.set(a.h*im.width/im.height,a.h,1);else loader.load(A+name+'.webp',t=>a.s.scale.set(a.h*t.image.width/t.image.height,a.h,1))}
+// camera: a 3/4 game view that frames the beds in portrait and landscape
+function fit(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;const portrait=h>w;cam.fov=portrait?50:36;
+ cam.position.set(0,portrait?7.2:6.5,portrait?20:16);cam.lookAt(0,portrait?2.4:1.8,portrait?2:1.5);cam.updateProjectionMatrix()}
+addEventListener('resize',fit);fit();
+// play: tap a bed -> Nabta walks over, plants, waters, and the carrot grows
+const STAGES=['PART_carrot_seed','PART_carrot_sprout','PART_carrot_grow','PART_carrot_ready'];
+let walk=null;const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+cv.addEventListener('pointerdown',e=>{ptr.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(ptr,cam);
+ const hit=ray.intersectObjects(beds.map(b=>b.g),true)[0];if(!hit)return;const b=beds.find(b=>{let o=hit.object;while(o){if(o===b.g)return true;o=o.parent}});if(!b||walk)return;
+ walk={b,from:nab.g.position.clone(),to:new THREE.Vector3(b.x+(b.x<0?1.15:b.x>0?-1.15:1.5),0,b.z-1.25),t:0};setPose(nab,'NART_pose_walk')});
+function grow(b){b.stage=Math.min(3,b.stage+1);b.plant.material.map=tex(STAGES[b.stage]);b.plant.material.needsUpdate=true;b.plant.visible=true;const h=[1,1.6,2.3,2.8][b.stage];
+ const im=b.plant.material.map.image,a=im&&im.width?im.width/im.height:1;b.plant.scale.set(h*a*0,h*0,1);b.pop={t:0,h,a}}
+const clock=new THREE.Clock();
+R.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
+ if(walk){walk.t+=dt*.9;const k=Math.min(1,walk.t);nab.g.position.lerpVectors(walk.from,walk.to,k);nab.s.position.y=Math.abs(Math.sin(k*Math.PI*5))*.18;
+  if(k>=1){const b=walk.b;walk=null;nab.s.position.y=0;setPose(nab,b.stage<0?'NART_pose_cheer':'NART_pose_water');grow(b);setTimeout(()=>setPose(nab,'NART_pose_wave'),1100);
+   document.getElementById('hint').textContent=b.stage>=3?'الجزرة جاهزة! برافو 🎉':'لمسة تانية نسقيه 💧'}}
+ else nab.s.position.y=Math.sin(t*2.4)*.05;
+ beds.forEach(b=>{if(b.pop){b.pop.t+=dt*3;const k=Math.min(1,b.pop.t),e=1+Math.sin(k*Math.PI)*.25*(1-k);b.plant.scale.set(b.pop.h*b.pop.a*k*e,b.pop.h*k*e,1);if(k>=1)b.pop=null}
+   if(b.plant.visible)b.plant.material.rotation=Math.sin(t*1.6+b.x)*.04});
+ bun.s.position.y=Math.abs(Math.sin(t*1.3))>.97?.3:0;
+ butter.forEach((b,i)=>{b.g.position.x+=dt*(.9+i*.2);if(b.g.position.x>14)b.g.position.x=-14;b.g.position.y=2.4+i*.5+Math.sin(t*2+i)*.35;b.s.scale.x=Math.abs(b.s.scale.y*(.6+Math.abs(Math.sin(t*14+i))*.4))});
+ cam.position.x=Math.sin(t*.25)*.12;clouds.children.forEach((c,i)=>{c.position.x+=dt*(.3+i*.05);if(c.position.x>40)c.position.x=-40});
+ R.render(scene,cam)});
+window.__3d={beds,grow,nab,setPose};
+</script></body></html>
